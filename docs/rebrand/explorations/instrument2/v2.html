@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>2 Index · mlz.no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.accent=localStorage.accent||"violet"</script>
+<style>
+:root{--r:4px;--ease:cubic-bezier(.2,.7,.2,1);--fd:"Instrument Serif",serif;--fb:"Geist",system-ui,sans-serif;--fm:"Geist Mono",ui-monospace,monospace}
+[data-theme=light]{--bg:#f4f2ee;--fg:#14130f;--fg2:#44413a;--fg3:#6b675d;--bd:#d9d5cb;--card:#faf8f4;--accent:#4d4691;--tint:#e4e0f7}
+[data-theme=dark]{--bg:#121214;--fg:#eceae4;--fg2:#b9b6ad;--fg3:#8d8a82;--bd:#2c2c30;--card:#18181b;--accent:#a29aff;--tint:#25223f}
+[data-theme=light][data-accent=ink]{--accent:#14130f;--tint:#e7e3da}[data-theme=dark][data-accent=ink]{--accent:#eceae4;--tint:#232326}
+[data-theme=light][data-accent=clay]{--accent:#a64b24;--tint:#f2e1d5}[data-theme=dark][data-accent=clay]{--accent:#e8875c;--tint:#33221b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--fb);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.grain::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme=dark] body.grain::before{mix-blend-mode:screen;opacity:.05}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}::selection{background:var(--tint)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:200;background:var(--fg);color:var(--bg);padding:8px 12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.mono{font:500 11.5px/1.4 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.d{font-family:var(--fd);font-weight:400;letter-spacing:-.022em;line-height:.98;margin:0;text-wrap:balance}.d em{font-style:italic;color:var(--accent)}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1.5px solid var(--fg);border-radius:var(--r);text-decoration:none;font:500 12px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent)}}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:500 10.5px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--bd);padding:5px 8px;border-radius:99px;color:var(--fg2);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2.2s var(--ease) infinite}@keyframes pulse{50%{opacity:.25}}
+.rise{opacity:0;transform:translateY(10px);animation:rise .9s var(--ease) forwards}@keyframes rise{to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 84%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:20px}
+.logo{font:700 17px var(--fm);letter-spacing:-.04em;text-decoration:none}.logo i{color:var(--accent);font-style:normal}
+.bar nav{display:flex;gap:22px;font:500 11.5px var(--fm);letter-spacing:.14em;text-transform:uppercase}.bar nav a{text-decoration:none;color:var(--fg2)}.bar nav a:hover{color:var(--accent)}
+.bar .right{display:flex;gap:14px;align-items:center}
+.tt{background:none;border:1px solid var(--bd);color:var(--fg3);border-radius:var(--r);width:32px;height:32px;cursor:pointer}
+@media(max-width:700px){.bar nav,.bar .clock{display:none}}
+.photo{aspect-ratio:4/5;border-radius:var(--r);border:1.5px solid var(--fg);background:radial-gradient(circle at 32% 28%,color-mix(in oklab,var(--accent) 80%,transparent),transparent 62%),repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in oklab,var(--fg) 7%,transparent) 9px 10px),var(--card);display:flex;align-items:flex-end;padding:10px;position:relative}
+.photo span{font:500 10.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;background:var(--bg);padding:4px 8px;border-radius:var(--r)}
+.copy{position:relative}.copy[data-ok]::after{content:"Copied";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:500 10.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;background:var(--fg);color:var(--bg);padding:5px 8px;border-radius:var(--r)}
+footer{padding:28px 0 90px;border-top:1px solid var(--bd);font:12px/1.7 var(--fm);color:var(--fg3)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* visuals */
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px}.chart i{flex:1;background:var(--accent);border-radius:2px 2px 0 0;animation:grow 1.2s var(--ease) both;transform-origin:bottom}@keyframes grow{from{transform:scaleY(0)}}
+.code{font:500 12px/1.7 var(--fm);background:var(--bg);border:1px solid var(--bd);padding:12px 14px;border-radius:var(--r);display:block;white-space:pre-wrap;color:var(--fg2)}.code b{color:var(--accent);font-weight:500}
+.bar2{height:4px;border-radius:2px;background:var(--bd);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--accent);border-radius:2px}
+/* toolbar */
+.sw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:150;display:flex;gap:3px;padding:5px;background:#14130f;border-radius:10px;box-shadow:0 10px 30px #0006;max-width:calc(100vw - 20px);overflow-x:auto}
+.sw a,.sw button{color:#f4f2ee;font:500 11.5px var(--fm);padding:8px 11px;border-radius:6px;text-decoration:none;opacity:.6;white-space:nowrap;background:none;border:0;cursor:pointer}
+.sw a[aria-current],.sw button[aria-pressed=true]{background:#f4f2ee;color:#14130f;opacity:1}.sw .sep{width:1px;background:#ffffff30;margin:4px 4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise,.reveal{opacity:1;transform:none}}
+
+.col{max-width:700px;margin:0 auto;padding:clamp(56px,9vw,110px) clamp(20px,4vw,32px) 40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(56px,9vw,96px)}
+.me{display:flex;gap:18px;align-items:center;margin-bottom:26px}.me .photo{width:64px;aspect-ratio:1;border-radius:50%;padding:0}
+.me .photo span{display:none}
+.col h1{font-size:clamp(46px,7vw,72px);margin:0 0 18px}
+.col .lede{font-size:18px;color:var(--fg2);margin:0 0 10px}
+.blk{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:30px 0;border-top:1px solid var(--bd)}
+@media(max-width:600px){.blk{grid-template-columns:1fr;gap:10px}}
+.blk p{margin:0 0 10px;color:var(--fg2)}
+.ix{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ix a{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;padding:9px 0;text-decoration:none}
+.ix .t{font-weight:500}.ix .lead{border-bottom:1px dotted var(--bd);transform:translateY(-4px)}.ix .m{font:500 11px var(--fm);color:var(--fg3);letter-spacing:.06em}
+.ix .x{grid-column:1/-1;color:var(--fg2);font-size:14.5px;margin-top:-6px}
+@media(hover:hover){.ix a:hover .t{color:var(--accent)}.ix a:hover .lead{border-color:var(--accent)}}
+.inline a{color:var(--fg);text-decoration-color:var(--bd)}.inline a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+</style></head><body><a class="skip" href="#main">Skip to content</a><main id="main" class="col">
+<div class="top rise"><a class="logo" href="#">mlz<i>.</i></a><div style="display:flex;gap:14px;align-items:center"><span class="mono clock">Oslo <span data-clock>--:--</span></span><button class="tt" aria-label="Toggle theme">◐</button></div></div>
+<div class="me rise"><div class="photo"><span>Photo</span></div><div><div style="font-weight:500">Martin Zachariassen</div><div class="mono" style="letter-spacing:.08em">Backend developer · Oslo</div></div></div>
+<h1 class="d rise" style="animation-delay:.1s">I build <em>quiet</em> software that respects people.</h1>
+<p class="lede rise" style="animation-delay:.2s">Privacy-first tools, small open-source infrastructure and, soon, a few apps of my own. This page is the short version of who I am and what I make.</p>
+<div class="blk rise" style="animation-delay:.3s;border-top:0;padding-top:20px"><span class="mono">Now</span><div><p><span class="dot"></span>&nbsp; Building <b>App One</b>, a [one-line description]. Shipping v2 of my analytics. Reading [a book]. <span class="mono" style="letter-spacing:.06em">Updated Dec 2026</span></p></div></div>
+<div class="blk reveal" id="work"><span class="mono">Work</span><div><ul class="ix"><li><a href="#"><span class="t">analytics.mlz.no</span><span class="lead"></span><span class="m">Go · SQLite · React</span><span class="x">Cookie-free, self-hostable web analytics. One binary, one SQLite file, a 1.1 KB script.</span></a></li><li><a href="#"><span class="t">hlekkr</span><span class="lead"></span><span class="m">Kotlin · Ktor</span><span class="x">A URL shortener that counts clicks but never profiles the people clicking.</span></a></li><li><a href="#"><span class="t">domeneshop-mcp</span><span class="lead"></span><span class="m">TypeScript · MCP</span><span class="x">Manage domains and DNS from Claude. Install with Homebrew.</span></a></li><li><a href="#"><span class="t">ip.mlz.no</span><span class="lead"></span><span class="m">Go · Cloud Run</span><span class="x">What is my IP: a static page and a tiny Go service.</span></a></li><li><a href="#"><span class="t">mlz-design</span><span class="lead"></span><span class="m">React · Tailwind v4</span><span class="x">This site’s brand as an installable design-system package.</span></a></li></ul><p style="margin-top:14px"><a href="#">All projects and write-ups →</a></p></div></div>
+<div class="blk reveal" id="apps"><span class="mono">Apps</span><div><ul class="ix"><li><a href="#"><span class="t">App One</span><span class="lead"></span><span class="m">Building · Beta, early 2027</span><span class="x">One sentence on the problem it solves, for whom.</span></a></li><li><a href="#"><span class="t">App Two</span><span class="lead"></span><span class="m">Designing · 2027</span><span class="x">Working title. One sentence on the problem it solves.</span></a></li><li><a href="#"><span class="t">App Three</span><span class="lead"></span><span class="m">Idea · Someday</span><span class="x">Working title. What it is, in plain words.</span></a></li></ul><p style="margin-top:14px"><a href="mailto:hi@mlz.no?subject=Apps">Email me to hear when they launch →</a></p></div></div>
+<div class="blk reveal" id="about"><span class="mono">About</span><div><p>[Draft] I’ve spent [N] years building backends, APIs and the infrastructure under them. I care about software that is small, private and easy to leave.</p><p>[Draft] Off the clock: World of Warcraft addons, a Neovim config I keep rewriting, and dotfiles that rebuild a Mac in one command.</p></div></div>
+<div class="blk reveal inline" id="contact"><span class="mono">Elsewhere</span><div><p>Email <a href="#" data-copy="hi@mlz.no" class="copy">hi@mlz.no</a>, code on <a href="#">GitHub</a>, work history on <a href="#">LinkedIn</a>. I reply within a few days.</p></div></div>
+</main><footer><div class="wrap"><span>© 2026 Martin Zachariassen · 59.9°N 10.7°E</span><span style="max-width:60ch">Set in Instrument Serif and Geist. Static HTML on Firebase Hosting. No cookies, no trackers. Visits counted by analytics.mlz.no.</span></div></footer><div class="sw"><a href="research.html">Research</a><span class="sep"></span><a href="v1.html">1 Answer</a><a href="v2.html" aria-current="page">2 Index</a><a href="v3.html">3 Spread</a><a href="v4.html">4 Workbench</a><span class="sep"></span><button data-acc="violet">Violet</button><button data-acc="ink">Ink</button><button data-acc="clay">Clay</button></div><script>
+const R=document.documentElement;
+document.querySelectorAll(".tt").forEach(b=>b.onclick=()=>{const n=R.dataset.theme==="dark"?"light":"dark";R.dataset.theme=n;localStorage.theme=n});
+const setAcc=a=>{R.dataset.accent=a;localStorage.accent=a;document.querySelectorAll("[data-acc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.acc===a))};
+document.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>setAcc(b.dataset.acc));setAcc(R.dataset.accent);
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.dataset.ok="";setTimeout(()=>delete b.dataset.ok,1400)},()=>location.href="mailto:"+b.dataset.copy)}));
+const tick=()=>{const d=new Date(),t=d.toLocaleTimeString("en-GB",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),h=+t.slice(0,2);
+document.querySelectorAll("[data-clock]").forEach(e=>e.textContent=t);document.querySelectorAll("[data-awake]").forEach(e=>e.textContent=h>=8&&h<23?"· probably awake":"· probably asleep")};tick();setInterval(tick,30000);
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add("in"),io.unobserve(x.target))),{threshold:.08});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script></body></html>

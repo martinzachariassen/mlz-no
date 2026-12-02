@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>analytics.mlz.no · Case study · mlz.no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.accent=localStorage.accent||"violet"</script>
+<style>
+:root{--r:4px;--ease:cubic-bezier(.2,.7,.2,1);--fd:"Instrument Serif",serif;--fb:"Geist",system-ui,sans-serif;--fm:"Geist Mono",ui-monospace,monospace}
+[data-theme=light]{--bg:#f4f2ee;--fg:#14130f;--fg2:#44413a;--fg3:#6b675d;--bd:#d9d5cb;--card:#faf8f4;--accent:#4d4691;--tint:#e4e0f7}
+[data-theme=dark]{--bg:#121214;--fg:#eceae4;--fg2:#b9b6ad;--fg3:#8d8a82;--bd:#2c2c30;--card:#18181b;--accent:#a29aff;--tint:#25223f}
+[data-theme=light][data-accent=ink]{--accent:#14130f;--tint:#e7e3da}[data-theme=dark][data-accent=ink]{--accent:#eceae4;--tint:#232326}
+[data-theme=light][data-accent=clay]{--accent:#a64b24;--tint:#f2e1d5}[data-theme=dark][data-accent=clay]{--accent:#e8875c;--tint:#33221b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--fb);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.grain::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme=dark] body.grain::before{mix-blend-mode:screen;opacity:.05}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}::selection{background:var(--tint)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:200;background:var(--fg);color:var(--bg);padding:8px 12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.mono{font:500 11.5px/1.4 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.d{font-family:var(--fd);font-weight:400;letter-spacing:-.022em;line-height:.98;margin:0;text-wrap:balance}.d em{font-style:italic;color:var(--accent)}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1.5px solid var(--fg);border-radius:var(--r);text-decoration:none;font:500 12px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent)}}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:500 10.5px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--bd);padding:5px 8px;border-radius:99px;color:var(--fg2);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2.2s var(--ease) infinite}@keyframes pulse{50%{opacity:.25}}
+.rise{opacity:0;transform:translateY(10px);animation:rise .9s var(--ease) forwards}@keyframes rise{to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 84%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:20px}
+.logo{font:700 17px var(--fm);letter-spacing:-.04em;text-decoration:none}.logo i{color:var(--accent);font-style:normal}
+.bar nav{display:flex;gap:22px;font:500 11.5px var(--fm);letter-spacing:.14em;text-transform:uppercase}.bar nav a{text-decoration:none;color:var(--fg2)}.bar nav a:hover{color:var(--accent)}
+.bar .right{display:flex;gap:14px;align-items:center}
+.tt{background:none;border:1px solid var(--bd);color:var(--fg3);border-radius:var(--r);width:32px;height:32px;cursor:pointer}
+@media(max-width:700px){.bar nav,.bar .clock{display:none}}
+.photo{aspect-ratio:4/5;border-radius:var(--r);border:1.5px solid var(--fg);background:radial-gradient(circle at 32% 28%,color-mix(in oklab,var(--accent) 80%,transparent),transparent 62%),repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in oklab,var(--fg) 7%,transparent) 9px 10px),var(--card);display:flex;align-items:flex-end;padding:10px;position:relative}
+.photo span{font:500 10.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;background:var(--bg);padding:4px 8px;border-radius:var(--r)}
+.copy{position:relative}.copy[data-ok]::after{content:"Copied";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:500 10.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;background:var(--fg);color:var(--bg);padding:5px 8px;border-radius:var(--r)}
+footer{padding:28px 0 90px;border-top:1px solid var(--bd);font:12px/1.7 var(--fm);color:var(--fg3)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* visuals */
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px}.chart i{flex:1;background:var(--accent);border-radius:2px 2px 0 0;animation:grow 1.2s var(--ease) both;transform-origin:bottom}@keyframes grow{from{transform:scaleY(0)}}
+.code{font:500 12px/1.7 var(--fm);background:var(--bg);border:1px solid var(--bd);padding:12px 14px;border-radius:var(--r);display:block;white-space:pre-wrap;color:var(--fg2)}.code b{color:var(--accent);font-weight:500}
+.bar2{height:4px;border-radius:2px;background:var(--bd);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--accent);border-radius:2px}
+/* toolbar */
+.sw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:150;display:flex;gap:3px;padding:5px;background:#14130f;border-radius:10px;box-shadow:0 10px 30px #0006;max-width:calc(100vw - 20px);overflow-x:auto}
+.sw a,.sw button{color:#f4f2ee;font:500 11.5px var(--fm);padding:8px 11px;border-radius:6px;text-decoration:none;opacity:.6;white-space:nowrap;background:none;border:0;cursor:pointer}
+.sw a[aria-current],.sw button[aria-pressed=true]{background:#f4f2ee;color:#14130f;opacity:1}.sw .sep{width:1px;background:#ffffff30;margin:4px 4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise,.reveal{opacity:1;transform:none}}
+
+.bar nav a[aria-current]{color:var(--fg)}.bar nav a[aria-current]::after{content:"";display:block;height:1.5px;background:var(--accent);margin-top:3px}
+footer a{color:var(--fg2)}footer a:hover{color:var(--accent)}
+.phead{padding:clamp(48px,8vw,96px) 0 48px}.phead h1{font-size:clamp(52px,8.4vw,120px);margin:16px 0 20px}.phead .lede{font-size:clamp(17px,1.5vw,19px);color:var(--fg2);max-width:56ch;margin:0}
+.crumb{font:500 11.5px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}.crumb a{color:var(--fg2);text-decoration:none}.crumb a:hover{color:var(--accent)}
+.more{display:inline-flex;gap:8px;font:500 11.5px var(--fm);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--fg);border-bottom:1.5px solid var(--accent);padding-bottom:3px}.more:hover{color:var(--accent)}
+
+.cmeta{display:grid;grid-template-columns:repeat(5,1fr);border-block:1.5px solid var(--fg);margin-top:36px}@media(max-width:860px){.cmeta{grid-template-columns:1fr 1fr}}
+.cmeta div{padding:14px 14px 14px 0;display:grid;gap:4px;font-size:14.5px}.cmeta div+div{padding-left:14px;border-left:1px solid var(--bd)}@media(max-width:860px){.cmeta div+div{border-left:0;padding-left:0}}
+.shot{border:1.5px solid var(--fg);border-radius:10px;background:var(--card);overflow:hidden;margin:48px 0 0;box-shadow:10px 10px 0 color-mix(in oklab,var(--accent) 30%,transparent)}
+.shot .tb{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd)}.shot .tb i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid var(--fg3);margin-right:5px}
+.shot .in{display:grid;grid-template-columns:repeat(3,1fr) 2fr;gap:1px;background:var(--bd)}@media(max-width:860px){.shot .in{grid-template-columns:1fr 1fr 1fr}.shot .in>div:last-child{grid-column:1/-1}}
+.shot .in>div{background:var(--card);padding:20px}.shot .k{font:400 44px/1 var(--fd)}.shot .chart{height:110px}
+.cbody{display:grid;grid-template-columns:200px minmax(0,680px);gap:clamp(24px,5vw,64px);padding:72px 0;border-top:1px solid var(--bd)}@media(max-width:860px){.cbody{grid-template-columns:1fr;gap:12px}}
+.cbody h2{font:400 clamp(30px,3.4vw,44px)/1.05 var(--fd);margin:0 0 16px;letter-spacing:-.02em}.cbody p{color:var(--fg2);margin:0 0 16px;font-size:17px}
+.dec{display:grid;gap:0;border-top:1.5px solid var(--fg);margin-top:8px}.dec div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--bd)}@media(max-width:600px){.dec div{grid-template-columns:1fr;gap:4px}}
+.dec b{font:400 24px/1.15 var(--fd)}.dec span{color:var(--fg2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin:8px 0 20px}@media(max-width:600px){.stats{grid-template-columns:1fr}}
+.stats div{background:var(--bg);padding:20px}.stats b{display:block;font:400 52px/1 var(--fd);color:var(--accent)}.stats span{font-size:14px;color:var(--fg2)}
+.nextc{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:72px 0;border-top:1.5px solid var(--fg)}.nextc a.big{font:400 clamp(44px,6vw,84px)/1 var(--fd);text-decoration:none}.nextc a.big:hover{color:var(--accent)}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="bar"><div class="wrap"><a class="logo" href="index.html">mlz<i>.</i></a><nav aria-label="Main"><a href="projects.html" aria-current="page">Work</a><a href="apps.html">Apps</a><a href="now.html">Now</a><a href="index.html#contact">Contact</a></nav><div class="right"><span class="mono clock">Oslo <span data-clock>--:--</span></span><button class="tt" aria-label="Toggle theme">◐</button></div></div></header><main id="main"><div class="wrap">
+<div class="phead"><p class="crumb rise"><a href="projects.html">Work</a> / Case study 01</p>
+<h1 class="d rise" style="animation-delay:.1s">analytics<em>.mlz.no</em></h1>
+<p class="lede rise" style="animation-delay:.2s">Web analytics that never sets a cookie, so a site can count its visitors without a consent banner. One binary, one file, a 1.1 KB script.</p>
+<div class="links rise" style="animation-delay:.3s;margin-top:26px"><a class="btn solid" href="#">Live demo ↗</a><a class="btn" href="#">Source on GitHub ↗</a></div>
+<div class="cmeta rise" style="animation-delay:.35s"><div><span class="mono">Role</span>Solo: design, backend, frontend</div><div><span class="mono">Stack</span>Go, SQLite, React</div><div><span class="mono">Year</span>[2025–2026]</div><div><span class="mono">Status</span><span><span class="dot"></span>&nbsp; Live, used here</span></div><div><span class="mono">License</span>[MIT]</div></div>
+<div class="shot rise" style="animation-delay:.45s" aria-label="Dashboard illustration"><div class="tb"><span><i></i><i></i><i></i></span><span class="mono">analytics.mlz.no · mlz.no · last 30 days</span></div>
+<div class="in"><div><span class="mono">Visitors</span><div class="k">[2.4k]</div></div><div><span class="mono">Pageviews</span><div class="k">[6.1k]</div></div><div><span class="mono">Cookies</span><div class="k">0</div></div>
+<div><div class="chart" aria-hidden="true"><i style="height:30%"></i><i style="height:52%;animation-delay:.1s"></i><i style="height:40%;animation-delay:.2s"></i><i style="height:76%;animation-delay:.3s"></i><i style="height:60%;animation-delay:.4s"></i><i style="height:100%;animation-delay:.5s"></i><i style="height:72%;animation-delay:.6s"></i></div></div></div></div>
+<p class="mono" style="margin-top:22px;letter-spacing:.06em">Replace with a real screenshot of the dashboard.</p></div>
+<section class="cbody reveal" style="padding:72px 0"><span class="mono">01 · Problem</span><div><h2>Counting visits shouldn’t need a cookie banner.</h2><p>Most analytics tools are built for marketing teams: heavy scripts, cross-site tracking, and a consent banner that every visitor has to click away. For a personal site or a small product, all I want to know is how many people came, from where, and what they read.</p><p>[Draft] Add one sentence on why the existing alternatives didn’t fit you.</p></div></section>
+<section class="cbody reveal" style="padding:72px 0"><span class="mono">02 · Approach</span><div><h2>Small enough to read, easy to run.</h2><p>The whole thing is one Go binary that writes to one SQLite file. The tracking script is 1.1 KB and stores nothing in the browser.</p><div class="dec"><div><b>No cookies</b><span>Visitors are counted with a daily rotating hash, so no one can be followed between days. [Check that this matches the implementation.]</span></div><div><b>SQLite</b><span>No database server to run. Back up by copying one file.</span></div><div><b>1.1 KB script</b><span>Doesn’t slow the page down, and anyone can read what it does.</span></div><div><b>React dashboard</b><span>Served by the same binary. Nothing else to deploy.</span></div></div></div></section>
+<section class="cbody reveal" style="padding:72px 0"><span class="mono">03 · Outcome</span><div><h2>It counts this site, and you can run it too.</h2><div class="stats"><div><b>[N]</b><span>sites using it</span></div><div><b>[N] ms</b><span>median script load</span></div><div><b>0</b><span>cookies and consent banners</span></div></div><p>[Draft] What you learned, and what you would do differently next time. Readers remember this part.</p></div></section>
+<div class="nextc"><div><p class="mono" style="margin:0 0 10px">Next case study</p><a class="big" href="projects.html">hlekkr<em style="color:var(--accent)"> →</em></a></div><a class="more" href="projects.html">All projects</a></div>
+</div></main><footer><div class="wrap"><span>© 2026 Martin Zachariassen · 59.9°N 10.7°E<br><a href="index.html">Home</a> · <a href="projects.html">Work</a> · <a href="apps.html">Apps</a> · <a href="now.html">Now</a> · <a href="https://github.com/">GitHub</a></span><span style="max-width:60ch">Set in Instrument Serif and Geist. Static HTML on Firebase Hosting. No cookies, no trackers. Visits counted by analytics.mlz.no.</span></div></footer><div class="sw"><a href="index.html">Home</a><a href="work-analytics.html" aria-current="page">Case</a><a href="projects.html">Work</a><a href="apps.html">Apps</a><a href="now.html">Now</a></div><script>
+const R=document.documentElement;
+document.querySelectorAll(".tt").forEach(b=>b.onclick=()=>{const n=R.dataset.theme==="dark"?"light":"dark";R.dataset.theme=n;localStorage.theme=n});
+const setAcc=a=>{R.dataset.accent=a;localStorage.accent=a;document.querySelectorAll("[data-acc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.acc===a))};
+document.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>setAcc(b.dataset.acc));setAcc(R.dataset.accent);
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.dataset.ok="";setTimeout(()=>delete b.dataset.ok,1400)},()=>location.href="mailto:"+b.dataset.copy)}));
+const tick=()=>{const d=new Date(),t=d.toLocaleTimeString("en-GB",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),h=+t.slice(0,2);
+document.querySelectorAll("[data-clock]").forEach(e=>e.textContent=t);document.querySelectorAll("[data-awake]").forEach(e=>e.textContent=h>=8&&h<23?"· probably awake":"· probably asleep")};tick();setInterval(tick,30000);
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add("in"),io.unobserve(x.target))),{threshold:.08});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script></body></html>

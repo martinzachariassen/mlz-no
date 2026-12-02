@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>A — Editorial · mlz.no proposal</title><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<style>
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 40px;position:relative}
+.hero h1{font-size:clamp(56px,13vw,176px)}
+.hero h1 em{color:var(--accent-deep)}
+.hero .lede{max-width:56ch;font-size:17px;color:var(--fg-secondary);margin:36px 0 28px}
+.marquee{overflow:hidden;border-block:1px solid var(--border);padding:14px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 40s linear infinite;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--fg-muted)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:96px 0;border-bottom:1px solid var(--border)}
+.sec{display:grid;grid-template-columns:200px 1fr;gap:40px}
+@media(max-width:760px){.sec{grid-template-columns:1fr;gap:16px}}
+h2{font-size:clamp(34px,5vw,60px)}
+.about p{font-size:17px;max-width:62ch;color:var(--fg-secondary);margin:0 0 18px}
+.about p:first-child{font-family:var(--font-display);font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.25;color:var(--fg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:36px}
+.facts div{background:var(--bg);padding:18px}.facts b{display:block;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:32px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+.list li{position:relative;border-bottom:1px solid var(--border)}
+.list a{display:grid;grid-template-columns:48px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;text-decoration:none;transition:padding .4s var(--ease)}
+.list .n{color:var(--fg-muted);font-size:12px}
+.list .t{font-family:var(--font-display);font-style:italic;font-size:clamp(26px,3.6vw,44px);line-height:1.05}
+.list .d{grid-column:2;color:var(--fg-secondary);font-size:13px;max-width:60ch;max-height:0;overflow:hidden;opacity:0;transition:all .4s var(--ease)}
+.list .m{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-muted)}
+@media(hover:hover){.list a:hover{padding-left:16px}.list a:hover .t{color:var(--accent-deep)}.list a:hover .d{max-height:60px;opacity:1}}
+@media(hover:none){.list .d{max-height:none;opacity:1}}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.phone{border:1.5px solid var(--fg);border-radius:28px;padding:14px;aspect-ratio:9/16;max-height:420px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,color-mix(in oklch,var(--accent) 22%,var(--bg)),var(--bg) 60%);transition:transform .5s var(--ease)}
+@media(hover:hover){.phone:hover{transform:translateY(-8px) rotate(-1.2deg);box-shadow:8px 8px 0 var(--accent-deep)}}
+.phone .notch{width:60px;height:6px;border-radius:3px;background:var(--fg);opacity:.8;align-self:center}
+.phone h3{margin:0;font-size:34px}.phone p{margin:6px 0 0;font-size:12px;color:var(--fg-secondary)}
+.cta{text-align:center;padding:120px 0}.cta h2{font-size:clamp(44px,9vw,120px);margin-bottom:32px}
+footer{padding:24px 0;font-size:12px;color:var(--fg-muted)}
+</style></head><body>
+<header class="bar"><div class="wrap"><a class="logo" href="#">mlz<i>.</i></a><nav><a href="#about">About</a><a href="#work">Work</a><a href="#apps">Apps</a><a href="#contact">Contact</a></nav><button class="tt" aria-label="Toggle theme">◐</button></div></header>
+<main>
+<div class="wrap hero">
+ <p class="eyebrow rise">Senior Software Developer / Oslo</p>
+ <h1 class="display rise" style="animation-delay:.15s">Who is<br>Martin <em>Zachariassen?</em></h1>
+ <p class="lede rise" style="animation-delay:.3s">A backend developer who builds the quiet parts of the internet — and, lately, the apps on top of them. Here is the short version.</p>
+ <div class="rise" style="animation-delay:.45s;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#work">See what I've built ↓</a><a class="btn" href="#apps">Apps in the making</a></div>
+</div>
+<div class="marquee"><div>APIs ✦ DATA PIPELINES ✦ DISTRIBUTED SYSTEMS ✦ INFRASTRUCTURE AS CODE ✦ PRIVACY-FIRST ✦ OPEN SOURCE ✦ APIs ✦ DATA PIPELINES ✦ DISTRIBUTED SYSTEMS ✦ INFRASTRUCTURE AS CODE ✦ PRIVACY-FIRST ✦ OPEN SOURCE ✦ </div></div>
+
+<section id="about"><div class="wrap sec"><div class="eyebrow">01 — About</div><div class="about reveal">
+ <p>I build backend systems, and I care about the details nobody sees: the schema, the deploy, the 1.1 KB script.</p>
+ <p>[Draft — your voice here] A few honest sentences on what you do at work, what you do for fun, and what ties it together. Recurring themes in your repos: privacy by default, small and self-hostable, everything reproducible from one command.</p>
+ <p>[Draft] Outside work: World of Warcraft UI tinkering, Neovim config, dotfiles, a Mac that rebuilds itself.</p>
+ <div class="facts"><div><b>Oslo</b>59°N · 10°E</div><div><b>Go · Kotlin · TS</b>daily drivers</div><div><b>10+</b>public projects</div><div><b>Terraform</b>for everything</div></div>
+</div></div></section>
+
+<section id="work"><div class="wrap sec"><div class="eyebrow">02 — Projects</div><div>
+ <h2 class="display reveal" style="margin-bottom:40px">Things I've made</h2>
+ <ul class="list reveal">
+  <li><a href="#"><span class="n">01</span><span class="t">analytics.mlz.no</span><span class="m">Go · SQLite · React</span><span class="d">Cookie-free, self-hostable web analytics. One binary, one SQLite file, a 1.1 KB tracking script.</span></a></li>
+  <li><a href="#"><span class="n">02</span><span class="t">hlekkr</span><span class="m">Kotlin · Ktor</span><span class="d">A privacy-first URL shortener that counts clicks but never profiles you.</span></a></li>
+  <li><a href="#"><span class="n">03</span><span class="t">domeneshop-mcp</span><span class="m">TypeScript · MCP</span><span class="d">Manage domains and DNS from Claude. Installable with Homebrew.</span></a></li>
+  <li><a href="#"><span class="n">04</span><span class="t">mlz-design</span><span class="m">React · Tailwind v4</span><span class="d">This site's design system as an installable package.</span></a></li>
+  <li><a href="#"><span class="n">05</span><span class="t">ip.mlz.no</span><span class="m">Go · Cloud Run</span><span class="d">"What is my IP" — static site plus a tiny Go service. Live.</span></a></li>
+  <li><a href="#"><span class="n">06</span><span class="t">MLZ_UI</span><span class="m">Lua · WoW</span><span class="d">One-click, fully undoable clean UI setup wizard for World of Warcraft.</span></a></li>
+  <li><a href="#"><span class="n">07</span><span class="t">dotfiles</span><span class="m">Shell</span><span class="d">One command turns a fresh Mac into a workstation. Idempotent.</span></a></li>
+ </ul>
+</div></div></section>
+
+<section id="apps"><div class="wrap sec"><div class="eyebrow">03 — Next up</div><div>
+ <h2 class="display reveal" style="margin-bottom:12px">Apps, coming soon</h2>
+ <p class="reveal" style="color:var(--fg-secondary);max-width:54ch;margin:0 0 40px">Moving from tools to products. Follow along — each one gets a page, a changelog and a launch note.</p>
+ <div class="apps reveal">
+  <div class="phone"><span class="notch"></span><div><span class="tag"><span class="dot pulse"></span> Building</span><h3 class="display">App One</h3><p>Working title. One sentence on the problem it solves.</p></div></div>
+  <div class="phone"><span class="notch"></span><div><span class="tag">Designing</span><h3 class="display">App Two</h3><p>Working title. One sentence on the problem it solves.</p></div></div>
+  <div class="phone"><span class="notch"></span><div><span class="tag">Idea</span><h3 class="display">App Three</h3><p>Working title. One sentence on the problem it solves.</p></div></div>
+ </div>
+</div></div></section>
+
+<section class="cta" id="contact"><div class="wrap"><h2 class="display reveal">Say hi<span style="color:var(--accent-deep)">.</span></h2><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="mailto:hi@mlz.no">hi@mlz.no</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div></div></section>
+</main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between"><span>© 2026 · Martin Zachariassen</span><span>59°N · 10°E</span></div></footer>
+<a class="back" href="index.html">← all proposals</a>
+</body></html>

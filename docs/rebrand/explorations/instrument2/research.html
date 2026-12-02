@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Research · mlz.no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.accent=localStorage.accent||"violet"</script>
+<style>
+:root{--r:4px;--ease:cubic-bezier(.2,.7,.2,1);--fd:"Instrument Serif",serif;--fb:"Geist",system-ui,sans-serif;--fm:"Geist Mono",ui-monospace,monospace}
+[data-theme=light]{--bg:#f4f2ee;--fg:#14130f;--fg2:#44413a;--fg3:#6b675d;--bd:#d9d5cb;--card:#faf8f4;--accent:#4d4691;--tint:#e4e0f7}
+[data-theme=dark]{--bg:#121214;--fg:#eceae4;--fg2:#b9b6ad;--fg3:#8d8a82;--bd:#2c2c30;--card:#18181b;--accent:#a29aff;--tint:#25223f}
+[data-theme=light][data-accent=ink]{--accent:#14130f;--tint:#e7e3da}[data-theme=dark][data-accent=ink]{--accent:#eceae4;--tint:#232326}
+[data-theme=light][data-accent=clay]{--accent:#a64b24;--tint:#f2e1d5}[data-theme=dark][data-accent=clay]{--accent:#e8875c;--tint:#33221b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--fb);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.grain::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme=dark] body.grain::before{mix-blend-mode:screen;opacity:.05}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}::selection{background:var(--tint)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:200;background:var(--fg);color:var(--bg);padding:8px 12px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.mono{font:500 11.5px/1.4 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.d{font-family:var(--fd);font-weight:400;letter-spacing:-.022em;line-height:.98;margin:0;text-wrap:balance}.d em{font-style:italic;color:var(--accent)}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1.5px solid var(--fg);border-radius:var(--r);text-decoration:none;font:500 12px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--fg);background:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent)}}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:500 10.5px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--bd);padding:5px 8px;border-radius:99px;color:var(--fg2);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2.2s var(--ease) infinite}@keyframes pulse{50%{opacity:.25}}
+.rise{opacity:0;transform:translateY(10px);animation:rise .9s var(--ease) forwards}@keyframes rise{to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 84%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:20px}
+.logo{font:700 17px var(--fm);letter-spacing:-.04em;text-decoration:none}.logo i{color:var(--accent);font-style:normal}
+.bar nav{display:flex;gap:22px;font:500 11.5px var(--fm);letter-spacing:.14em;text-transform:uppercase}.bar nav a{text-decoration:none;color:var(--fg2)}.bar nav a:hover{color:var(--accent)}
+.bar .right{display:flex;gap:14px;align-items:center}
+.tt{background:none;border:1px solid var(--bd);color:var(--fg3);border-radius:var(--r);width:32px;height:32px;cursor:pointer}
+@media(max-width:700px){.bar nav,.bar .clock{display:none}}
+.photo{aspect-ratio:4/5;border-radius:var(--r);border:1.5px solid var(--fg);background:radial-gradient(circle at 32% 28%,color-mix(in oklab,var(--accent) 80%,transparent),transparent 62%),repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in oklab,var(--fg) 7%,transparent) 9px 10px),var(--card);display:flex;align-items:flex-end;padding:10px;position:relative}
+.photo span{font:500 10.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;background:var(--bg);padding:4px 8px;border-radius:var(--r)}
+.copy{position:relative}.copy[data-ok]::after{content:"Copied";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:500 10.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;background:var(--fg);color:var(--bg);padding:5px 8px;border-radius:var(--r)}
+footer{padding:28px 0 90px;border-top:1px solid var(--bd);font:12px/1.7 var(--fm);color:var(--fg3)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* visuals */
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px}.chart i{flex:1;background:var(--accent);border-radius:2px 2px 0 0;animation:grow 1.2s var(--ease) both;transform-origin:bottom}@keyframes grow{from{transform:scaleY(0)}}
+.code{font:500 12px/1.7 var(--fm);background:var(--bg);border:1px solid var(--bd);padding:12px 14px;border-radius:var(--r);display:block;white-space:pre-wrap;color:var(--fg2)}.code b{color:var(--accent);font-weight:500}
+.bar2{height:4px;border-radius:2px;background:var(--bd);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--accent);border-radius:2px}
+/* toolbar */
+.sw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:150;display:flex;gap:3px;padding:5px;background:#14130f;border-radius:10px;box-shadow:0 10px 30px #0006;max-width:calc(100vw - 20px);overflow-x:auto}
+.sw a,.sw button{color:#f4f2ee;font:500 11.5px var(--fm);padding:8px 11px;border-radius:6px;text-decoration:none;opacity:.6;white-space:nowrap;background:none;border:0;cursor:pointer}
+.sw a[aria-current],.sw button[aria-pressed=true]{background:#f4f2ee;color:#14130f;opacity:1}.sw .sep{width:1px;background:#ffffff30;margin:4px 4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise,.reveal{opacity:1;transform:none}}
+
+.doc{max-width:860px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(20px,4vw,32px) 120px}
+.doc h1{font-size:clamp(48px,7vw,88px);margin:14px 0 20px}.doc h2{font:400 clamp(30px,3.6vw,44px)/1.05 var(--fd);margin:56px 0 16px;letter-spacing:-.02em}
+.doc p,.doc li{color:var(--fg2)}.doc b{color:var(--fg);font-weight:500}.doc ul{padding-left:20px}.doc li{margin:6px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0}.doc th,.doc td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--bd);vertical-align:top}.doc th{font:500 10.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid var(--fg)}@media(max-width:700px){.f{grid-template-columns:1fr}}
+.f div{padding:16px 16px 16px 0;border-bottom:1px solid var(--bd)}.f b{display:block;margin-bottom:4px}
+.rec{border:1.5px solid var(--fg);border-radius:var(--r);padding:22px;background:var(--tint);margin-top:20px}
+.src{font-size:13.5px}
+</style></head><body><main id="main" class="doc" lang="no">
+<p class="mono">mlz.no · runde 4 · desember 2026</p>
+<h1 class="d">Hva gjør de beste personlige <em>sidene?</em></h1>
+<p>Jeg har gått gjennom ti utviklersider som ofte trekkes frem (Brittany Chiang, Lee Robinson, Rauno Freiberg, Paco Coursey, Emil Kowalski, Josh Comeau, Manuel Moreale, Maggie Appleton, Dave Rupert, Chris Coyier). I tillegg har jeg sett på UX-forskning om «About»-sider og CV-screening, og på trendrapporter for 2026. Alle fire forslagene bygger på L1 «Story» og bruker Instrument-uttrykket.</p>
+
+<h2>Funn, og hva det betyr for mlz.no</h2>
+<div class="f">
+<div><b>Overskriften svarer på spørsmålet.</b>De beste har én kort rollesetning i første person, under ti ord: «I build accessible, pixel-perfect experiences» og «Crafting interfaces». «Who is Martin Zachariassen?» funker godt som hook, men den bør stå som liten ingress. Den store teksten bør være svaret.</div>
+<div><b>Det sterkeste prosjektet først, ikke det nyeste.</b>Folk som vurderer kandidater skummer i 6–7 sekunder og ser mest på titler. Analytics-caset bør derfor ligge rett under hero.</div>
+<div><b>Få prosjekter på forsiden.</b>Nesten alle viser 3–4 prosjekter, og som oftest i en enkel tekstliste. Resten ligger bak lenken «Alle prosjekter». Sju like store elementer er for mange.</div>
+<div><b>Ekte bilde gir tillit.</b>Ifølge NN/g knytter folk seg lettere til noen de har sett, og de ser etter tegn på om de liker deg. Det skal være ditt eget bilde, ikke en illustrasjon.</div>
+<div><b>«Now» er standard nå.</b>Kowalski har «Today», Coursey og Appleton har «Now». Det viser at siden lever. Sett en dato på, så den ikke blir stående utdatert uten at noen ser det.</div>
+<div><b>Kort forside.</b>De fleste forsidene har 1,5–9 tusen tegn tekst. Når siden er kort, betyr hver seksjon mer. L1 hadde åtte blokker, de nye variantene har fem eller seks.</div>
+<div><b>Kontakt med én handling.</b>Rauno har en knapp som kopierer e-postadressen. Coursey har én setning med e-post. Fem like store sosiale knapper er for mye. Bruk én tydelig primærknapp og to sekundære.</div>
+<div><b>Små detaljer huskes.</b>Det kan være lokal tid, koordinater, en kolofon eller Chiangs TARDIS. «No cookies, no trackers» i kolofonen er perfekt for deg, fordi det er bevis og ikke bare påstand.</div>
+<div><b>Varmt, ikke sterilt.</b>Trendene for 2026 går mot varme nøytraler, papirtekstur og veldig stor typografi ved siden av liten tekst. AI-sider har gjort «clean og kompetent» generisk. Instrument-paletten treffer allerede dette.</div>
+<div><b>Apper: vis fremdrift, ikke tomme kort.</b>Indieutviklere som bygger i det åpne får respons på ekte tall og en konkret status. «App One» uten innhold svekker siden. En prosentandel, en dato og «Gi meg beskjed» gjør den sterkere.</div>
+</div>
+
+<h2>Tekst</h2>
+<ul>
+<li><b>Overskrift:</b> «I build <em>quiet</em> software that respects people.» Den er kort, i første person og samler alle prosjektene dine.</li>
+<li><b>Ingress:</b> hvor du er, hva du lager, og hva som kommer: «Backend developer in Oslo. I make privacy-first tools … and, next, a few apps.»</li>
+<li><b>Case-studier:</b> problem, tilnærming og resultat, med ett tall i resultatet (besøk, stjerner, installasjoner). Det er det leserne husker.</li>
+<li><b>Om meg:</b> to eller tre setninger slik du ville sagt dem høyt. Ikke ramse opp ferdigheter med prosentlinjer.</li>
+<li>Alt merket <b>[Draft]</b> eller <b>[...]</b> er plassholdere jeg trenger fra deg.</li>
+</ul>
+
+<h2>Farger</h2>
+<p>Du kan bytte aksent i verktøylinjen nederst. Valget lagres og gjelder alle fire variantene.</p>
+<table><tr><th>Aksent</th><th>Karakter</th><th>Vurdering</th></tr>
+<tr><td><b>Violet</b> #4d4691</td><td>Dagens merkefarge, kjølig og teknisk</td><td>Trygt valg som gir kontinuitet. Krever ingen ny merkefarge.</td></tr>
+<tr><td><b>Ink</b></td><td>Monokrom, bare kursiv gir trykk</td><td>Mest «editorial» og tidløst, men mister gjenkjennelsen.</td></tr>
+<tr><td><b>Clay</b> #a64b24</td><td>Varm terrakotta, passer papirtonen</td><td>Mest i tråd med 2026-trendene og varmest. Krever en ny merkeversjon.</td></tr></table>
+<p>Alle tekstfarger er valgt for å tåle minst 4,5:1 kontrast mot bakgrunnen. Jeg har regnet på det, men ikke testet det i et verktøy.</p>
+
+<h2>De fire forslagene</h2>
+<table><tr><th>Variant</th><th>Idé</th><th>Passer når</th></tr>
+<tr><td><b>1 Answer</b></td><td>L1 strammet inn: spørsmål som ingress og svar som overskrift. Bilde og Now ligger i hero, så kommer ett case og tre prosjekter, apper med fremdrift, om meg og kontakt.</td><td>Du vil ha én side som fungerer for både rekrutterere og nysgjerrige.</td></tr>
+<tr><td><b>2 Index</b></td><td>Tekst først i én kolonne på 700 px, som Paco og Emil. Nesten alt er synlig uten å scrolle.</td><td>Du vil signalisere «senior, trenger ikke vise seg».</td></tr>
+<tr><td><b>3 Spread</b></td><td>Magasinoppslag med navnet i gigantisk størrelse, tre nummererte case-oppslag med illustrasjoner, sitat og papirkorn.</td><td>Du vil ha «wow» og noe folk deler. Det krever gode case-tekster.</td></tr>
+<tr><td><b>4 Workbench</b></td><td>Bygge i det åpne: et statuspanel med lokal tid, Now og appfremdrift, en byggelogg, appene høyt oppe og et prosjektrutenett.</td><td>Appene er hovedsaken det neste året. Loggen kan genereres fra GitHub-releaser.</td></tr></table>
+
+<div class="rec"><b>Min anbefaling: 1 Answer, med aksenten Violet.</b> Den beholder det du likte i L1 og retter de største svakhetene som research peker på: overskriften svarer nå på spørsmålet, bildet er med, prosjektene er færre og kontakten har én tydelig handling. Ta med to detaljer fra de andre: kolofonen og Oslo-klokka, som allerede er i alle, og byggeloggen fra 4 når den første appen har noe å vise.</div>
+
+<h2>Kilder</h2>
+<ul class="src">
+<li>Ti personlige sider lest direkte: brittanychiang.com, leerob.com, rauno.me, paco.me, emilkowal.ski, joshwcomeau.com, manuelmoreale.com, maggieappleton.com, daverupert.com, chriscoyier.net</li>
+<li><a href="https://www.bu.edu/com/files/2018/10/TheLadders-EyeTracking-StudyC2.pdf">TheLadders eye-tracking study</a> (CV-er, ikke porteføljer) · <a href="https://www.fueler.io/blog/your-portfolio-has-7-seconds-what-recruiters-look-at-first">Fueler: Your portfolio has 7 seconds</a></li>
+<li><a href="https://www.nngroup.com/articles/about-us-information-on-websites/">NN/g: About Us information</a> · <a href="https://owen.org/wp-content/uploads/2005/10/Weblog-Usability_-The-Top-Ten-Design-Mistakes-NN_g.pdf">NN/g: Weblog usability</a></li>
+<li><a href="https://www.dreamhost.com/blog/homepage-hero-design/">DreamHost: hero design</a> · <a href="https://bookmarksfor.dev/inspiration/developer-portfolio-inspiration">bookmarksfor.dev</a> · <a href="https://www.itechguides.com/21-best-developer-portfolio-examples-to-study-in-2026/">itechguides 2026</a></li>
+<li><a href="https://www.figma.com/resource-library/web-design-trends/">Figma: web design trends</a> · <a href="https://bubble.io/blog/web-design-trends/">Bubble 2026</a> · <a href="https://daveyandkrista.com/2026-design-trends/">Davey &amp; Krista 2026</a> · <a href="https://www.adobe.com/express/learn/blog/graphic-design-trends-2026">Adobe 2026</a> · <a href="https://muz.li/blog/font-pairings-2026/">Muzli font pairings 2026</a></li>
+<li><a href="https://www.indiehackers.com/post/how-i-went-from-4-to-100-waitlist-signups-in-30-days-by-building-in-public-de3025f5f5">Indie Hackers: building in public</a></li>
+</ul>
+<p class="mono" style="letter-spacing:.06em">Forbehold: mange av kildene er blogger og leverandørsider. «Sekunder»-tallene kommer fra forskning på CV-er.</p>
+</main>
+<div class="sw"><a href="research.html" aria-current="page">Research</a><span class="sep"></span><a href="v1.html">1 Answer</a><a href="v2.html">2 Index</a><a href="v3.html">3 Spread</a><a href="v4.html">4 Workbench</a><span class="sep"></span><button data-acc="violet">Violet</button><button data-acc="ink">Ink</button><button data-acc="clay">Clay</button></div><script>
+const R=document.documentElement;
+document.querySelectorAll(".tt").forEach(b=>b.onclick=()=>{const n=R.dataset.theme==="dark"?"light":"dark";R.dataset.theme=n;localStorage.theme=n});
+const setAcc=a=>{R.dataset.accent=a;localStorage.accent=a;document.querySelectorAll("[data-acc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.acc===a))};
+document.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>setAcc(b.dataset.acc));setAcc(R.dataset.accent);
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.dataset.ok="";setTimeout(()=>delete b.dataset.ok,1400)},()=>location.href="mailto:"+b.dataset.copy)}));
+const tick=()=>{const d=new Date(),t=d.toLocaleTimeString("en-GB",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"}),h=+t.slice(0,2);
+document.querySelectorAll("[data-clock]").forEach(e=>e.textContent=t);document.querySelectorAll("[data-awake]").forEach(e=>e.textContent=h>=8&&h<23?"· probably awake":"· probably asleep")};tick();setInterval(tick,30000);
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add("in"),io.unobserve(x.target))),{threshold:.08});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script></body></html>

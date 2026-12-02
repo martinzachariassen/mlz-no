@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>A2 — Typeface &amp; expression explorer · mlz.no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<script>
+(()=>{const r=document.documentElement;r.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.dataset.v=localStorage.v||"1"})();
+</script>
+<style>
+/* ---------- Variants: each sets type + palette ---------- */
+:root{--radius:4px;--ease:cubic-bezier(.2,.7,.2,1)}
+/* 1 · Instrument — upright serif, one italic word. The 2026 default, done well. */
+[data-v="1"]{--fd:"Instrument Serif",serif;--fb:"Geist",system-ui,sans-serif;--fm:"Geist Mono",monospace;--dw:400;--ds:normal;--dt:-.025em;--dl:.98;--em-style:italic;--em-color:var(--accent)}
+[data-v="1"][data-theme=light]{--bg:#f4f2ee;--fg:#14130f;--fg2:#44413a;--fg3:#6b675d;--bd:#d9d5cb;--accent:#4d4691;--tint:#e4e0f7}
+[data-v="1"][data-theme=dark]{--bg:#121214;--fg:#eceae4;--fg2:#b9b6ad;--fg3:#8d8a82;--bd:#2c2c30;--accent:#a29aff;--tint:#25223f}
+/* 2 · Mono — everything in mono, like Dave Rupert. Techy, confident. */
+[data-v="2"]{--fd:"IBM Plex Mono",monospace;--fb:"IBM Plex Mono",monospace;--fm:"IBM Plex Mono",monospace;--dw:700;--ds:normal;--dt:-.06em;--dl:.95;--em-style:normal;--em-color:var(--accent)}
+[data-v="2"][data-theme=light]{--bg:#ebeff2;--fg:#101214;--fg2:#3b3d40;--fg3:#5c6166;--bd:#caced3;--accent:#4d4691;--tint:#dcd9f5}
+[data-v="2"][data-theme=dark]{--bg:#151619;--fg:#e9ebef;--fg2:#b5b7bb;--fg3:#8f9299;--bd:#2e3034;--accent:#a29aff;--tint:#26233f}
+/* 3 · Bricolage — chunky, friendly grotesque. Product/app-maker energy. */
+[data-v="3"]{--fd:"Bricolage Grotesque",sans-serif;--fb:"Geist",system-ui,sans-serif;--fm:"Geist Mono",monospace;--dw:700;--ds:normal;--dt:-.045em;--dl:.9;--em-style:normal;--em-color:var(--accent)}
+[data-v="3"][data-theme=light]{--bg:#f1efe8;--fg:#0f0f12;--fg2:#3e3e45;--fg3:#66666e;--bd:#d6d3c8;--accent:#5b3df5;--tint:#ddd6ff}
+[data-v="3"][data-theme=dark]{--bg:#0e0e11;--fg:#f1efe8;--fg2:#bdbbb3;--fg3:#8c8a84;--bd:#2a2a30;--accent:#9d8bff;--tint:#25204a}
+/* 4 · Fraunces — soft, warm "wonky" serif. Human, literary, memorable. */
+[data-v="4"]{--fd:"Fraunces",serif;--fb:"Newsreader",Georgia,serif;--fm:"Geist Mono",monospace;--dw:400;--ds:normal;--dt:-.03em;--dl:.95;--em-style:italic;--em-color:var(--accent)}
+[data-v="4"][data-theme=light]{--bg:#f6f0e6;--fg:#1d1710;--fg2:#4d4438;--fg3:#7a6f60;--bd:#ddd2bf;--accent:#b4411b;--tint:#f3d9c9}
+[data-v="4"][data-theme=dark]{--bg:#17130f;--fg:#f3ebdc;--fg2:#c4b9a5;--fg3:#948a79;--bd:#332b22;--accent:#f08a5d;--tint:#3a2418}
+/* 5 · Evolve — today's brand (Newsreader italic + Plex Mono), just tightened. */
+[data-v="5"]{--fd:"Newsreader",serif;--fb:"IBM Plex Mono",monospace;--fm:"IBM Plex Mono",monospace;--dw:500;--ds:italic;--dt:-.02em;--dl:.96;--em-style:italic;--em-color:var(--accent)}
+[data-v="5"][data-theme=light]{--bg:#ebeff2;--fg:#101214;--fg2:#3b3d40;--fg3:#5c6166;--bd:#caced3;--accent:#4d4691;--tint:#dcd9f5}
+[data-v="5"][data-theme=dark]{--bg:#151619;--fg:#e9ebef;--fg2:#b5b7bb;--fg3:#8f9299;--bd:#2e3034;--accent:#a29aff;--tint:#26233f}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .4s var(--ease),color .4s var(--ease)}
+a{color:inherit}::selection{background:var(--tint)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--fm);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3)}
+.d{font-family:var(--fd);font-weight:var(--dw);font-style:var(--ds);letter-spacing:var(--dt);line-height:var(--dl);margin:0}
+.d em{font-style:var(--em-style);color:var(--em-color)}
+[data-v="1"] .d em,[data-v="4"] .d em{font-style:italic}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1.5px solid var(--fg);border-radius:var(--radius);text-decoration:none;font:500 12px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);background:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent)}}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.tag{font:500 11px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--bd);padding:5px 8px;border-radius:var(--radius);color:var(--fg2);display:inline-flex;gap:6px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:p 2s var(--ease) infinite}@keyframes p{50%{opacity:.2}}
+.rise{opacity:0;transform:translateY(10px);animation:r .9s var(--ease) forwards}@keyframes r{to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+
+/* Bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font:700 18px var(--fm);letter-spacing:-.04em;text-decoration:none}.logo i{color:var(--accent);font-style:normal}
+.bar nav{display:flex;gap:24px;font:500 12px var(--fm);letter-spacing:.14em;text-transform:uppercase}.bar nav a{text-decoration:none;color:var(--fg2)}.bar nav a:hover{color:var(--accent)}
+.tt{background:none;border:1px solid var(--bd);color:var(--fg3);border-radius:var(--radius);width:34px;height:34px;cursor:pointer}
+@media(max-width:640px){.bar nav{display:none}}
+
+/* Hero */
+.hero{min-height:92vh;padding:72px 0 40px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero h1{font-size:clamp(52px,12.5vw,168px)}
+.hero .lede{max-width:54ch;font-size:clamp(17px,1.6vw,20px);color:var(--fg2);margin:34px 0 28px}
+.hero .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid var(--bd)}
+.hero .meta div{display:flex;flex-direction:column;gap:2px}.hero .meta b{font-weight:500;font-size:15px}
+.orb{position:absolute;right:-40px;top:14%;width:min(38vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent),transparent 62%);opacity:.28;filter:blur(30px);pointer-events:none;animation:float 12s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-30px,24px)}}
+
+/* Sections */
+section{padding:96px 0;border-top:1px solid var(--bd)}
+.sec{display:grid;grid-template-columns:180px 1fr;gap:40px}@media(max-width:760px){.sec{grid-template-columns:1fr;gap:14px}}
+h2.d{font-size:clamp(36px,5.4vw,72px);margin-bottom:36px}
+.about p{margin:0 0 18px;max-width:60ch;color:var(--fg2);font-size:17px}
+.about .big{font-family:var(--fd);font-weight:var(--dw);font-style:var(--ds);letter-spacing:var(--dt);font-size:clamp(26px,3.4vw,42px);line-height:1.15;color:var(--fg);max-width:26ch}
+.about .big em{color:var(--accent)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);margin-top:40px}
+.vals div{background:var(--bg);padding:20px}.vals b{display:block;font-family:var(--fd);font-weight:var(--dw);font-style:var(--ds);font-size:26px;letter-spacing:var(--dt);margin-bottom:4px}.vals span{font-size:13px;color:var(--fg2)}
+
+/* Now */
+.now{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;padding:16px 20px;border:1px solid var(--bd);border-radius:var(--radius);background:color-mix(in oklab,var(--tint) 35%,var(--bg));font-size:14px}
+.now b{font-weight:500}
+
+/* Featured case */
+.case{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1.5px solid var(--fg);border-radius:var(--radius);overflow:hidden;margin-bottom:40px}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
+.case .l{padding:32px}.case .l h3{font-size:clamp(34px,4.6vw,60px);margin:10px 0 14px}.case .l p{color:var(--fg2);margin:0 0 16px;max-width:44ch}
+.case .pts{display:grid;gap:10px;margin:18px 0 22px;font-size:14px}.case .pts div{display:grid;grid-template-columns:90px 1fr;gap:12px}.case .pts span{color:var(--fg3);font:500 11px/1.9 var(--fm);letter-spacing:.14em;text-transform:uppercase}
+.case .r{background:var(--tint);padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:320px;position:relative;overflow:hidden}
+.case .r .chart{display:flex;align-items:flex-end;gap:10px;height:150px}.case .r .chart i{flex:1;background:var(--accent);border-radius:2px 2px 0 0;animation:grow 1.2s var(--ease) both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(0)}}
+.case .r code{font:500 12px var(--fm);background:var(--bg);padding:10px 12px;border-radius:var(--radius);display:block}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Project list */
+.list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--fg)}
+.list li{border-bottom:1px solid var(--bd)}
+.list a{display:grid;grid-template-columns:44px 1fr auto;gap:8px 18px;align-items:baseline;padding:22px 0;text-decoration:none;transition:padding .4s var(--ease)}
+.list .n{font:500 12px var(--fm);color:var(--fg3)}
+.list .t{font-family:var(--fd);font-weight:var(--dw);font-style:var(--ds);letter-spacing:var(--dt);font-size:clamp(26px,3.6vw,46px);line-height:1.05}
+.list .m{font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);text-align:right}
+.list .x{grid-column:2/4;color:var(--fg2);font-size:14px;max-width:62ch;max-height:0;opacity:0;overflow:hidden;transition:all .4s var(--ease)}
+@media(hover:hover){.list a:hover{padding-left:14px}.list a:hover .t{color:var(--accent)}.list a:hover .x{max-height:64px;opacity:1}}
+@media(hover:none){.list .x{max-height:none;opacity:1}}
+
+/* Apps */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.app{border:1.5px solid var(--fg);border-radius:26px;padding:16px;aspect-ratio:9/15;max-height:430px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(165deg,var(--tint),var(--bg) 62%);transition:transform .5s var(--ease)}
+@media(hover:hover){.app:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:8px 8px 0 var(--accent)}}
+.app .nt{width:56px;height:6px;border-radius:3px;background:var(--fg);align-self:center;opacity:.85}
+.app h3{font-size:38px;margin:12px 0 6px}.app p{margin:0;font-size:13px;color:var(--fg2)}
+
+/* CTA */
+.cta{text-align:center;padding:120px 0}.cta h2{font-size:clamp(48px,10vw,140px);margin:0 0 30px}.cta .links{justify-content:center}
+footer{padding:22px 0;border-top:1px solid var(--bd);font:12px var(--fm);color:var(--fg3)}footer .wrap{display:flex;justify-content:space-between}
+
+/* Switcher */
+.sw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;background:var(--fg);border-radius:10px;box-shadow:0 10px 30px #0006;max-width:calc(100vw - 20px);overflow-x:auto}
+.sw button{border:0;background:none;color:var(--bg);font:500 12px var(--fm);padding:9px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;opacity:.65}
+.sw button[aria-pressed=true]{background:var(--bg);color:var(--fg);opacity:1}
+.back{position:fixed;right:14px;top:70px;z-index:30;font:11px var(--fm);letter-spacing:.14em;text-transform:uppercase;background:var(--tint);color:var(--fg);padding:7px 10px;border-radius:var(--radius);text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="logo" href="#">mlz<i>.</i></a><nav><a href="#about">About</a><a href="#work">Work</a><a href="#apps">Apps</a><a href="#contact">Contact</a></nav><button class="tt" aria-label="Toggle theme" id="tt">◐</button></div></header>
+<a class="back" href="index.html">← proposals</a>
+
+<main>
+<div class="wrap hero">
+  <div class="orb" aria-hidden="true"></div>
+  <p class="mono rise">Senior Software Developer · Oslo</p>
+  <h1 class="d rise" style="animation-delay:.12s;margin-top:22px">Who is <em>Martin</em> Zachariassen?</h1>
+  <p class="lede rise" style="animation-delay:.26s">A backend developer building privacy-first tools, open-source infrastructure and — next — apps. This is the short version of who I am and what I make.</p>
+  <div class="links rise" style="animation-delay:.4s"><a class="btn solid" href="#work">See my work ↓</a><a class="btn" href="#apps">Apps in the making</a></div>
+  <div class="meta rise" style="animation-delay:.55s">
+    <div><span class="mono">Based in</span><b>Oslo, Norway</b></div>
+    <div><span class="mono">Focus</span><b>Backend · APIs · Infra</b></div>
+    <div><span class="mono">Open source</span><b>10+ public repos</b></div>
+    <div><span class="mono">Status</span><b><span class="dot" style="display:inline-block;margin-right:6px"></span>Building my first apps</b></div>
+  </div>
+</div>
+
+<section id="about"><div class="wrap sec">
+  <div class="mono">01 — About</div>
+  <div class="about reveal">
+    <p class="big">I build the quiet parts of the internet — and I care about the details <em>nobody sees.</em></p>
+    <p>[Draft] Two or three honest sentences: what you do at work, what you do for fun, and what ties it together. This is the paragraph visitors actually read, so write it like you'd say it.</p>
+    <p>[Draft] Outside work: WoW UI tinkering, a Neovim config, dotfiles that rebuild a Mac from scratch.</p>
+    <div class="vals">
+      <div><b>Privacy by default</b><span>Analytics without cookies. Shorteners that don't profile.</span></div>
+      <div><b>Small &amp; self-hostable</b><span>One binary, one SQLite file. No platform required.</span></div>
+      <div><b>Reproducible</b><span>Terraform, dotfiles, one-command setup. Nothing by hand.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap sec">
+  <div class="mono">02 — Work</div>
+  <div>
+    <div class="now reveal" style="margin-bottom:40px"><span class="mono">Now</span><span><b>Building</b> App One</span><span><b>Shipping</b> analytics.mlz.no updates</span><span><b>Tinkering</b> Neovim</span></div>
+    <h2 class="d reveal">Things I've <em>made</em></h2>
+
+    <article class="case reveal">
+      <div class="l"><span class="tag">Featured</span><h3 class="d">analytics<em>.mlz.no</em></h3>
+        <p>Cookie-free, self-hostable web analytics — because most sites don't need a consent banner to count visits.</p>
+        <div class="pts"><div><span>Problem</span>Analytics tools are heavy, track people, and need cookie banners.</div><div><span>Approach</span>One Go binary, one SQLite file, a 1.1 KB script, React dashboard.</div><div><span>Result</span>Runs this site's stats. Self-host in minutes.</div></div>
+        <div class="links"><a class="btn solid" href="#">Live demo ↗</a><a class="btn" href="#">Source ↗</a></div></div>
+      <div class="r"><div class="chart"><i style="height:30%"></i><i style="height:52%;animation-delay:.1s"></i><i style="height:40%;animation-delay:.2s"></i><i style="height:76%;animation-delay:.3s"></i><i style="height:60%;animation-delay:.4s"></i><i style="height:100%;animation-delay:.5s"></i><i style="height:72%;animation-delay:.6s"></i></div><code>&lt;script src="…/script.js"&gt; <span style="color:var(--fg3)">// 1.1 KB</span></code></div>
+    </article>
+
+    <ul class="list reveal">
+      <li><a href="#"><span class="n">01</span><span class="t">hlekkr</span><span class="m">Kotlin · Ktor</span><span class="x">Privacy-first URL shortener that counts clicks but never profiles you.</span></a></li>
+      <li><a href="#"><span class="n">02</span><span class="t">domeneshop-mcp</span><span class="m">TypeScript · MCP</span><span class="x">Manage domains and DNS from Claude. Installable with Homebrew.</span></a></li>
+      <li><a href="#"><span class="n">03</span><span class="t">mlz-design</span><span class="m">React · Tailwind v4</span><span class="x">This brand as an installable design-system package.</span></a></li>
+      <li><a href="#"><span class="n">04</span><span class="t">ip.mlz.no</span><span class="m">Go · Cloud Run</span><span class="x">"What is my IP" — static site plus a tiny Go service. Live.</span></a></li>
+      <li><a href="#"><span class="n">05</span><span class="t">MLZ_UI</span><span class="m">Lua · WoW</span><span class="x">One-click, fully undoable clean UI setup wizard for World of Warcraft.</span></a></li>
+      <li><a href="#"><span class="n">06</span><span class="t">dotfiles</span><span class="m">Shell</span><span class="x">A fresh Mac to a full workstation with one idempotent command.</span></a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="apps"><div class="wrap sec">
+  <div class="mono">03 — Apps</div>
+  <div>
+    <h2 class="d reveal" style="margin-bottom:14px">Coming <em>soon</em></h2>
+    <p class="reveal" style="color:var(--fg2);max-width:54ch;margin:0 0 36px">Moving from tools to products. Each app gets its own page, changelog and a launch note.</p>
+    <div class="apps reveal">
+      <div class="app"><span class="nt"></span><div><span class="tag"><span class="dot"></span>Building</span><h3 class="d">App One</h3><p>Working title. One sentence on the problem it solves.</p></div></div>
+      <div class="app"><span class="nt"></span><div><span class="tag">Designing</span><h3 class="d">App Two</h3><p>Working title. One sentence on the problem it solves.</p></div></div>
+      <div class="app"><span class="nt"></span><div><span class="tag">Idea</span><h3 class="d">App Three</h3><p>Working title. One sentence on the problem it solves.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta" id="contact"><div class="wrap"><h2 class="d reveal">Say <em>hi.</em></h2><div class="links reveal"><a class="btn solid" href="mailto:hi@mlz.no">hi@mlz.no</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 · Martin Zachariassen</span><span>59°N · 10°E</span></div></footer>
+
+<div class="sw" role="group" aria-label="Typeface">
+  <button data-v="1">1 Instrument</button><button data-v="2">2 Mono</button><button data-v="3">3 Bricolage</button><button data-v="4">4 Fraunces</button><button data-v="5">5 Evolve</button>
+</div>
+<script>
+const r=document.documentElement,bs=[...document.querySelectorAll(".sw button")];
+const set=v=>{r.dataset.v=v;localStorage.v=v;bs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))};
+bs.forEach(b=>b.onclick=()=>set(b.dataset.v));set(r.dataset.v);
+document.getElementById("tt").onclick=()=>{const n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;localStorage.theme=n};
+addEventListener("keydown",e=>{if(e.key>="1"&&e.key<="5"&&!e.metaKey&&!e.ctrlKey)set(e.key)});
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add("in"),io.unobserve(x.target))),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
