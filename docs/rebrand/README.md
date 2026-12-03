@@ -15,7 +15,7 @@ use the bar at the bottom of each one to move between pages.
 
 The mockups are prototypes, not production code. They load fonts from Google
 Fonts and use inline `<style>` and `<script>`, which the site's CSP forbids
-(see [Implementation](#implementation)). Text in `[brackets]` and all build
+(see [Implementation](#10-implementation)). Text in `[brackets]` and all build
 log entries are placeholders.
 
 Earlier rounds of exploration are kept in
@@ -53,7 +53,7 @@ in [`explorations/instrument2/research.html`](explorations/instrument2/research.
 | Most homepages show 3–4 projects, usually as a text list. | The home page shows one case study and three rows, and links to `/projects` for the rest. |
 | Photos of real people build trust (NN/g). | A real portrait sits in the hero. |
 | "Now" sections are a common sign of a living site. | A dated Now card on home links to a full `/now` page. |
-| Short homepages, with detail one click away. | The site has several pages instead of one long one, and every page has its own `.html` file. |
+| Short homepages, with detail one click away. | The site has several pages instead of one long one, and every page is built to its own `.html` file (see [Framework](#9-framework-astro)). |
 | One clear contact action works better than a row of icons. | One primary "copy email" button, with GitHub and LinkedIn as secondary buttons. |
 | Small details are what visitors remember. | Oslo local time in the top bar, coordinates, and a colophon that says "No cookies, no trackers". |
 | 2026 trends move away from sterile "clean and competent" towards warm neutrals and oversized serif type next to small text. | A warm paper palette, Instrument Serif display, and Geist / Geist Mono for text and labels. |
@@ -276,20 +276,83 @@ Content still needed from Martin:
 - Without JS, the content is still all there: reveals start visible, the
   full project list shows, and copy falls back to `mailto:`.
 
-## 9. Implementation
+## 9. Framework: Astro
+
+The rebrand moves the site from hand-written HTML to **Astro** with static
+output. The deployed result is still plain HTML and CSS on Firebase Hosting,
+with no server and no client-side framework. What changes is that there is
+now a build step.
+
+### 9.1 Why
+
+The same content appears in several places. Projects show on `/` and
+`/projects`, apps on `/` and `/apps`, Now on `/` and `/now` with a monthly
+archive. Case studies share one template (6.2). Without a build step, that
+means either copying content between files by hand or loading it with JS in
+the browser. The second breaks the rule that all content is there without JS
+(section 8). Every page is rewritten for the rebrand anyway, so switching now
+costs almost nothing, while switching later would mean doing the work twice.
+
+Alternatives that were considered and rejected:
+
+| Option | Why not |
+| --- | --- |
+| Next.js (static export) | Ships the React runtime and inline bootstrap scripts that conflict with `script-src 'self'`. Far more than the site needs. |
+| Eleventy / Build Awesome | Technically a good fit, but the project was renamed in March 2026, moved under Font Awesome and is moving towards a paid Pro tier. That uncertainty isn't worth taking on. |
+| `bun build ./index.html` | Bundles CSS and JS, but has no templates or data, so it doesn't solve the problem. |
+| A home-grown Bun templating script | Ends up as a worse Astro without schemas, a dev server or archive routes. |
+| A headless CMS | One author writing monthly doesn't need one. Markdown and YAML in git are enough. |
+
+Astro is MIT-licensed. Its team joined Cloudflare in January 2026, and Astro
+says it will keep supporting every deploy target.
+
+### 9.2 Decisions
+
+| Area | Decision |
+| --- | --- |
+| **Version and mode** | Astro 6, `output: 'static'`, no adapter. Pages are `.astro` components with plain TypeScript in `<script>`, and no UI framework integration (no React, Svelte or Vue). |
+| **Runtime** | Node from `mise.toml` (Astro 6 needs Node 22 or later, and the pin is 26). Bun stays the package manager and runner: `bun run dev`, `bun run build`. |
+| **Layout** | `src/pages/` for routes, `src/layouts/` and `src/components/` for markup, `src/styles/` for global CSS, `src/scripts/` for behaviour, `src/content/` for data. `public/` keeps only files that are served verbatim: `brand/`, `assets/`, `favicon.ico`, `robots.txt`. |
+| **Brand** | `public/brand/` stays where it is. The `/brand/` URLs and the jsDelivr links (`…@brand-vX.Y.Z/public/brand/`) both depend on that path. `bun run brand` keeps writing into it, and the site reads its tokens from `/brand/tokens.css`. |
+| **Content** | Content Collections with Zod schemas (`import { z } from 'astro/zod'`) in `src/content.config.ts`:<br>• `projects`: one YAML file with `name`, `description`, `stack`, `category`, `url`, `featured`, `caseStudy`<br>• `apps`: one YAML file with `name`, `description`, `status`, `progress`, `milestones`, `targetDate`, and `log` entries<br>• `now`: one Markdown file per month, where the newest is `/now` and older ones are the archive<br>• `work`: one Markdown file per case study, rendered by a single template<br>A missing or wrong field fails the build. |
+| **Markdown** | Plain Markdown, no MDX. A case study's decisions table is a Markdown table. Add MDX only if a case study needs a component. |
+| **Styling** | Plain CSS on the brand custom properties, no Tailwind (`brand/tailwind.css` stays an export for other projects). Scoped `<style>` in components is fine, because it is emitted as an external file (see CSP). |
+| **CSP** | The header in `firebase.json` stays the only policy, and Astro's CSP meta tag is not used. `build.inlineStylesheets: 'never'`, and script inlining turned off as well (`vite.build.assetsInlineLimit: 0`, to be confirmed in PR 0). Never use `is:inline`, `define:vars` or `style=""`. Values like progress widths go through `data-*` attributes or classes. `verify.sh` fails if `dist/` contains an inline `<style>`, a `<script>` without `src` or a `style=` attribute. |
+| **URLs** | Proposal: `build.format: 'file'` and `trailingSlash: 'never'` in Astro, with `cleanUrls: true` in `firebase.json`, so `src/pages/now.astro` → `now.html` → served as `/now`. Settle this in PR 0 against `verify.sh`, including how `/now/` and `/now.html` behave. |
+| **Caching** | Astro's hashed output under `/_astro/` gets a `public, max-age=31536000, immutable` block in `firebase.json`, after the catch-all. Everything else keeps today's policy. |
+| **Fonts** | Plain `@font-face` pointing at `/brand/fonts/*.woff2`, not Astro's Fonts API, because the files are part of the brand contract. Preload the display face from the layout. |
+| **Images** | The portrait and the dashboard screenshot go through `astro:assets` (`<Image>`, with AVIF/WebP and fixed dimensions). Icons, social card and brand PNGs stay in `public/`. |
+| **Generated files** | `sitemap.xml` and `llms.txt` become endpoints (`src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`) built from the collections. No `@astrojs/sitemap`, because it changes the file names that `robots.txt` points at. `404.astro` builds `404.html`. |
+| **JS** | Keep it small and progressive: theme, copy email, reveal, filters. One `<script>` per component, bundled by Astro. No view transitions, because their inline scripts break the CSP. |
+| **Types** | Astro's `strict` tsconfig. `astro check` runs in CI, which needs `@astrojs/check` and `typescript` as dev dependencies. |
+| **Lint and format** | Biome stays. Extend `files.includes` to `src/**` and `astro.config.ts`, and turn on `html.experimentalFullSupportEnabled` for `.astro` files. If it turns out to be noisy, fall back to Biome's script-only mode rather than adding Prettier. |
+| **CI and deploy** | `ci.yml`, `deploy.yml` and `preview.yml` run `bun run build` before `verify.sh`. `firebase.json` serves `dist/` (`"public": "dist"`), and `dist/` is gitignored. Dependabot's existing `bun` group covers Astro. |
+
+Not added: a UI framework, Tailwind for the site, MDX, a CMS, view
+transitions, adapters, Astro DB or Actions. Each would need its own
+decision.
+
+### 9.3 Docs to update
+
+"No build step" is written into `CLAUDE.md`, the `package.json` description,
+comments in `firebase.json` and `deploy.yml`, and `scripts/verify.sh`. PR 0
+updates them. The colophon's "Static HTML on Firebase Hosting" is still true.
+
+## 10. Implementation
 
 Constraints from this repo that the mockups do not yet respect:
 
 - **CSP** (`firebase.json`): `style-src 'self'`, `script-src 'self'
   https://t.mlz.no`, `font-src 'self'`. This rules out inline `<style>`,
-  `style=""` attributes, inline `<script>` and Google Fonts. Move all styles
-  to `public/css/*.css` and all behaviour to `public/js/*.js`. Replace
-  per-element `style` (bar heights, animation delays, progress widths) with
-  classes or `data-*` attributes read by CSS.
-- **URLs**: `cleanUrls` and `trailingSlash` are `false`. Pages live at
-  `public/work/analytics/index.html` and so on. Check with `scripts/verify.sh`
-  and the emulator how `/now` and `/now/` resolve before linking, and update
-  `sitemap.xml`, `llms.txt` and the 404 page.
+  `style=""` attributes, inline `<script>` and Google Fonts. In Astro this
+  means the rules in 9.2: styles in `src/styles/` or component `<style>`,
+  behaviour in component `<script>` or `src/scripts/`, both emitted as
+  external files. Replace per-element `style` (bar heights, animation delays,
+  progress widths) with classes or `data-*` attributes read by CSS.
+- **URLs**: decided in PR 0 (see 9.2). Pages are routes in `src/pages/`,
+  such as `src/pages/work/[slug].astro` and `src/pages/now.astro`.
+  `sitemap.xml` and `llms.txt` are generated, and the 404 page is
+  `src/pages/404.astro`.
 - **Brand**: change colours, fonts and the `fg-muted`, `card` and `tint`
   tokens in `public/brand/tokens.json` only, then run `bun run brand`, which
   regenerates `tokens.css`, `tailwind.css`, `brand.json` and the BRAND.md
@@ -300,14 +363,21 @@ Constraints from this repo that the mockups do not yet respect:
   woff2 files with their OFL licence files to `public/brand/fonts/`. Preload
   the display face.
 - **Reuse**: `theme-init.js`, `theme-toggle.js`, `copy-email.js`, the toast
-  and the motion CSS already exist. Extend them rather than duplicating.
-- **Checks**: `bun run lint`, `bun run brand:check`, `scripts/verify.sh`.
+  and the motion CSS already exist. Move them into `src/` rather than
+  rewriting them. `theme-init.js` must run before first paint, so it stays an
+  external file in `public/` that is loaded from `<head>`.
+- **Checks**: `bun run lint`, `bun run brand:check`, `astro check`,
+  `bun run build`, `scripts/verify.sh` (against `dist/`).
 
 Suggested order, one PR each:
 
+0. Astro scaffold: today's site rebuilt in Astro with the same output.
+   `firebase.json` points at `dist/`, the CI and deploy steps are updated,
+   URL and CSP rules are settled (9.2), and `verify.sh` is green. No visual
+   change.
 1. Brand v2: tokens, fonts, regenerated files
-2. Shared CSS and JS: bar, buttons, rows, footer, motion
+2. Shared layout and components: bar, buttons, rows, footer, motion
 3. Home
-4. `/projects` and `/work/analytics`
-5. `/apps` and `/now`
-6. Sitemap, `llms.txt`, 404 page, release
+4. `projects` and `work` collections, `/projects` and `/work/analytics`
+5. `apps` and `now` collections, `/apps` and `/now` with archive
+6. Generated sitemap and `llms.txt`, 404 page, release
