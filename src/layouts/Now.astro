@@ -1,0 +1,103 @@
+---
+// One month of /now: the newest at /now, older ones at /now/YYYY-MM.
+import { monthName, type NowEntry, nowEntries, nowRows } from "../lib/now";
+import Base from "./Base.astro";
+import "../styles/page.css";
+import "../styles/now.css";
+
+interface Props {
+  entry: NowEntry;
+}
+
+const { entry } = Astro.props;
+const entries = await nowEntries();
+const latest = entries[0]?.id === entry.id;
+const earlier = entries.filter((e) => e.id !== entry.id);
+const month = monthName(entry.id);
+const rows = nowRows(entry);
+
+const updated = entry.data.updated;
+const updatedText = updated.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const path = latest ? "/now" : `/now/${entry.id}`;
+---
+
+<Base
+  title={latest ? "Now · Martin Zachariassen" : `Now, ${month} · Martin Zachariassen`}
+  description={latest
+    ? "What Martin Zachariassen is doing now: what he is building, working on, learning and reading."
+    : `What Martin Zachariassen was doing in ${month}.`}
+  canonical={`https://mlz.no${path}`}
+>
+  <div class="wrap">
+    <div class="page-head">
+      {
+        latest ? (
+          <p class="crumb label rise">
+            Now · <span class="dot" aria-hidden="true" /> Updated{" "}
+            <time datetime={updated.toISOString().slice(0, 10)}>{updatedText}</time>
+          </p>
+        ) : (
+          <p class="crumb label rise">
+            <a href="/now">Now</a> / {month}
+          </p>
+        )
+      }
+      {
+        latest ? (
+          <h1 class="display rise delay-100">What I’m doing <em>now</em></h1>
+        ) : (
+          <h1 class="display rise delay-100">What I was doing <em>then</em></h1>
+        )
+      }
+      {
+        latest ? (
+          <p class="lede rise delay-200">
+            What I’d tell you if we hadn’t talked in a while. A{" "}
+            <a href="https://nownownow.com/about" rel="noopener noreferrer">/now page</a>, updated every
+            month or so.
+          </p>
+        ) : (
+          <p class="lede rise delay-200">
+            {month}, last updated{" "}
+            <time datetime={updated.toISOString().slice(0, 10)}>{updatedText}</time>. For what’s
+            going on today, see <a href="/now">/now</a>.
+          </p>
+        )
+      }
+    </div>
+
+    <dl class="now-rows rise delay-300">
+      {
+        rows.map(({ label, body }) => (
+          <div class="now-row">
+            <dt class="label" set:html={label} />
+            <dd set:html={body} />
+          </div>
+        ))
+      }
+    </dl>
+
+    {
+      earlier.length > 0 && (
+        <section class="now-archive" aria-labelledby="earlier-title" data-reveal>
+          <h2 class="display" id="earlier-title">{latest ? "Earlier" : "Other months"}</h2>
+          <ul>
+            {earlier.map((e) => (
+              <li>
+                <a href={e === entries[0] ? "/now" : `/now/${e.id}`}>
+                  <span>{e === entries[0] ? `${monthName(e.id)} (now)` : monthName(e.id)}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>

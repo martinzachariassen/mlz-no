@@ -1,0 +1,8 @@
+---
+import Now from "../layouts/Now.astro";
+import { nowEntries } from "../lib/now";
+
+const [latest] = await nowEntries();
+---
+
+<Now entry={latest} />

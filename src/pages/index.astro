@@ -7,6 +7,7 @@ import CopyEmail from "../components/CopyEmail.astro";
 import Pill from "../components/Pill.astro";
 import Row from "../components/Row.astro";
 import Base from "../layouts/Base.astro";
+import { monthName, nowEntries } from "../lib/now";
 import "../styles/chart.css";
 import "../styles/home.css";
 
@@ -15,24 +16,10 @@ const feature = projects.find((p) => p.data.caseStudy);
 const featured = projects.filter((p) => p.data.featured);
 if (!feature) throw new Error("projects.yaml needs one entry with caseStudy");
 
-// Moves to the apps and now collections in a later change; until then the
-// home page is the only place these are shown.
-const now = {
-  month: "Dec 2026",
-  lines: [
-    { label: "Building", text: "Lyng, in TestFlight", active: true },
-    { label: "Improving", text: "analytics.mlz.no" },
-    { label: "Maintaining", text: "domeneshop-mcp" },
-  ],
-};
+const [latestNow] = await nowEntries();
+const now = { month: monthName(latestNow.id, true), lines: latestNow.data.card };
 
-const apps = [
-  {
-    name: "Lyng",
-    text: "A running and walking app for Apple Watch and iPhone, for people who exercise for fun.",
-    status: "TestFlight",
-  },
-];
+const apps = (await getCollection("apps")).map(({ id, data }) => ({ id, ...data }));
 
 const person = {
   "@context": "https://schema.org",
@@ -201,8 +188,8 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       </div>
       <ul class="rows">
         {
-          apps.map(({ name, text, status }) => (
-            <Row href="/apps" title={name} text={text} meta={status} />
+          apps.map(({ id, name, description, status }) => (
+            <Row href={`/apps#${id}`} title={name} text={description} meta={status} />
           ))
         }
       </ul>
