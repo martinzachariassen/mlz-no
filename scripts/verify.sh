@@ -58,6 +58,21 @@ else
   echo "$inline"
 fi
 
+# sitemap.xml is built from src/lib/pages.ts, a list kept by hand: a new page
+# that isn't added there would be missing from the sitemap and llms.txt.
+missing=""
+while IFS= read -r file; do
+  path="/${file#dist/}"
+  path="${path%.html}"
+  [ "$path" = "/index" ] && path="/"
+  grep -qF "<loc>https://mlz.no$path</loc>" dist/sitemap.xml || missing="$missing $path"
+done < <(find dist -name '*.html' ! -name '404.html' | sort)
+if [ -z "$missing" ]; then
+  ok "sitemap.xml lists every page in dist/"
+else
+  bad "sitemap.xml is missing:$missing (add them in src/lib/pages.ts)"
+fi
+
 # Response headers for a URL, one per line.
 headers() { curl -s -D - -o /dev/null "$1"; }
 
@@ -127,7 +142,7 @@ else
 fi
 
 # The brand baseline is linked live from other origins (BRAND.md).
-for path in /brand/tokens.css /brand/tokens.json /brand/brand.json /brand/tailwind.css /brand/BRAND.md /brand/logo/mark.svg /llms.txt; do
+for path in /brand/tokens.css /brand/tokens.json /brand/brand.json /brand/tailwind.css /brand/BRAND.md /brand/logo/mark.svg /llms.txt /sitemap.xml /robots.txt; do
   status="$(curl -s -o /dev/null -w '%{http_code}' "$base$path")"
   if [ "$status" = "200" ]; then ok "$path is served"; else bad "$path returned $status"; fi
 done

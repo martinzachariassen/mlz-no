@@ -18,7 +18,9 @@ no UI framework, no client-side router.
   without the extension (`cleanUrls`). Layouts and components are in
   `src/layouts/` and `src/components/`, CSS in `src/styles/`, scripts in
   `src/scripts/`. `public/` holds only files served verbatim (`brand/`,
-  `assets/`, `theme-init.js`, the root text files).
+  `assets/`, `theme-init.js`, `robots.txt`, `favicon.ico`). `sitemap.xml`
+  and `llms.txt` are generated (`src/pages/*.ts`) from the page list in
+  `src/lib/pages.ts`: add a new page there, or `verify.sh` fails.
 - The CSP allows no inline styles or scripts, so nothing may be inlined into
   the HTML: no `<style>` or `<script>` with a body, no `style=""`, no
   `define:vars`, no `is:inline` except on a `<script src>` that must stay
