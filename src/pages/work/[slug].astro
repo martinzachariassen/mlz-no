@@ -3,6 +3,8 @@ import { Picture } from "astro:assets";
 import { getCollection, getEntry } from "astro:content";
 import Button from "../../components/Button.astro";
 import Base from "../../layouts/Base.astro";
+import { site } from "../../lib/pages";
+import { author } from "../../lib/schema";
 import "../../styles/page.css";
 import "../../styles/work.css";
 
@@ -55,12 +57,25 @@ const meta = [
 ];
 const caseNumber = String(number).padStart(2, "0");
 const windowTitle = `${data.title}${data.titleEm}`;
+
+const jsonLd = {
+  "@type": project.data.source ? "SoftwareSourceCode" : "CreativeWork",
+  name: project.data.name,
+  headline: windowTitle,
+  description: data.description,
+  url: `${site}/work/${entry.id}`,
+  ...(project.data.source && { codeRepository: project.data.source }),
+  sameAs: project.data.url,
+  keywords: project.data.stack,
+  author,
+};
 ---
 
 <Base
   title={`${data.title}${data.titleEm} · Case study · Martin Zachariassen`}
   description={data.description}
-  canonical={`https://mlz.no/work/${entry.id}`}
+  type="article"
+  jsonLd={jsonLd}
 >
   <div class="wrap">
     <div class="page-head">

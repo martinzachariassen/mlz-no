@@ -10,6 +10,8 @@ import Pill from "../components/Pill.astro";
 import Row from "../components/Row.astro";
 import Base from "../layouts/Base.astro";
 import { monthName, nowEntries } from "../lib/now";
+import { site } from "../lib/pages";
+import { person, personId, websiteId } from "../lib/schema";
 import "../styles/home.css";
 
 const projects = await getCollection("projects");
@@ -20,28 +22,24 @@ if (!feature) throw new Error("projects.yaml needs one entry with caseStudy");
 const [latestNow] = await nowEntries();
 const now = { month: monthName(latestNow.id, true), lines: latestNow.data.card };
 
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Martin Zachariassen",
-  url: "https://mlz.no",
-  jobTitle: "Senior Software Developer",
-  worksFor: { "@type": "Organization", name: "Storebrand Livsforsikring" },
-  email: "hi@mlz.no",
-  homeLocation: {
-    "@type": "Place",
-    name: "Oslo, Norway",
-  },
-  knowsAbout: [
-    "Backend systems",
-    "System architecture",
-    "APIs",
-    "DevOps",
-    "Observability",
-  ],
-  sameAs: [
-    "https://github.com/martinzachariassen",
-    "https://linkedin.com/in/martinzachariassen",
+const jsonLd = {
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: "Martin Zachariassen",
+      url: `${site}/`,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site}/#page`,
+      url: `${site}/`,
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+    person,
   ],
 };
 
@@ -52,31 +50,10 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
 <Base
   title="Martin Zachariassen — Senior Software Developer"
   description="Backend developer in Oslo. I make privacy-first tools, small open-source infrastructure and, next, a few apps of my own."
-  canonical="https://mlz.no/"
+  ogTitle="Martin Zachariassen"
+  ogDescription="Backend developer in Oslo. Privacy-first tools, small open-source infrastructure and, next, a few apps of my own."
+  jsonLd={jsonLd}
 >
-  <Fragment slot="head">
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Martin Zachariassen" />
-    <meta property="og:url" content="https://mlz.no/" />
-    <meta property="og:title" content="Martin Zachariassen" />
-    <meta
-      property="og:description"
-      content="Backend developer in Oslo. Privacy-first tools, small open-source infrastructure and, next, a few apps of my own."
-    />
-    <meta property="og:locale" content="en_GB" />
-    <meta property="og:image" content="https://mlz.no/assets/social/og.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Martin Zachariassen — Senior Software Developer"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- A data block, not a script: the CSP's script-src does not apply. -->
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
-  </Fragment>
 
   <div class="wrap hero">
     <div>

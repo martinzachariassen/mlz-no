@@ -1,6 +1,8 @@
 ---
 // One month of /now: the newest at /now, older ones at /now/YYYY-MM.
 import { monthName, type NowEntry, nowEntries, nowRows } from "../lib/now";
+import { site } from "../lib/pages";
+import { author } from "../lib/schema";
 import Base from "./Base.astro";
 import "../styles/page.css";
 import "../styles/now.css";
@@ -24,6 +26,14 @@ const updatedText = updated.toLocaleDateString("en-GB", {
   timeZone: "UTC",
 });
 const path = latest ? "/now" : `/now/${entry.id}`;
+
+const jsonLd = {
+  "@type": "WebPage",
+  url: `${site}${path}`,
+  name: latest ? "Now" : `Now, ${month}`,
+  dateModified: updated.toISOString(),
+  author,
+};
 ---
 
 <Base
@@ -31,7 +41,9 @@ const path = latest ? "/now" : `/now/${entry.id}`;
   description={latest
     ? "What Martin Zachariassen is doing now: what he is building, working on, learning and reading."
     : `What Martin Zachariassen was doing in ${month}.`}
-  canonical={`https://mlz.no${path}`}
+  type="article"
+  modified={updated}
+  jsonLd={jsonLd}
 >
   <div class="wrap">
     <div class="page-head">

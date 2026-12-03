@@ -73,6 +73,30 @@ else
   bad "sitemap.xml is missing:$missing (add them in src/lib/pages.ts)"
 fi
 
+# Base.astro gives every indexable page a canonical URL on mlz.no and a share
+# card; 404 must stay out of the index, with neither.
+untagged=""
+while IFS= read -r file; do
+  path="/${file#dist/}"
+  path="${path%.html}"
+  [ "$path" = "/index" ] && path="/"
+  if ! grep -qF "<link rel=\"canonical\" href=\"https://mlz.no$path\">" "$file" ||
+    ! grep -qF '<meta property="og:image" content="https://mlz.no/' "$file"; then
+    untagged="$untagged ${file#dist/}"
+  fi
+done < <(find dist -name '*.html' ! -name '404.html' | sort)
+if [ -z "$untagged" ]; then
+  ok "every page in dist/ has a canonical URL and an og:image"
+else
+  bad "missing canonical or og:image:$untagged (render them through Base.astro)"
+fi
+if grep -qF '<meta name="robots" content="noindex"' dist/404.html &&
+  ! grep -qF 'rel="canonical"' dist/404.html; then
+  ok "404.html is noindex, with no canonical"
+else
+  bad "404.html must be noindex and have no canonical"
+fi
+
 # Base.astro loads the analytics.mlz.no tracker: a page that bypasses it is
 # never counted, and nothing else would notice.
 untracked="$(grep -rLF --include='*.html' 'src="https://t.mlz.no/api/script.js"' dist || true)"
