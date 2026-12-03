@@ -10,7 +10,7 @@ use the bar at the bottom of each one to move between pages.
 | [`mockups/index.html`](mockups/index.html) | `/` |
 | [`mockups/work-analytics.html`](mockups/work-analytics.html) | `/work/analytics` |
 | [`mockups/projects.html`](mockups/projects.html) | `/projects` |
-| [`mockups/apps.html`](mockups/apps.html) | `/apps` |
+| [`mockups/apps.html`](mockups/apps.html) | `/apps`, deferred (see [3](#3-information-architecture)) |
 | [`mockups/now.html`](mockups/now.html) | `/now` |
 
 The mockups are prototypes, not production code. They load fonts from Google
@@ -31,8 +31,7 @@ Only `mockups/` is binding.
    does, where, and how to reach him.
 2. Show **proof, not claims**: the strongest project first, as a case study
    with a problem, an approach and an outcome.
-3. Make **all projects** findable, and the **upcoming apps** visible with
-   real progress instead of empty "coming soon" cards.
+3. Make **all projects** findable.
 4. Feel personal and crafted, not like a template: warm, editorial, quiet.
 
 Non-goals: a blog, a CV page, skill bars, a newsletter platform, tracking of
@@ -62,16 +61,20 @@ in [`explorations/instrument2/research.html`](explorations/instrument2/research.
 ## 3. Information architecture
 
 ```
-/                 Home: hero, selected work, coming next, about, contact
+/                 Home: hero, selected work, about, contact
 /work/analytics   Case study 01 (later /work/<slug> for 1–2 more)
 /projects         All projects, filterable
-/apps             Apps in progress, build log, "hear when they launch"
 /now              What I'm doing now, dated, with an archive
 ```
 
 Top navigation on every page: **Work** (`/projects`, and also active on
-`/work/*`), **Apps**, **Now**, **Contact** (`/#contact`). The `mlz.` logo
+`/work/*`), **Now**, **Contact** (`/#contact`). The `mlz.` logo
 links home. The footer repeats the links as a text sitemap.
+
+`/apps` (6.4) and the home page's "Coming next" section are deferred until
+there is more than one app, or Lyng is on the App Store: with one app in
+TestFlight they would be mostly placeholders. Until then Lyng is mentioned in
+About and on the Now card.
 
 A short `/about` page is a planned follow-up once the about text is written.
 Home then keeps a single sentence and links to it.
@@ -196,14 +199,13 @@ Top to bottom:
 2. **Selected work**: the h2 "Selected *work*" with "All 10 projects →" on
    the right. The feature card for analytics, then three project rows
    (hlekkr, domeneshop-mcp, ip.mlz.no).
-3. **Coming next**: the h2 with "Progress and build log →" on the right.
-   One row per app (name, one line, status · %), each linking to `/apps`.
-4. **About**: a big serif statement ("I like the parts of software nobody
+3. **About**: the h2 "About *me*" (a "More about me →" link on the right
+   once `/about` exists), a big serif statement ("I like the parts of software nobody
    notices until they break, and I like it when *they don't.*"), 2–3
    sentences, and a facts list (Based in, Work, Off hours).
-5. **Contact** (`#contact`): a centred "Say *hi.*" at up to 160px, one
+4. **Contact** (`#contact`): a centred "Say *hi.*" at up to 160px, one
    sentence about replying, and the same three actions.
-6. Footer
+5. Footer
 
 ### 6.2 Case study `/work/analytics`
 
@@ -229,7 +231,7 @@ list of project rows, and "More on GitHub ↗". Initial list: analytics.mlz.no
 ✦, hlekkr, domeneshop-mcp, ip.mlz.no, mlz-design, mlz.no, homebrew-tap,
 dotfiles, nvim-config, MLZ_UI.
 
-### 6.4 Apps `/apps`
+### 6.4 Apps `/apps` (deferred, see 3)
 
 The h1 "Apps in *progress*", one large app card per app, then two columns:
 **Build log** and **Hear when they launch**. The launch column has a short
@@ -257,7 +259,6 @@ Content still needed from Martin:
 
 - [ ] A portrait (4:5, natural light)
 - [ ] 2–3 about sentences
-- [ ] Names, one-liners, milestones and target dates for the apps
 - [ ] Real analytics numbers, the year and the license for the case study
 - [ ] A dashboard screenshot
 - [ ] The Now entries

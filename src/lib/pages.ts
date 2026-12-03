@@ -27,8 +27,7 @@ export async function pages(): Promise<Page[]> {
     {
       path: "/",
       title: "Home",
-      description:
-        "Who Martin is, selected work, the apps coming next, and how to get in touch",
+      description: "Who Martin is, selected work, and how to get in touch",
     },
     {
       path: "/projects",
@@ -37,12 +36,6 @@ export async function pages(): Promise<Page[]> {
         "Every project, filterable by category, with case studies marked",
     },
     ...work,
-    {
-      path: "/apps",
-      title: "Apps",
-      description:
-        "Apps in progress, with milestones, progress and a build log",
-    },
     {
       path: "/now",
       title: "Now",

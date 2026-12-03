@@ -52,31 +52,6 @@ const work = defineCollection({
       }),
 });
 
-// One entry per app, in the order /apps and the home page list them.
-const apps = defineCollection({
-  loader: file("src/content/apps.yaml"),
-  schema: z.object({
-    name: z.string(),
-    // One sentence: the home page row, and the start of the card on /apps.
-    description: z.string(),
-    // Shown after the description on /apps only.
-    details: z.string().optional(),
-    status: z.string(),
-    // Gives the status a pulsing dot: only for the one app being built now.
-    active: z.boolean().default(false),
-    milestones: z
-      .array(z.object({ text: z.string(), done: z.boolean().default(false) }))
-      .min(1),
-    // Percent done. Without it, the share of milestones that are done.
-    progress: z.number().int().min(0).max(100).optional(),
-    targetDate: z.string(),
-    // Newest first is not required: /apps sorts the log by date.
-    log: z
-      .array(z.object({ date: z.coerce.date(), text: z.string() }))
-      .default([]),
-  }),
-});
-
 // One Markdown file per month, named YYYY-MM.md. The newest is /now, the
 // others are the archive at /now/YYYY-MM. The body is one `##` section per
 // row, the heading being its label (Building, Work, Reading, ...).
@@ -97,4 +72,4 @@ const now = defineCollection({
   }),
 });
 
-export const collections = { projects, work, apps, now };
+export const collections = { projects, work, now };

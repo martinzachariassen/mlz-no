@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
 
   const body = `# mlz.no
 
-> Personal homepage of Martin Zachariassen, Senior Software Developer in Oslo: his open-source projects, the apps he is building, and what he is doing now. The site also hosts its brand files: the colours, fonts, logo and rules it is built with.
+> Personal homepage of Martin Zachariassen, Senior Software Developer in Oslo: his open-source projects and what he is doing now. The site also hosts its brand files: the colours, fonts, logo and rules it is built with.
 
 ## Pages
 

@@ -19,8 +19,6 @@ if (!feature) throw new Error("projects.yaml needs one entry with caseStudy");
 const [latestNow] = await nowEntries();
 const now = { month: monthName(latestNow.id, true), lines: latestNow.data.card };
 
-const apps = (await getCollection("apps")).map(({ id, data }) => ({ id, ...data }));
-
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -180,54 +178,43 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
     </div>
   </section>
 
-  <section class="section" id="apps" aria-labelledby="apps-title">
+  <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="display" id="apps-title">Coming <em>next</em></h2>
-        <a class="section-link" href="/apps">Progress and build log →</a>
+        <h2 class="display" id="about-title">About <em>me</em></h2>
       </div>
-      <ul class="rows">
-        {
-          apps.map(({ id, name, description, status }) => (
-            <Row href={`/apps#${id}`} title={name} text={description} meta={status} />
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="about" aria-label="About">
-    <div class="wrap about" data-reveal>
-      <p class="about-big">
-        I like the parts of software nobody notices until they break, and I
-        like it when <em>they don’t.</em>
-      </p>
-      <div>
-        <p>
-          I’m a backend developer and architect at Storebrand Livsforsikring,
-          working on internal systems the business depends on: keeping old ones
-          running, modernising or replacing them, building new ones, and the
-          DevOps, metrics and monitoring around them.
+      <div class="about" data-reveal>
+        <p class="about-big">
+          I like the parts of software nobody notices until they break, and I
+          like it when <em>they don’t.</em>
         </p>
-        <p>
-          In the evenings I build my own things: analytics.mlz.no, and Lyng, an
-          iPhone and Apple Watch app for people who exercise for fun. What ties
-          it together is good data, shown well.
-        </p>
-        <dl class="facts">
-          <div>
-            <dt class="label">Based in</dt>
-            <dd>Oslo, Norway</dd>
-          </div>
-          <div>
-            <dt class="label">Work</dt>
-            <dd>Senior developer at Storebrand · Backend, APIs, infra</dd>
-          </div>
-          <div>
-            <dt class="label">Off hours</dt>
-            <dd>iPhone and Apple Watch apps, analytics.mlz.no</dd>
-          </div>
-        </dl>
+        <div>
+          <p>
+            I’m a backend developer and architect at Storebrand Livsforsikring,
+            working on internal systems the business depends on: keeping old ones
+            running, modernising or replacing them, building new ones, and the
+            DevOps, metrics and monitoring around them.
+          </p>
+          <p>
+            In the evenings I build my own things: analytics.mlz.no, and Lyng, an
+            iPhone and Apple Watch app for people who exercise for fun. What ties
+            it together is good data, shown well.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt class="label">Based in</dt>
+              <dd>Oslo, Norway</dd>
+            </div>
+            <div>
+              <dt class="label">Work</dt>
+              <dd>Senior developer at Storebrand · Backend, APIs, infra</dd>
+            </div>
+            <div>
+              <dt class="label">Off hours</dt>
+              <dd>iPhone and Apple Watch apps, analytics.mlz.no</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
