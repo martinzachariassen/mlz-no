@@ -28,6 +28,8 @@ tracking, and a consent banner that every visitor has to click away. For a
 personal site or a small product, all I want to know is how many people came,
 from where, and what they read.
 
+[Placeholder: which existing tools I tried, and why none of them fit.]
+
 ## Small enough to read, easy to run.
 
 The whole thing is one Go binary that writes to one SQLite file. The tracking
@@ -45,3 +47,5 @@ script is 1.1 KB and stores nothing in the browser.
 It has counted every visit to mlz.no since November 2026. Hosting it yourself
 is a Docker Compose file and three commands, and `make dev` starts it locally
 with two years of synthetic traffic to click through.
+
+[Placeholder: what I learned building it.]
