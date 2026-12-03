@@ -36,6 +36,14 @@
   color: var(--fg-muted);
 }
 
+.row-mark {
+  color: var(--accent);
+}
+
+.row-cta {
+  font-weight: 500;
+}
+
 .row:focus-visible {
   outline-offset: -2px;
 }
