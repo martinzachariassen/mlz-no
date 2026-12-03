@@ -165,12 +165,13 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
 
       <ul class="rows">
         {
-          featured.map(({ data }) => (
+          featured.map(({ id, data }) => (
             <Row
-              href={data.url}
+              href={data.caseStudy ? `/work/${id}` : (data.source ?? data.url)}
               title={data.name}
               text={data.description}
               meta={data.stack.join(" · ")}
+              caseStudy={data.caseStudy}
             />
           ))
         }

@@ -42,7 +42,7 @@
   }
 }
 
-/* The dashboard in a window frame, with the hero panels' offset shadow. */
+/* A screenshot in a window frame, with the hero panels' offset shadow. */
 .shot {
   margin: 48px 0 0;
   overflow: hidden;
@@ -77,39 +77,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-.shot-placeholder {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr) 2fr;
-  gap: 1px;
-  background: var(--border);
-}
-
-.shot-placeholder > div {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 20px;
-  background: var(--card);
-}
-
-.shot-number {
-  font: 400 44px / 1 var(--font-display);
-}
-
-.shot-placeholder .chart {
-  height: 110px;
-}
-
-@media (max-width: 860px) {
-  .shot-placeholder {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .shot-placeholder > div:last-child {
-    grid-column: 1 / -1;
-  }
 }
 
 /* 01 Problem, 02 Approach, 03 Outcome: a label column, then the text. */

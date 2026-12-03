@@ -57,7 +57,7 @@ const categories = [
         {
           projects.map(({ id, data }) => (
             <Row
-              href={data.caseStudy ? `/work/${id}` : data.url}
+              href={data.caseStudy ? `/work/${id}` : (data.source ?? data.url)}
               title={data.name}
               text={data.description}
               meta={data.stack.join(" · ")}

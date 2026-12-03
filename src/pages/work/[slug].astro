@@ -3,7 +3,6 @@ import { Picture } from "astro:assets";
 import { getCollection, getEntry } from "astro:content";
 import Button from "../../components/Button.astro";
 import Base from "../../layouts/Base.astro";
-import "../../styles/chart.css";
 import "../../styles/page.css";
 import "../../styles/work.css";
 
@@ -55,7 +54,7 @@ const meta = [
   { term: "License", value: data.license },
 ];
 const caseNumber = String(number).padStart(2, "0");
-const windowTitle = `${data.title}${data.titleEm} · dashboard`;
+const windowTitle = `${data.title}${data.titleEm}`;
 ---
 
 <Base
@@ -69,7 +68,8 @@ const windowTitle = `${data.title}${data.titleEm} · dashboard`;
       <h1 class="display rise delay-100">{data.title}<em>{data.titleEm}</em></h1>
       <p class="lede rise delay-200">{data.lede}</p>
       <div class="actions case-actions rise delay-300">
-        <Button href={project.data.url} label="Source on GitHub" solid />
+        <Button href={project.data.source ?? project.data.url} label="Source on GitHub" solid />
+        {project.data.source && <Button href={project.data.url} label={`Open ${project.data.name}`} />}
       </div>
 
       <dl class="case-meta rise delay-300">
@@ -86,13 +86,13 @@ const windowTitle = `${data.title}${data.titleEm} · dashboard`;
         }
       </dl>
 
-      <figure class="shot rise delay-400">
-        <div class="shot-bar" aria-hidden="true">
-          <span class="shot-lights"><i></i><i></i><i></i></span>
-          <span class="label">{windowTitle}</span>
-        </div>
-        {
-          data.screenshot ? (
+      {
+        data.screenshot && (
+          <figure class="shot rise delay-400">
+            <div class="shot-bar" aria-hidden="true">
+              <span class="shot-lights"><i></i><i></i><i></i></span>
+              <span class="label">{windowTitle}</span>
+            </div>
             <Picture
               src={data.screenshot}
               formats={["avif", "webp"]}
@@ -101,30 +101,9 @@ const windowTitle = `${data.title}${data.titleEm} · dashboard`;
               alt={data.screenshotAlt ?? ""}
               class="shot-image"
             />
-          ) : (
-            // Placeholder until there is a screenshot: decorative only.
-            <div class="shot-placeholder" aria-hidden="true">
-              <div>
-                <span class="label">Visitors</span>
-                <span class="shot-number">—</span>
-              </div>
-              <div>
-                <span class="label">Pageviews</span>
-                <span class="shot-number">—</span>
-              </div>
-              <div>
-                <span class="label">Cookies</span>
-                <span class="shot-number">0</span>
-              </div>
-              <div>
-                <div class="chart">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
-              </div>
-            </div>
-          )
-        }
-      </figure>
+          </figure>
+        )
+      }
     </div>
 
     {

@@ -62,7 +62,8 @@ in [`explorations/instrument2/research.html`](explorations/instrument2/research.
 
 ```
 /                 Home: hero, selected work, about, contact
-/work/analytics   Case study 01 (later /work/<slug> for 1–2 more)
+/work/<slug>      Case studies: analytics for now; the other projects link
+                  to their repositories
 /projects         All projects, filterable
 /now              What I'm doing now, dated, with an archive
 ```
@@ -214,22 +215,23 @@ Top to bottom:
 2. Meta row (5 columns, 2 on mobile): Role, Stack, Year, Status, License,
    between 1.5px rules.
 3. Hero visual: a **real dashboard screenshot** in a window frame with an
-   offset shadow. The mockup has an illustrated placeholder.
+   offset shadow. A case study without a screenshot has no hero visual.
 4. Three sections with a mono label column: **01 Problem**, **02 Approach**
    (a lead paragraph and a decisions table: No cookies, SQLite, 1.1 KB
    script, React dashboard), **03 Outcome** (three stat tiles with real
    numbers, then what was learned).
 5. Next case link and "All projects".
 
-Template rule: every future case study uses this same structure.
+Template rule: every case study uses this same structure. When a project's
+`url` is the live site, its `source` is the repository: the page then has
+"Source on GitHub" and "Open <name>".
 
 ### 6.3 Projects `/projects`
 
 The h1 "Everything I've *made*", a lede explaining that ✦ marks a case
-study, filter chips (All, Tools, Infrastructure, Setup, For fun), the full
-list of project rows, and "More on GitHub ↗". Initial list: analytics.mlz.no
-✦, hlekkr, domeneshop-mcp, ip.mlz.no, mlz-design, mlz.no, homebrew-tap,
-dotfiles, nvim-config, MLZ_UI.
+study, filter chips (one per category that has a project), the full list of
+project rows, and "More on GitHub ↗". The list: analytics.mlz.no ✦,
+domeneshop-mcp ✦, dotfiles ✦, ip.mlz.no ✦, mlz.no ✦ and homebrew-tap.
 
 ### 6.4 Apps `/apps` (deferred, see 3)
 

@@ -31,14 +31,8 @@
   stack: [Go, Cloud Run]
   category: infrastructure
   url: https://ip.mlz.no
+  source: https://github.com/martinzachariassen/ip-mlz-no
   featured: true
-
-- id: mlz-design
-  name: mlz-design
-  description: The colours, type and motion of this site as an installable React and Tailwind package.
-  stack: [TypeScript, Tailwind]
-  category: tools
-  url: https://design.mlz.no
 
 - id: mlz-no
   name: mlz.no
@@ -53,17 +47,3 @@
   stack: [Ruby, Homebrew]
   category: infrastructure
   url: https://github.com/martinzachariassen/homebrew-tap
-
-- id: nvim-config
-  name: nvim-config
-  description: My Neovim setup on top of LazyVim. May accidentally become an IDE.
-  stack: [Lua, Neovim]
-  category: setup
-  url: https://github.com/martinzachariassen/nvim-config
-
-- id: mlz-ui
-  name: MLZ_UI
-  description: A one-click setup for a clean World of Warcraft UI, previewed first and fully undoable.
-  stack: [Lua, WoW]
-  category: fun
-  url: https://github.com/martinzachariassen/MLZ_UI

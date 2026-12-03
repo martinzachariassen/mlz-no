@@ -12,6 +12,8 @@ const projects = defineCollection({
     stack: z.array(z.string()).min(1),
     category: z.enum(["tools", "infrastructure", "setup", "fun"]),
     url: z.url(),
+    // The repository, when `url` is the live site rather than the source.
+    source: z.url().optional(),
     // Shown as a row under "Selected work" on the home page.
     featured: z.boolean().default(false),
     // Has a page under /work/. The home page shows the first as its feature.
@@ -39,7 +41,7 @@ const work = defineCollection({
         // Gives the status a pulsing dot: the project is running in production.
         live: z.boolean().default(false),
         license: z.string(),
-        // Without one, the page shows an illustrated placeholder instead.
+        // Without one, the page has no screenshot.
         screenshot: image().optional(),
         screenshotAlt: z.string().optional(),
         stats: z
