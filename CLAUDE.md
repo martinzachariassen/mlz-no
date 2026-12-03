@@ -31,7 +31,7 @@ no UI framework, no client-side router.
   changed, check that its tracking is complete:
   - Page views: every page renders through `src/layouts/Base.astro`, which
     loads `https://t.mlz.no/api/script.js`. A page that bypasses `Base` is
-    not counted. The CSP in `firebase.json` must keep allowing `t.mlz.no` in
+    not counted, and `scripts/verify.sh` fails. The CSP in `firebase.json` must keep allowing `t.mlz.no` in
     `script-src` and `connect-src`.
   - Clicks: buttons and links people act on carry `data-mlz-event="<name>"`
     (kebab-case), with props as `data-mlz-event-<key>="<value>"`. Use

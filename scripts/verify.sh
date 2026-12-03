@@ -73,6 +73,16 @@ else
   bad "sitemap.xml is missing:$missing (add them in src/lib/pages.ts)"
 fi
 
+# Base.astro loads the analytics.mlz.no tracker: a page that bypasses it is
+# never counted, and nothing else would notice.
+untracked="$(grep -rLF --include='*.html' 'src="https://t.mlz.no/api/script.js"' dist || true)"
+if [ -z "$untracked" ]; then
+  ok "every page in dist/ loads the analytics.mlz.no tracker"
+else
+  bad "pages without the analytics.mlz.no tracker (render them through Base.astro):"
+  echo "$untracked"
+fi
+
 # Response headers for a URL, one per line.
 headers() { curl -s -D - -o /dev/null "$1"; }
 
