@@ -1,8 +1,37 @@
 ---
+import { Picture } from "astro:assets";
+import { getCollection } from "astro:content";
+import portrait from "../assets/portrait.jpeg";
 import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
+import Pill from "../components/Pill.astro";
+import Row from "../components/Row.astro";
 import Base from "../layouts/Base.astro";
-import "../styles/hero.css";
+import "../styles/home.css";
+
+const projects = await getCollection("projects");
+const feature = projects.find((p) => p.data.caseStudy);
+const featured = projects.filter((p) => p.data.featured);
+if (!feature) throw new Error("projects.yaml needs one entry with caseStudy");
+
+// Moves to the apps and now collections in a later change; until then the
+// home page is the only place these are shown.
+const now = {
+  month: "Dec 2026",
+  lines: [
+    { label: "Building", text: "Lyng, in TestFlight", active: true },
+    { label: "Improving", text: "analytics.mlz.no" },
+    { label: "Maintaining", text: "domeneshop-mcp" },
+  ],
+};
+
+const apps = [
+  {
+    name: "Lyng",
+    text: "A running and walking app for Apple Watch and iPhone, for people who exercise for fun.",
+    status: "TestFlight",
+  },
+];
 
 const person = {
   "@context": "https://schema.org",
@@ -10,6 +39,7 @@ const person = {
   name: "Martin Zachariassen",
   url: "https://mlz.no",
   jobTitle: "Senior Software Developer",
+  worksFor: { "@type": "Organization", name: "Storebrand Livsforsikring" },
   email: "hi@mlz.no",
   homeLocation: {
     "@type": "Place",
@@ -17,21 +47,24 @@ const person = {
   },
   knowsAbout: [
     "Backend systems",
-    "Distributed architecture",
+    "System architecture",
     "APIs",
-    "Data pipelines",
-    "Infrastructure",
+    "DevOps",
+    "Observability",
   ],
   sameAs: [
     "https://github.com/martinzachariassen",
     "https://linkedin.com/in/martinzachariassen",
   ],
 };
+
+const github = "https://github.com/martinzachariassen";
+const linkedin = "https://linkedin.com/in/martinzachariassen";
 ---
 
 <Base
   title="Martin Zachariassen — Senior Software Developer"
-  description="Martin Zachariassen — Senior Software Developer based in Oslo. Backend systems, distributed architecture, APIs, data pipelines, infrastructure."
+  description="Backend developer in Oslo. I make privacy-first tools, small open-source infrastructure and, next, a few apps of my own."
   canonical="https://mlz.no/"
 >
   <Fragment slot="head">
@@ -41,7 +74,7 @@ const person = {
     <meta property="og:title" content="Martin Zachariassen" />
     <meta
       property="og:description"
-      content="Senior Software Developer. Backend systems, distributed architecture, APIs, data pipelines, infrastructure."
+      content="Backend developer in Oslo. Privacy-first tools, small open-source infrastructure and, next, a few apps of my own."
     />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:image" content="https://mlz.no/assets/social/og.png" />
@@ -59,26 +92,170 @@ const person = {
   </Fragment>
 
   <div class="wrap hero">
-    <h1 class="display">
-      <span class="line rise delay-100">Martin</span>
-      <span class="line rise delay-200"><em>Zachariassen</em></span>
-    </h1>
+    <div>
+      <p class="kicker rise">Who is Martin Zachariassen?</p>
+      <h1 class="display rise delay-100">
+        I build <em>quiet</em> software that respects people.
+      </h1>
+      <p class="lede rise delay-200">
+        Backend developer in Oslo. I make privacy-first tools, small
+        open-source infrastructure and, next, a few apps of my own.
+      </p>
+      <div class="actions rise delay-300">
+        <CopyEmail />
+        <Button href={github} label="GitHub" rel="noopener noreferrer me" data-mlz-event="contact-github" />
+        <Button href={linkedin} label="LinkedIn" rel="noopener noreferrer me" data-mlz-event="contact-linkedin" />
+      </div>
+    </div>
 
-    <p class="eyebrow label rise delay-300">
-      <span>Senior Software Developer</span>
-      <span class="sep" aria-hidden="true">/</span>
-      <span>Oslo, Norway</span>
-    </p>
-
-    <p class="lede rise delay-400">
-      I build backend systems: APIs, data pipelines, distributed services
-      and the infrastructure under them.
-    </p>
-
-    <nav class="actions rise delay-500" aria-label="Contact links">
-      <CopyEmail />
-      <Button href="https://github.com/martinzachariassen" label="GitHub" rel="noopener noreferrer me" data-mlz-event="contact-github" />
-      <Button href="https://linkedin.com/in/martinzachariassen" label="LinkedIn" rel="noopener noreferrer me" data-mlz-event="contact-linkedin" />
-    </nav>
+    <div class="hero-side rise delay-300">
+      <Picture
+        src={portrait}
+        formats={["avif", "webp"]}
+        width={600}
+        height={750}
+        fit="cover"
+        widths={[300, 600]}
+        sizes="(max-width: 860px) 110px, 300px"
+        loading="eager"
+        alt="Martin Zachariassen, smiling, in a dark jacket."
+        class="portrait"
+      />
+      <a class="now-card" href="/now">
+        <span class="label">Now · {now.month} →</span>
+        {
+          now.lines.map(({ label, text, active }) => (
+            <span>
+              {active && <span class="dot" aria-hidden="true" />}
+              <b>{label}</b> {text}
+            </span>
+          ))
+        }
+      </a>
+    </div>
   </div>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="work-title">Selected <em>work</em></h2>
+        <a class="section-link" href="/projects">All {projects.length} projects →</a>
+      </div>
+
+      <article class="feature" data-reveal>
+        <div class="feature-text">
+          <Pill>Case study · 01</Pill>
+          <h3 class="display">analytics<em>.mlz.no</em></h3>
+          <p>
+            Most sites don’t need a consent banner just to count visits. So I
+            built analytics that never sets a cookie.
+          </p>
+          <dl class="feature-points">
+            <div>
+              <dt>Problem</dt>
+              <dd>Analytics tools are heavy, track people and force cookie banners.</dd>
+            </div>
+            <div>
+              <dt>Approach</dt>
+              <dd>One Go binary, one SQLite file, a 1.1 KB script, a React dashboard.</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>Counts every visit to mlz.no since November 2026. Self-hosts in minutes.</dd>
+            </div>
+          </dl>
+          <div class="actions">
+            <Button href="/work/analytics" label="Read the case study" solid />
+            <Button href={feature.data.url} label="Source" />
+          </div>
+        </div>
+        <div class="feature-visual" aria-hidden="true">
+          <div class="chart">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <code class="snippet">&lt;script src="…/script.js"&gt; <b>// 1.1 KB, no cookies</b></code>
+        </div>
+      </article>
+
+      <ul class="rows">
+        {
+          featured.map(({ data }) => (
+            <Row
+              href={data.url}
+              title={data.name}
+              text={data.description}
+              meta={data.stack.join(" · ")}
+            />
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="apps" aria-labelledby="apps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="apps-title">Coming <em>next</em></h2>
+        <a class="section-link" href="/apps">Progress and build log →</a>
+      </div>
+      <ul class="rows">
+        {
+          apps.map(({ name, text, status }) => (
+            <Row href="/apps" title={name} text={text} meta={status} />
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-label="About">
+    <div class="wrap about" data-reveal>
+      <p class="about-big">
+        I like the parts of software nobody notices until they break, and I
+        like it when <em>they don’t.</em>
+      </p>
+      <div>
+        <p>
+          I’m a backend developer and architect at Storebrand Livsforsikring,
+          working on internal systems the business depends on: keeping old ones
+          running, modernising or replacing them, building new ones, and the
+          DevOps, metrics and monitoring around them.
+        </p>
+        <p>
+          In the evenings I build my own things: analytics.mlz.no, and Lyng, an
+          iPhone and Apple Watch app for people who exercise for fun. What ties
+          it together is good data, shown well.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt class="label">Based in</dt>
+            <dd>Oslo, Norway</dd>
+          </div>
+          <div>
+            <dt class="label">Work</dt>
+            <dd>Senior developer at Storebrand · Backend, APIs, infra</dd>
+          </div>
+          <div>
+            <dt class="label">Off hours</dt>
+            <dd>iPhone and Apple Watch apps, analytics.mlz.no</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="display" id="contact-title" data-reveal>Say <em>hi.</em></h2>
+      <p>
+        Questions about a project, an idea for an app, or just hello. I read
+        everything and reply within a few days.
+      </p>
+      <div class="actions">
+        <CopyEmail />
+        <Button href={github} label="GitHub" rel="noopener noreferrer me" data-mlz-event="contact-github" />
+        <Button href={linkedin} label="LinkedIn" rel="noopener noreferrer me" data-mlz-event="contact-linkedin" />
+      </div>
+    </div>
+  </section>
 </Base>

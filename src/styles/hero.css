@@ -1,5 +1,5 @@
-/* Today's centred hero, on the new type and buttons, for / and the 404 page
-   until they get their own layouts from the rebrand spec. */
+/* The old centred hero, on the new type and buttons, for the 404 page until
+   it gets its own layout from the rebrand spec. */
 .hero {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,69 @@
+# Every project on the site, in the order /projects lists them. Schema and
+# field meanings are in src/content.config.ts.
+
+- id: analytics
+  name: analytics.mlz.no
+  description: Web analytics that never sets a cookie, so a site can count its visits without a consent banner.
+  stack: [Go, SQLite, React]
+  category: tools
+  url: https://github.com/martinzachariassen/analytics-mlz-no
+  caseStudy: true
+
+- id: domeneshop-mcp
+  name: domeneshop-mcp
+  description: Manage domains and DNS at Domeneshop from Claude. Install with Homebrew or npm.
+  stack: [TypeScript, MCP]
+  category: tools
+  url: https://github.com/martinzachariassen/domeneshop-mcp
+  featured: true
+
+- id: dotfiles
+  name: dotfiles
+  description: One command turns a fresh Mac into my workstation, and another checks that it still is.
+  stack: [Shell, Homebrew]
+  category: setup
+  url: https://github.com/martinzachariassen/dotfiles
+  featured: true
+
+- id: ip-mlz-no
+  name: ip.mlz.no
+  description: "What is my IP: a static page and a tiny Go service."
+  stack: [Go, Cloud Run]
+  category: infrastructure
+  url: https://ip.mlz.no
+  featured: true
+
+- id: mlz-design
+  name: mlz-design
+  description: The colours, type and motion of this site as an installable React and Tailwind package.
+  stack: [TypeScript, Tailwind]
+  category: tools
+  url: https://design.mlz.no
+
+- id: mlz-no
+  name: mlz.no
+  description: This site. Static HTML on Firebase Hosting, with the whole setup as Terraform.
+  stack: [Astro, Terraform]
+  category: infrastructure
+  url: https://github.com/martinzachariassen/mlz-no
+
+- id: homebrew-tap
+  name: homebrew-tap
+  description: Homebrew formulae for my tools, so they install with one brew command.
+  stack: [Ruby, Homebrew]
+  category: infrastructure
+  url: https://github.com/martinzachariassen/homebrew-tap
+
+- id: nvim-config
+  name: nvim-config
+  description: My Neovim setup on top of LazyVim. May accidentally become an IDE.
+  stack: [Lua, Neovim]
+  category: setup
+  url: https://github.com/martinzachariassen/nvim-config
+
+- id: mlz-ui
+  name: MLZ_UI
+  description: A one-click setup for a clean World of Warcraft UI, previewed first and fully undoable.
+  stack: [Lua, WoW]
+  category: fun
+  url: https://github.com/martinzachariassen/MLZ_UI
