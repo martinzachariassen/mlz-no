@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Serves public/ through the Hosting emulator and asserts what firebase.json
+# Serves dist/ through the Hosting emulator and asserts what firebase.json
 # can't check itself — notably that `headers` is last-match-wins, so a reorder
 # could silently let the catch-all max-age=0 clobber a specific cache rule.
 # Deliberately narrow: skips emulator-only behaviour (traversal handling,
-# compression, HTTPS) — see #29. Used by ci.yml, deploy.yml and locally.
+# compression, HTTPS) — see #29. Used by ci.yml, deploy.yml and locally,
+# always after `bun run build`.
 set -euo pipefail
 
 # Matches firebase.json -> emulators.hosting.port.
@@ -14,6 +15,11 @@ cd "$(dirname "$0")/.."
 
 base="http://127.0.0.1:$PORT"
 log="emulator.log"
+
+if [ ! -f dist/index.html ]; then
+  echo "FAIL dist/index.html is missing: run \`bun run build\` first"
+  exit 1
+fi
 
 bunx firebase-tools emulators:start --only hosting \
   --project "$PROJECT" > "$log" 2>&1 &
@@ -36,6 +42,21 @@ fi
 fail=0
 ok()  { echo "ok   $1"; }
 bad() { echo "FAIL $1"; fail=1; }
+
+# The CSP allows only same-origin files, so anything Astro inlines would be
+# blocked in production while working fine in `astro dev`. The JSON-LD data
+# block is the one exception: script-src does not apply to it.
+inline="$(
+  grep -rlE --include='*.html' '<style|[[:space:]]style=' dist || true
+  grep -roE --include='*.html' '<script[^>]*>' dist \
+    | grep -vE '[[:space:]]src=|type="application/ld\+json"' || true
+)"
+if [ -z "$inline" ]; then
+  ok "dist/ has no inline styles or scripts"
+else
+  bad "dist/ has inline styles or scripts the CSP would block:"
+  echo "$inline"
+fi
 
 # Response headers for a URL, one per line.
 headers() { curl -s -D - -o /dev/null "$1"; }
@@ -74,6 +95,24 @@ if grep -qi '^cache-control:.*must-revalidate' <<< "$root_headers"; then
   ok "HTML is revalidated"
 else
   bad "HTML is not revalidated"
+fi
+
+# Astro's hashed bundles are the only files that may be cached forever.
+bundle="$(cd dist && find _astro -name '*.css' | head -n 1)"
+if [ -z "$bundle" ]; then
+  bad "dist/_astro/ has no CSS bundle (cannot check its cache policy)"
+elif grep -qi '^cache-control:.*max-age=31536000, immutable' <<< "$(headers "$base/$bundle")"; then
+  ok "/_astro/ bundles are immutable"
+else
+  bad "/$bundle is not cached as immutable"
+fi
+
+# Each page has one URL: cleanUrls must redirect the .html form to it.
+loc="$(headers "$base/index.html" | grep -i '^location:' || true)"
+if grep -qE '^[Ll]ocation: /\s*$' <<< "$loc"; then
+  ok "/index.html redirects to /"
+else
+  bad "/index.html does not redirect to / (cleanUrls off?)"
 fi
 
 # Favicon has a stable URL, so it must not be immutable (200 checked first so

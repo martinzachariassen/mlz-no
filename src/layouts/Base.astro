@@ -1,0 +1,107 @@
+---
+import Footer from "../components/Footer.astro";
+import TopBar from "../components/TopBar.astro";
+import "../styles/base.css";
+import "../styles/topbar.css";
+import "../styles/hero.css";
+import "../styles/buttons.css";
+import "../styles/toast.css";
+import "../styles/footer.css";
+import "../styles/motion.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  footerDelay: "delay-750" | "delay-850";
+}
+
+const { title, description, canonical, noindex = false, footerDelay } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#ebeff2"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#151619"
+    />
+    <!-- Served from public/ and left unbundled: it must block in <head> and
+         run before first paint, which a bundled module script cannot. -->
+    <script is:inline src="/theme-init.js"></script>
+    <meta name="format-detection" content="telephone=no" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/assets/icons/favicon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/assets/icons/favicon-192.png"
+    />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/icons/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+
+    <slot name="head" />
+
+    <link
+      rel="preload"
+      href="/brand/fonts/newsreader-italic-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/brand/fonts/ibm-plex-mono-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- Linked rather than imported: the site reads the same public
+         /brand/tokens.css that other projects use. -->
+    <link rel="stylesheet" href="/brand/tokens.css" />
+
+    <script
+      is:inline
+      defer
+      src="https://t.mlz.no/api/script.js"
+      data-site="suun3tu6ohce"></script>
+  </head>
+  <body>
+    <TopBar />
+    <slot />
+    <Footer delay={footerDelay} />
+
+    <script src="../scripts/press.js"></script>
+    <script src="../scripts/glitch.js"></script>
+  </body>
+</html>

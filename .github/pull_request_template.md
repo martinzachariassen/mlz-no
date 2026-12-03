@@ -14,7 +14,7 @@
 
 - [ ] `bun run lint` passes locally
 - [ ] `bun run brand:check` passes, if `public/brand/` or `tokens.json` changed
-- [ ] `./scripts/verify.sh` passes, if `firebase.json` or `public/404.html` changed
+- [ ] `bun run check`, `bun run build` and `./scripts/verify.sh` pass, if `src/`, `astro.config.ts` or `firebase.json` changed
 - [ ] `terraform fmt -check` and `terraform validate` pass in `infra/`, and the plan was reviewed, if `infra/` changed
 - [ ] README or CLAUDE.md updated, if this changes setup, configuration or workflow
 

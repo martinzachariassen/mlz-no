@@ -1,0 +1,17 @@
+---
+interface Props {
+  // The last beat of the page's rise, so it varies with what comes above.
+  delay: "delay-750" | "delay-850";
+}
+
+const { delay } = Astro.props;
+---
+
+<footer class:list={["rise", delay]}>
+  <div class="wrap footer-row">
+    <span data-glitch>© <span data-year>{new Date().getFullYear()}</span> · Martin Zachariassen</span>
+    <span data-glitch>59°N · 10°E</span>
+  </div>
+</footer>
+
+<script src="../scripts/year.js"></script>
