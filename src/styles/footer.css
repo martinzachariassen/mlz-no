@@ -1,40 +1,48 @@
-footer {
+.footer {
+  padding-top: 28px;
+  padding-bottom: max(56px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
+  font: 12px / 1.7 var(--font-mono);
+  color: var(--fg-muted);
 }
 
 .footer-row {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 20px;
-  padding-bottom: max(20px, env(safe-area-inset-bottom));
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  gap: 24px;
+}
+
+.footer-sitemap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A middle dot between the links, drawn rather than typed, so a screen
+   reader reads a list of links and not "dot" between each. */
+.footer-sitemap li + li::before {
+  content: "·";
+  margin-right: 0.6em;
+}
+
+.footer a {
   color: var(--fg-secondary);
+  transition: color 0.2s var(--ease);
 }
 
-/* Each half stays on one line. letter-spacing also trails the last letter,
-   which would leave the right half short of the gutter and a centred line
-   off centre, so that trailing space is taken back. */
-.footer-row > * {
-  margin-right: -0.2em;
-  white-space: nowrap;
+.footer a:hover {
+  color: var(--accent);
 }
 
-/* Phones stack the two halves, centred: side by side they only fit on the
-   widest ones, and wrapped they broke mid-name. */
-@media (max-width: 639px) {
-  .footer-row {
-    flex-direction: column;
-    gap: 8px;
-  }
+.footer-copy,
+.footer-colophon {
+  margin: 0;
 }
 
-@media (min-width: 640px) {
-  .footer-row {
-    font-size: 12px;
-  }
+.footer-colophon {
+  max-width: 60ch;
 }

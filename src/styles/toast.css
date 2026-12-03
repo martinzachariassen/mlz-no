@@ -8,9 +8,7 @@
   inset-inline: 0;
   width: fit-content;
   margin-inline: auto;
-  /* Clear of the footer: its row (footer.css) is ~56px tall above the same
-     safe-area padding. */
-  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 64px);
+  bottom: max(24px, env(safe-area-inset-bottom));
   z-index: 10;
   display: inline-flex;
   align-items: center;
@@ -21,8 +19,8 @@
   background: var(--fg);
   color: var(--bg);
   box-shadow: 0 8px 24px -8px color-mix(in oklch, var(--fg) 45%, transparent);
-  font-size: 13px;
-  letter-spacing: 0.02em;
+  font: 500 12px / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;

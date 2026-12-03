@@ -1,0 +1,19 @@
+---
+// One row of a <ul class="rows"> list.
+interface Props {
+  href: string;
+  title: string;
+  text: string;
+  meta: string;
+}
+
+const { href, title, text, meta } = Astro.props;
+---
+
+<li>
+  <a class="row" href={href}>
+    <span class="row-title">{title}</span>
+    <span class="row-text">{text}</span>
+    <span class="row-meta">{meta}</span>
+  </a>
+</li>

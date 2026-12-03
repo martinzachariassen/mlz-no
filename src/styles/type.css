@@ -1,0 +1,54 @@
+/* The display face only ever comes in weight 400: emphasis is the italic
+   word in the accent colour, never bold. Sizes are set where it is used. */
+.display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.display em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.label {
+  font: 500 11.5px / 1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.kicker {
+  margin: 0;
+  font: italic 400 clamp(22px, 2.4vw, 30px) / 1.2 var(--font-display);
+  color: var(--fg-secondary);
+}
+
+.lede {
+  margin: 0;
+  max-width: 56ch;
+  font-size: clamp(17px, 1.5vw, 19px);
+  color: var(--fg-secondary);
+}
+
+/* A mono text link with an accent underline: "All 10 projects →". */
+.more {
+  display: inline-flex;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--accent);
+  color: var(--fg);
+  font: 500 11.5px / 1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+
+.more:hover {
+  color: var(--accent);
+}
