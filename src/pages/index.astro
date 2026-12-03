@@ -2,13 +2,14 @@
 import { Picture } from "astro:assets";
 import { getCollection } from "astro:content";
 import portrait from "../assets/portrait.jpeg";
+import dashboard from "../assets/work/analytics-card.png";
+import dashboardDark from "../assets/work/analytics-card-dark.png";
 import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
 import Pill from "../components/Pill.astro";
 import Row from "../components/Row.astro";
 import Base from "../layouts/Base.astro";
 import { monthName, nowEntries } from "../lib/now";
-import "../styles/chart.css";
 import "../styles/home.css";
 
 const projects = await getCollection("projects");
@@ -155,11 +156,24 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
             <Button href={feature.data.url} label="Source" />
           </div>
         </div>
-        <div class="feature-visual" aria-hidden="true">
-          <div class="chart">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <code class="snippet">&lt;script src="…/script.js"&gt; <b>// 1.1 KB, no cookies</b></code>
+        <div class="feature-visual">
+          <Picture
+            src={dashboard}
+            formats={["avif", "webp"]}
+            widths={[560, 1120]}
+            sizes="(max-width: 860px) 90vw, 480px"
+            alt="The analytics dashboard: visitor totals and a daily visitors chart for a demo site."
+            pictureAttributes={{ class: "feature-shot light-only" }}
+          />
+          <Picture
+            src={dashboardDark}
+            formats={["avif", "webp"]}
+            widths={[560, 1120]}
+            sizes="(max-width: 860px) 90vw, 480px"
+            alt="The analytics dashboard: visitor totals and a daily visitors chart for a demo site."
+            pictureAttributes={{ class: "feature-shot dark-only" }}
+          />
+          <code class="snippet" aria-hidden="true">&lt;script src="…/script.js"&gt; <b>// 1.1 KB, no cookies</b></code>
         </div>
       </article>
 

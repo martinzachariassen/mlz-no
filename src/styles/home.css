@@ -106,7 +106,7 @@
   margin-top: 28px;
 }
 
-/* Case study card: text on the card surface, a decorative visual on tint. */
+/* Case study card: text on the card surface, a dashboard screenshot on tint. */
 .feature {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -163,6 +163,30 @@
   min-height: 280px;
   padding: 26px;
   background: var(--tint);
+}
+
+.feature-shot {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.feature-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* Both pictures are in the page; only the one for the current theme shows. */
+[data-theme="dark"] .feature-shot.light-only,
+:root:not([data-theme="dark"]) .feature-shot.dark-only {
+  display: none;
 }
 
 @media (max-width: 860px) {
