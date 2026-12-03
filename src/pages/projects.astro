@@ -40,12 +40,26 @@ const categories = [
     <div class="rise delay-300">
       <fieldset class="chips" data-filter hidden>
         <legend class="sr-only">Filter by category</legend>
-        <button type="button" class="chip" data-filter-value="all" aria-pressed="true">
+        <button
+          type="button"
+          class="chip"
+          data-filter-value="all"
+          aria-pressed="true"
+          data-mlz-event="project-filter"
+          data-mlz-event-category="all"
+        >
           All {projects.length}
         </button>
         {
           categories.map(({ value, label }) => (
-            <button type="button" class="chip" data-filter-value={value} aria-pressed="false">
+            <button
+              type="button"
+              class="chip"
+              data-filter-value={value}
+              aria-pressed="false"
+              data-mlz-event="project-filter"
+              data-mlz-event-category={value}
+            >
               {label}
             </button>
           ))

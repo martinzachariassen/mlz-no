@@ -26,6 +26,22 @@ no UI framework, no client-side router.
   `define:vars`, no `is:inline` except on a `<script src>` that must stay
   unbundled. `astro.config.ts` turns Astro's own inlining off and
   `scripts/verify.sh` fails if `dist/` has any.
+- Analytics come from analytics.mlz.no (cookie-free, served from
+  `t.mlz.no`). Whenever a page, component or interaction is built or
+  changed, check that its tracking is complete:
+  - Page views: every page renders through `src/layouts/Base.astro`, which
+    loads `https://t.mlz.no/api/script.js`. A page that bypasses `Base` is
+    not counted. The CSP in `firebase.json` must keep allowing `t.mlz.no` in
+    `script-src` and `connect-src`.
+  - Clicks: buttons and links people act on carry `data-mlz-event="<name>"`
+    (kebab-case), with props as `data-mlz-event-<key>="<value>"`. Use
+    `window.mlz?.track()` from a script only where the click is
+    intercepted (see `src/scripts/copy-email.js`).
+  - Outbound links are tracked automatically as `outbound-link`; don't add
+    an event to them unless they need their own name (like
+    `contact-github`).
+  - Keep the existing event names: dashboards on analytics.mlz.no depend on
+    them.
 - All hardening (CSP, HSTS, cache-control) is declared in `firebase.json`,
   not in code. The `headers` list there is last-match-wins — be careful with
   ordering.
