@@ -19,7 +19,7 @@ Paste this into `CLAUDE.md`, `AGENTS.md` or a README:
 ```md
 ## Brand
 Follow the mlz brand: https://mlz.no/brand/BRAND.md (read it before any UI work).
-- CSS: link https://mlz.no/brand/tokens.css and use its variables (--bg, --fg, --accent-deep, --font-mono, …).
+- CSS: link https://mlz.no/brand/tokens.css and use its variables (--bg, --fg, --accent, --font-sans, …).
 - Tailwind v4: vendor https://mlz.no/brand/tailwind.css (curl) and @import it.
 - Hex colours, font files and every logo URL: https://mlz.no/brand/brand.json.
 - Don't invent colours, fonts or logo variants.
@@ -50,7 +50,7 @@ and the variables in the table below. Then use them:
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 ```
 
@@ -65,7 +65,7 @@ through jsDelivr (it also sends CORS headers, so the fonts work):
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/martinzachariassen/mlz-no@brand-v1.0.0/public/brand/tokens.css"
+  href="https://cdn.jsdelivr.net/gh/martinzachariassen/mlz-no@brand-v2.0.0/public/brand/tokens.css"
 />
 ```
 
@@ -87,9 +87,9 @@ curl -o src/mlz-brand.css https://mlz.no/brand/tailwind.css
 @import "./mlz-brand.css";
 ```
 
-You get `bg-bg`, `text-fg`, `text-fg-secondary`, `text-fg-muted`,
-`border-border`, `text-accent-deep`, `font-mono`, `font-display`,
-`rounded-brand`, `ease-brand`, and a `dark:` variant that follows
+You get `bg-bg`, `bg-card`, `bg-tint`, `text-fg`, `text-fg-secondary`,
+`text-fg-muted`, `border-border`, `text-accent`, `font-display`,
+`font-sans`, `font-mono`, `rounded-brand`, `ease-brand`, and a `dark:` variant that follows
 `data-theme="dark"` (see [Theme](#theme)). Colours are CSS variables
 underneath, so switching theme needs no `dark:` classes at all.
 
@@ -97,7 +97,7 @@ underneath, so switching theme needs no `dark:` classes at all.
 
 ```js
 const brand = await (await fetch("https://mlz.no/brand/brand.json")).json();
-brand.colors.dark.bg; // "#151619"
+brand.colors.dark.bg; // "#121214"
 ```
 
 `brand.json` has hex values per theme, font file URLs and every logo file.
@@ -107,37 +107,40 @@ for token tools such as Style Dictionary.
 
 ## Colour
 
-Two themes, light and dark, defined in OKLCH. The hues are a cool blue-grey
-neutral (250 light, 265 dark) and one violet accent (285).
+Two themes, light and dark, defined in OKLCH: warm paper and ink (hue ~88)
+in light, a neutral near-black (hue 286) in dark, and one violet accent (285)
+in both.
 
 <!-- tokens:start -->
-| Token | Light | Dark | Contrast on bg (light / dark) | Use |
-| --- | --- | --- | --- | --- |
-| `--bg` | `#ebeff2` · `oklch(0.95 0.006 250)` | `#151619` · `oklch(0.2 0.006 265)` | — / — | Page background. |
-| `--fg` | `#101214` · `oklch(0.18 0.006 250)` | `#e9ebef` · `oklch(0.94 0.006 265)` | 16.2:1 / 15.2:1 (text, ≥ 4.5 enforced) | Primary text, the logo mark, button borders. |
-| `--fg-secondary` | `#3b3d40` · `oklch(0.36 0.006 250)` | `#b5b7bb` · `oklch(0.78 0.006 265)` | 9.4:1 / 9.0:1 (text, ≥ 4.5 enforced) | Secondary text: eyebrows, footers, captions. |
-| `--fg-muted` | `#5c6166` · `oklch(0.49 0.01 250)` | `#8f9299` · `oklch(0.66 0.01 265)` | 5.4:1 / 5.8:1 (text, ≥ 4.5 enforced) | Quiet UI: icon buttons at rest, hints. |
-| `--border` | `#caced3` · `oklch(0.85 0.008 250)` | `#2e3034` · `oklch(0.31 0.008 265)` | 1.4:1 / 1.4:1 | Hairlines and dividers. Decorative, not for text. |
-| `--accent` | `#968dfd` · `oklch(0.7 0.16 285)` | `#968dfd` · `oklch(0.7 0.16 285)` | 2.4:1 / 6.5:1 | Decorative violet: selection tint, glitch shadows. Never for text in light. |
-| `--accent-deep` | `#4d4691` · `oklch(0.44 0.12 285)` | `#a29aff` · `oklch(0.74 0.16 285)` | 7.0:1 / 7.4:1 (text, ≥ 4.5 enforced) | Violet for text-weight accents: the period in “mlz.”, separators, hover shadows, focus rings. |
-| `--glitch-2` | `#c94c18` · `oklch(0.58 0.17 40)` | `#ec6d3d` · `oklch(0.68 0.17 40)` | 4.0:1 / 5.9:1 | Warm counterpart to accent, only in the glitch effect. |
+| Token | Light | Dark | Contrast on bg (light / dark) | On card | Use |
+| --- | --- | --- | --- | --- | --- |
+| `--bg` | `#f4f2ee` · `oklch(0.961 0.005 85)` | `#121214` · `oklch(0.181 0.004 286)` | — / — | — / — | Page background. |
+| `--fg` | `#14130f` · `oklch(0.185 0.007 95)` | `#eceae4` · `oklch(0.936 0.008 91)` | 16.6:1 / 15.6:1 (text, ≥ 4.5 enforced) | 17.5:1 / 14.7:1 | Primary text, the logo mark, button borders, strong rules. |
+| `--fg-secondary` | `#44413a` · `oklch(0.375 0.012 88)` | `#b9b6ad` · `oklch(0.775 0.013 92)` | 9.1:1 / 9.2:1 (text, ≥ 4.5 enforced) | 9.6:1 / 8.7:1 | Body copy and descriptions. |
+| `--fg-muted` | `#6b675d` · `oklch(0.513 0.016 89)` | `#8d8a82` · `oklch(0.633 0.012 90)` | 5.0:1 / 5.4:1 (text, ≥ 4.5 enforced) | 5.3:1 / 5.1:1 | Mono labels, metadata, captions. |
+| `--border` | `#d9d5cb` · `oklch(0.873 0.014 89)` | `#2c2c30` · `oklch(0.293 0.008 286)` | 1.3:1 / 1.3:1 | 1.4:1 / 1.3:1 | Hairlines and dividers. Decorative, never text. |
+| `--card` | `#faf8f4` · `oklch(0.98 0.006 85)` | `#18181b` · `oklch(0.21 0.005 286)` | — / — | — / — | Raised surfaces: cards and panels. Text on it passes AA too. |
+| `--tint` | `#e4e0f7` · `oklch(0.916 0.031 294)` | `#25223f` · `oklch(0.27 0.053 287)` | 1.2:1 / 1.2:1 | 1.2:1 / 1.2:1 | Violet wash: visual panels, the featured card, selection. Never text. |
+| `--accent` | `#4d4691` · `oklch(0.44 0.12 285)` | `#a29aff` · `oklch(0.74 0.16 285)` | 7.2:1 / 7.7:1 (text, ≥ 4.5 enforced) | 7.6:1 / 7.3:1 | The one violet: the italic word in a heading, links on hover, focus, progress, hover shadows. |
+| `--glitch-2` | `#c94c18` · `oklch(0.58 0.17 40)` | `#ec6d3d` · `oklch(0.68 0.17 40)` | 4.1:1 / 6.1:1 | 4.4:1 / 5.8:1 | Warm counterpart to accent, only in the glitch effect. |
 <!-- tokens:end -->
 
 Rules:
 
-- The page is neutral; the accent is a **detail**: the period in “mlz.”,
-  separators, hover shadows, focus rings, the selection tint.
-- `--accent-deep` is the accent for anything that must be read or seen as a
-  line (text, borders, outlines, shadows). `--accent` is decorative only:
-  never text in the light theme.
+- The page is paper and ink; the accent is a **detail**: at most one italic
+  word per heading, plus small interactive signals (links on hover, focus,
+  progress, hover shadows, the period in “mlz.”). Never a large fill.
+- `--tint` is the one exception to that: a violet wash for visual panels,
+  the featured card and `::selection`. Never text.
+- `--card` is for raised surfaces (cards, panels) on `--bg`.
 - `--glitch-2` exists only for the glitch effect. Don't use it as a second
   accent.
-- Text uses `--fg`, `--fg-secondary` or `--fg-muted`; all three pass WCAG AA
-  (≥ 4.5:1) on `--bg` in both themes, and the generator refuses tokens that
-  don't. `--border` is for hairlines, never text.
-- Tints are mixed from tokens instead of new colours, e.g.
-  `color-mix(in oklch, var(--fg) 9%, transparent)` for a hover background or
-  `color-mix(in oklch, var(--accent) 30%, transparent)` for `::selection`.
+- Text uses `--fg`, `--fg-secondary`, `--fg-muted` or `--accent`; all four pass
+  WCAG AA (≥ 4.5:1) on both `--bg` and `--card` in both themes, and the
+  generator refuses tokens that don't. `--border` is for hairlines, never
+  text.
+- Other tints are mixed from tokens instead of new colours, e.g.
+  `color-mix(in oklch, var(--fg) 9%, transparent)` for a hover background.
 
 ## Theme
 
@@ -146,7 +149,7 @@ before first paint from the stored choice, else the system preference, so
 there's no flash. mlz.no's
 [`theme-init.js`](https://github.com/martinzachariassen/mlz-no/blob/main/public/theme-init.js)
 is the reference: a blocking script in `<head>` that sets `data-theme`, keeps
-`<meta name="theme-color">` in sync (`#ebeff2` light, `#151619` dark) and
+`<meta name="theme-color">` in sync (`#f4f2ee` light, `#121214` dark) and
 stores an explicit choice in `localStorage.theme`. Without any script the
 page stays light.
 
@@ -154,22 +157,27 @@ page stays light.
 
 | Role | Face | Settings |
 | --- | --- | --- |
-| Display: names, headlines | Newsreader, italic | `var(--font-display)`, weight 500, `font-variation-settings: "opsz" 72`, line-height ~0.96 |
-| Everything else: body, UI | IBM Plex Mono 400 | `var(--font-mono)` |
-| Wordmark “mlz.” | IBM Plex Mono 700 | `letter-spacing: -0.03em`, the period in `--accent-deep` |
-| Labels, eyebrows, buttons | IBM Plex Mono 400, uppercase | 10–13px, `letter-spacing` 0.14em (buttons) to 0.32em (eyebrows) |
+| Display: h1, h2, project names, big numbers | Instrument Serif 400, roman and italic | `var(--font-display)`, line-height 0.98, `letter-spacing: -0.022em`, `text-wrap: balance` |
+| Body | Geist 400/500 | `var(--font-sans)`, 16px base (17–19px for ledes), line-height 1.65, max 52–60ch |
+| Labels, metadata, buttons | Geist Mono 500, uppercase | `var(--font-mono)`, 10.5–12px, `letter-spacing` 0.12–0.14em |
+| Wordmark “mlz.” | Geist Mono 700 | `letter-spacing: -0.03em`, the period in `--accent` |
 
-Newsreader ships italic only (variable, 200–800); Plex Mono ships 400 and
-700. Both are under the SIL Open Font License (see `fonts/`).
+The display face is only ever weight 400: emphasis is *italic plus
+`--accent`*, never bold. Headlines are about 4–7× the body size, and that
+contrast between a huge serif and tiny mono is the signature of the look.
+
+Instrument Serif ships 400 roman and italic; Geist and Geist Mono ship as
+variable fonts (100–900). All three are under the SIL Open Font License (see
+`fonts/`).
 
 ## Shape and motion
 
 - Radius: `var(--radius)` (4px) on buttons and boxes. Nothing rounder.
 - Borders: `1.5px solid var(--fg)` for controls, `1px solid var(--border)`
   for dividers.
-- Hover on a control: a hard offset shadow `5px 5px 0 0 var(--accent-deep)`,
-  no blur. Gate hover styles in `@media (hover: hover)`.
-- Focus: `outline: 2px solid var(--accent-deep); outline-offset: 2px`.
+- Hover on a control: a hard offset shadow `5px 5px 0 0 var(--accent)`, no
+  blur. Gate hover styles in `@media (hover: hover)`.
+- Focus: `outline: 2px solid var(--accent); outline-offset: 3px`.
 - One easing curve for everything: `var(--ease)`,
   `cubic-bezier(0.2, 0.7, 0.2, 1)`.
 - Entrances: “rise”, 0.9s, from `opacity: 0; translateY(8px)`, staggered.
@@ -205,8 +213,8 @@ Rules:
 - Minimum size 16px. Keep clear space of at least 25% of the mark's width on
   every side.
 - Don't stretch, rotate, outline, add effects or recolour it.
-- Lockup: the mark, then “mlz.” in Plex Mono 700 (`letter-spacing: -0.03em`,
-  the period in `--accent-deep`), vertically centred. Proportions: font size
+- Lockup: the mark, then “mlz.” in Geist Mono 700 (`letter-spacing: -0.03em`,
+  the period in `--accent`), vertically centred. Proportions: font size
   0.85 × the mark, gap 0.4 × the mark (mark 40px → text 34px, gap 16px). An
   SVG wordmark isn't available yet; use the PNG lockup or set the text live.
 
@@ -215,8 +223,8 @@ Rules:
 ```html
 <link rel="icon" href="https://mlz.no/brand/logo/mark.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="https://mlz.no/brand/logo/png/mark-dark-256.png" />
-<meta name="theme-color" content="#ebeff2" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#151619" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
 ```
 
 `mark.svg` follows the viewer's colour scheme, so one file covers both tab

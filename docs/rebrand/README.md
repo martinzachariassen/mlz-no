@@ -99,9 +99,9 @@ Rules:
 - The accent appears in at most **one italic word per heading** and in small
   interactive signals. It is never used for large fills, except the tint
   panels and the chart bars.
-- Text colours must reach at least 4.5:1 contrast on `bg` and `card`. This
-  was calculated but not yet tool-verified, so `bun run brand` should check
-  it.
+- Text colours must reach at least 4.5:1 contrast on `bg` and `card`.
+  `bun run brand` enforces it on both surfaces (lowest: `fg-muted`, 5.0:1
+  on light `bg`).
 - `accent-deep #4d4691` is the current violet and is kept, which ties the
   new look to the old brand. "Ink" (monochrome) and "Clay" (`#a64b24`) were
   explored and rejected.

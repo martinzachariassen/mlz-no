@@ -96,14 +96,23 @@ for (const theme of THEMES) {
     });
 }
 
+// Text sits on the page and on raised surfaces, so it must pass on both.
+const SURFACES = ["bg", "card"];
+
 for (const theme of THEMES) {
-  const bg = colors[theme].find((c) => c.name === "bg");
-  for (const c of colors[theme]) {
-    c.contrast = contrast(c.hex, bg.hex);
-    if (c.text && c.contrast < AA) {
-      errors.push(
-        `color.${theme}.${c.name}: ${c.contrast.toFixed(2)}:1 against bg, text roles need ≥ ${AA}:1`,
-      );
+  for (const surface of SURFACES) {
+    const under = colors[theme].find((c) => c.name === surface);
+    if (!under) {
+      errors.push(`color.${theme}.${surface} is missing`);
+      continue;
+    }
+    for (const c of colors[theme]) {
+      c.contrast = { ...c.contrast, [surface]: contrast(c.hex, under.hex) };
+      if (c.text && c.contrast[surface] < AA) {
+        errors.push(
+          `color.${theme}.${c.name}: ${c.contrast[surface].toFixed(2)}:1 against ${surface}, text roles need ≥ ${AA}:1`,
+        );
+      }
     }
   }
 }
@@ -365,15 +374,18 @@ const manifest = {
 // --- BRAND.md colour table ------------------------------------------------------
 
 const cell = (c) => `\`${c.hex}\` · \`${oklch(c.components)}\``;
-const ratio = (c) => (c.name === "bg" ? "—" : `${c.contrast.toFixed(1)}:1`);
+const ratio = (c, surface) =>
+  SURFACES.includes(c.name) ? "—" : `${c.contrast[surface].toFixed(1)}:1`;
+const ratios = (light, dark, surface) =>
+  `${ratio(light, surface)} / ${ratio(dark, surface)}`;
 
 const table = [
-  "| Token | Light | Dark | Contrast on bg (light / dark) | Use |",
-  "| --- | --- | --- | --- | --- |",
+  "| Token | Light | Dark | Contrast on bg (light / dark) | On card | Use |",
+  "| --- | --- | --- | --- | --- | --- |",
   ...colors.light.map((light, i) => {
     const dark = colors.dark[i];
     const aa = light.text ? " (text, ≥ 4.5 enforced)" : "";
-    return `| \`--${light.name}\` | ${cell(light)} | ${cell(dark)} | ${ratio(light)} / ${ratio(dark)}${aa} | ${light.description} |`;
+    return `| \`--${light.name}\` | ${cell(light)} | ${cell(dark)} | ${ratios(light, dark, "bg")}${aa} | ${ratios(light, dark, "card")} | ${light.description} |`;
   }),
 ].join("\n");
 

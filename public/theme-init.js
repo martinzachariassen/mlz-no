@@ -11,7 +11,7 @@
   // <meta name="theme-color"> tags sit above this script and keep their
   // media attributes as the no-JS fallback; here they are both pointed at the
   // active theme, so a manual override is reflected too. Same values as --bg.
-  const chrome = { light: "#ebeff2", dark: "#151619" };
+  const chrome = { light: "#f4f2ee", dark: "#121214" };
 
   const system = () => (query.matches ? "dark" : "light");
 

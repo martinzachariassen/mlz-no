@@ -99,7 +99,7 @@
 .eyebrow .sep {
   display: none;
   margin-inline: 12px;
-  color: var(--accent-deep);
+  color: var(--accent);
 }
 
 @media (min-width: 640px) {
@@ -120,7 +120,7 @@
 }
 
 .glitch-accent {
-  color: var(--accent-deep);
+  color: var(--accent);
 }
 
 .glitch.is-glitching {

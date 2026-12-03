@@ -111,17 +111,17 @@
 .btn.is-done .btn-icon > svg + svg {
   opacity: 1;
   transform: none;
-  color: var(--accent-deep);
+  color: var(--accent);
 }
 
 /* The lift is gated to devices that can really hover: on touch, :hover
    sticks after a tap and left the button floating. Keyboard focus gets the
    same state everywhere. */
 .btn:focus-visible {
-  border-color: var(--accent-deep);
+  border-color: var(--accent);
   background-color: color-mix(in oklch, var(--accent) 6%, transparent);
   transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 0 var(--accent-deep);
+  box-shadow: 5px 5px 0 0 var(--accent);
 }
 
 .btn:focus-visible:not(.is-done) svg:first-child {
@@ -130,10 +130,10 @@
 
 @media (hover: hover) {
   .btn:hover {
-    border-color: var(--accent-deep);
+    border-color: var(--accent);
     background-color: color-mix(in oklch, var(--accent) 6%, transparent);
     transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 0 var(--accent-deep);
+    box-shadow: 5px 5px 0 0 var(--accent);
   }
 
   .btn:hover:not(.is-done) svg:first-child {
@@ -144,9 +144,9 @@
 /* Pressed: the button drops back onto its shadow and a pixel past it. Short
    so it reads as a click, not an animation; letting go springs it back up. */
 .btn:active {
-  border-color: var(--accent-deep);
+  border-color: var(--accent);
   transform: translate(1px, 1px);
-  box-shadow: 0 0 0 0 var(--accent-deep);
+  box-shadow: 0 0 0 0 var(--accent);
   transition-duration: 0.08s;
   transition-timing-function: var(--ease-out);
 }

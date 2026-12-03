@@ -43,7 +43,7 @@
 }
 
 .brand-word .period {
-  color: var(--accent-deep);
+  color: var(--accent);
 }
 
 /* Logo intro, the first half of the animated banner on the GitHub profile
@@ -88,7 +88,7 @@
   bottom: 0.125em;
   width: 0.5em;
   height: 0.74em;
-  background: var(--accent-deep);
+  background: var(--accent);
   transform-origin: 0 0;
   opacity: 0;
   pointer-events: none;

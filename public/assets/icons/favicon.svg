@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <title>mlz.</title>
   <style>
-    rect { fill: #101214; }
-    polygon { fill: #ebeff2; }
+    rect { fill: #14130f; }
+    polygon { fill: #f4f2ee; }
     @media (prefers-color-scheme: dark) {
-      rect { fill: #ebeff2; }
-      polygon { fill: #101214; }
+      rect { fill: #f4f2ee; }
+      polygon { fill: #14130f; }
     }
   </style>
   <rect x="1" y="1" width="30" height="30" rx="6"/>

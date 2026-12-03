@@ -134,7 +134,7 @@ done
 
 # Cross-origin <link> + @font-face and fetch() need CORS; a reorder or a
 # narrowed glob would break every consumer at once.
-for path in /brand/tokens.css /brand/fonts/ibm-plex-mono-400.woff2; do
+for path in /brand/tokens.css /brand/fonts/geist-mono-variable.woff2; do
   if grep -qi '^access-control-allow-origin: \*' <<< "$(headers "$base$path")"; then
     ok "$path allows any origin"
   else
