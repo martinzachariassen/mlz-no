@@ -90,6 +90,16 @@ if [ -z "$untagged" ]; then
 else
   bad "missing canonical or og:image:$untagged (render them through Base.astro)"
 fi
+
+# Each card is a PNG committed by scripts/og.js: a new case study needs one.
+nocard="$(grep -ohE '<meta property="og:image" content="https://mlz.no/[^"]+"' dist -r --include='*.html' |
+  sed -E 's|.*content="https://mlz.no/||; s|"$||' | sort -u |
+  while IFS= read -r card; do [ -f "dist/$card" ] || echo " $card"; done)"
+if [ -z "$nocard" ]; then
+  ok "every og:image exists in dist/"
+else
+  bad "og:image points at missing files:$nocard (run bun run og)"
+fi
 if grep -qF '<meta name="robots" content="noindex"' dist/404.html &&
   ! grep -qF 'rel="canonical"' dist/404.html; then
   ok "404.html is noindex, with no canonical"
@@ -213,6 +223,18 @@ if grep -qi '^content-type: text/markdown; charset=utf-8' <<< "$(headers "$base/
   ok "markdown served as UTF-8"
 else
   bad "markdown is not served as text/markdown; charset=utf-8"
+fi
+
+# RFC 9116: served at the well-known URL (a rewrite, see firebase.json) and
+# not yet expired.
+security="$(curl -sf "$base/.well-known/security.txt" || true)"
+expires="$(sed -n 's/^Expires: //p' <<< "$security")"
+if [ -z "$expires" ]; then
+  bad "/.well-known/security.txt is not served or has no Expires"
+elif [[ "$expires" > "$(date -u +%Y-%m-%dT%H:%M:%S)" ]]; then
+  ok "/.well-known/security.txt is served and not expired"
+else
+  bad "/.well-known/security.txt expired on $expires"
 fi
 
 if [ "$fail" -ne 0 ]; then

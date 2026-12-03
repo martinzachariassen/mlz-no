@@ -131,19 +131,16 @@ in `BRAND.md` are generated and committed. Don't edit them by hand; CI runs
 > bump (`brand-vX.Y.Z`, see [`BRAND.md`](public/brand/BRAND.md)).
 
 <details>
-<summary><strong>Regenerate the social card</strong></summary>
+<summary><strong>Regenerate the social cards</strong></summary>
 
-`public/assets/social/og.png` (the 1200×630 Open Graph image) is rendered from
+The 1200×630 Open Graph images in `public/assets/social/` are rendered from
 [`tools/og/og.html`](tools/og/og.html) using the site's tokens and fonts (light
-theme). Regenerate it whenever those change:
+theme): `og.png` for the home page, and one card for Work, Now and each case
+study. Regenerate them when the design changes or a case study is added
+(`verify.sh` fails if a page points at a card that doesn't exist):
 
 ```sh
-python3 -m http.server 8765 --bind 127.0.0.1 &   # serve the repo root
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
-  --hide-scrollbars --window-size=1200,630 --force-device-scale-factor=1 \
-  --virtual-time-budget=4000 --screenshot=public/assets/social/og.png \
-  http://127.0.0.1:8765/tools/og/og.html
-kill %1
+bun run og   # headless Chrome; set CHROME if it isn't in /Applications
 ```
 
 </details>
@@ -200,7 +197,7 @@ src/             The site: pages/, layouts/, components/, styles/, scripts/
 public/          Files served as-is: assets/, brand/, theme-init.js, robots.txt …
 public/brand/    Design tokens, logo and brand guide (a public contract)
 astro.config.ts  Static build, with all inlining turned off for the CSP
-scripts/         brand.js, brand-png.js and verify.sh
+scripts/         brand.js, brand-png.js, og.js and verify.sh
 tools/           Source pages for the logo PNGs and the social card
 infra/           Terraform for GCP, Hosting, the domain and the GitHub repo
 .github/         Workflows, PR template, Dependabot and the README banner

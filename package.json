@@ -21,7 +21,8 @@
     "lint": "biome ci .",
     "brand": "bun scripts/brand.js",
     "brand:check": "bun scripts/brand.js --check",
-    "brand:png": "bun scripts/brand-png.js"
+    "brand:png": "bun scripts/brand-png.js",
+    "og": "bun scripts/og.js"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
