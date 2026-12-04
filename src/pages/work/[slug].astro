@@ -1,0 +1,162 @@
+---
+import { Picture } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
+import Button from "../../components/Button.astro";
+import Base from "../../layouts/Base.astro";
+import { site } from "../../lib/pages";
+import { author } from "../../lib/schema";
+import "../../styles/page.css";
+import "../../styles/work.css";
+
+export async function getStaticPaths() {
+  const order = (await getCollection("projects")).map((p) => p.id);
+  const work = (await getCollection("work")).sort(
+    (a, b) => order.indexOf(a.data.project.id) - order.indexOf(b.data.project.id),
+  );
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, number: i + 1, next: work[i + 1] },
+  }));
+}
+
+const { entry, number, next } = Astro.props;
+const { data } = entry;
+const project = await getEntry(data.project);
+const nextProject = next && (await getEntry(next.data.project));
+
+// The template gives every case study the same three sections. The body is
+// split at its `##` headings so each section gets its label column.
+const labels = ["Problem", "Approach", "Outcome"];
+const fail = () => {
+  throw new Error(
+    `work/${entry.id}.md: the body must be exactly three ## sections (${labels.join(", ")}), with nothing before the first`,
+  );
+};
+const chunks = (entry.rendered?.html ?? "").trim().split(/(?=<h2[\s>])/);
+if (chunks.length !== labels.length) fail();
+const sections = chunks.map((chunk, i) => {
+  const match = chunk.match(
+    /^(<h2[^>]*?id="([^"]+)"[^>]*>[\s\S]*?<\/h2>)([\s\S]*)$/,
+  );
+  if (!match) return fail();
+  const [, heading, id, body] = match;
+  return {
+    label: `${String(i + 1).padStart(2, "0")} · ${labels[i]}`,
+    heading,
+    id,
+    body,
+  };
+});
+
+const meta = [
+  { term: "Role", value: data.role },
+  { term: "Stack", value: project.data.stack.join(", ") },
+  { term: "Year", value: data.year },
+  { term: "Status", value: data.status, live: data.live },
+  { term: "License", value: data.license },
+];
+const caseNumber = String(number).padStart(2, "0");
+const windowTitle = `${data.title}${data.titleEm}`;
+
+const jsonLd = {
+  "@type": project.data.source ? "SoftwareSourceCode" : "CreativeWork",
+  name: project.data.name,
+  headline: windowTitle,
+  description: data.description,
+  url: `${site}/work/${entry.id}`,
+  ...(project.data.source && { codeRepository: project.data.source }),
+  sameAs: project.data.url,
+  keywords: project.data.stack,
+  author,
+};
+---
+
+<Base
+  title={`${data.title}${data.titleEm} · Case study · Martin Zachariassen`}
+  description={data.description}
+  type="article"
+  image={`work-${entry.id}.png`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb label rise"><a href="/projects">Work</a> / Case study {caseNumber}</p>
+      <h1 class="display rise delay-100">{data.title}<em>{data.titleEm}</em></h1>
+      <p class="lede rise delay-200">{data.lede}</p>
+      <div class="actions case-actions rise delay-300">
+        <Button href={project.data.source ?? project.data.url} label="Source on GitHub" solid />
+        {project.data.source && <Button href={project.data.url} label={`Open ${project.data.name}`} />}
+      </div>
+
+      <dl class="case-meta rise delay-300">
+        {
+          meta.map(({ term, value, live }) => (
+            <div class="case-meta-item">
+              <dt class="label">{term}</dt>
+              <dd>
+                {live && <span class="dot" aria-hidden="true" />}
+                {value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      {
+        data.screenshot && (
+          <figure class="shot rise delay-400">
+            <div class="shot-bar" aria-hidden="true">
+              <span class="shot-lights"><i></i><i></i><i></i></span>
+              <span class="label">{windowTitle}</span>
+            </div>
+            <Picture
+              src={data.screenshot}
+              formats={["avif", "webp"]}
+              widths={[800, 1600, 2160]}
+              sizes="(max-width: 1160px) 100vw, 1080px"
+              alt={data.screenshotAlt ?? ""}
+              class="shot-image"
+            />
+          </figure>
+        )
+      }
+    </div>
+
+    {
+      sections.map(({ label, heading, id, body }, i) => (
+        <section class="case-section" aria-labelledby={id} data-reveal>
+          <p class="label">{label}</p>
+          <div class="case-text">
+            <Fragment set:html={heading} />
+            {i === sections.length - 1 && (
+              <dl class="case-stats">
+                {data.stats.map(({ value, label }) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <Fragment set:html={body} />
+          </div>
+        </section>
+      ))
+    }
+
+    <div class="case-next">
+      {
+        next && nextProject && (
+          <div>
+            <p class="label">Next case study</p>
+            <a class="case-next-link" href={`/work/${next.id}`}>
+              {nextProject.data.name}
+              <em aria-hidden="true"> →</em>
+            </a>
+          </div>
+        )
+      }
+      <a class="more" href="/projects">All projects</a>
+    </div>
+  </div>
+</Base>

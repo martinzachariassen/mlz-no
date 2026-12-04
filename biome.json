@@ -8,8 +8,9 @@
   "files": {
     "includes": [
       "public/**/*.js",
-      "public/css/*.css",
       "public/brand/*.css",
+      "src/**",
+      "astro.config.ts",
       "scripts/**/*.js",
       "tools/**/*.js"
     ]
@@ -25,6 +26,9 @@
     "rules": {
       "preset": "recommended"
     }
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true
   },
   "css": {
     "parser": {

@@ -1,0 +1,14 @@
+---
+import Now from "../../layouts/Now.astro";
+import { nowEntries } from "../../lib/now";
+
+// Every month but the newest, which is /now.
+export async function getStaticPaths() {
+  const [, ...earlier] = await nowEntries();
+  return earlier.map((entry) => ({ params: { month: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<Now entry={entry} />

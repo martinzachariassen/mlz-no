@@ -1,0 +1,152 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 56px;
+}
+
+.logo {
+  display: block;
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+}
+
+/* Both lockups are in the page; only the one for the current theme shows. */
+[data-theme="dark"] .logo-light,
+:root:not([data-theme="dark"]) .logo-dark {
+  display: none;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 22px;
+  font: 500 11.5px / 1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.topbar-nav a {
+  padding-block: 6px;
+  color: var(--fg-secondary);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.topbar-nav a:hover {
+  color: var(--accent);
+}
+
+.topbar-nav a[aria-current] {
+  color: var(--fg);
+}
+
+.topbar-nav a[aria-current]::after {
+  content: "";
+  display: block;
+  height: 1.5px;
+  margin-top: 3px;
+  background: var(--accent);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .topbar-nav,
+  .clock {
+    display: none;
+  }
+}
+
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.5s var(--spring);
+}
+
+/* The hit area is kept at 44px, so the touch target does not shrink with
+   the visual weight. */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.theme-toggle:focus-visible {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+/* Gated so the colour doesn't stick after a tap on touch screens. */
+@media (hover: hover) {
+  .theme-toggle:hover {
+    color: var(--fg);
+    border-color: var(--fg);
+  }
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+  transition-duration: 0.1s;
+}
+
+/* Both icons occupy the same cell and cross-rotate, so the swap reads as one
+   control changing state rather than two icons trading places. */
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.6s var(--spring);
+}
+
+.theme-toggle .icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  opacity: 1;
+  transform: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}

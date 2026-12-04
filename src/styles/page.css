@@ -1,0 +1,23 @@
+/* The head of every page but home: breadcrumb, h1, lede. */
+.page-head {
+  padding-block: clamp(48px, 8vw, 96px) 48px;
+}
+
+.page-head h1 {
+  margin: 16px 0 20px;
+  font-size: clamp(52px, 8.4vw, 120px);
+}
+
+.crumb {
+  margin: 0;
+}
+
+.crumb a {
+  color: var(--fg-secondary);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.crumb a:hover {
+  color: var(--accent);
+}

@@ -1,0 +1,218 @@
+/* Case studies under /work/, from docs/rebrand/mockups/work-analytics.html. */
+.case-actions {
+  margin-top: 26px;
+}
+
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 36px 0 0;
+  border-block: 1.5px solid var(--fg);
+}
+
+.case-meta-item {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 14px 14px 0;
+  font-size: 14.5px;
+}
+
+.case-meta-item + .case-meta-item {
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+
+.case-meta dd {
+  margin: 0;
+}
+
+.case-meta .dot {
+  margin-right: 8px;
+}
+
+@media (max-width: 860px) {
+  .case-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .case-meta-item + .case-meta-item {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* A screenshot in a window frame, with the hero panels' offset shadow. */
+.shot {
+  margin: 48px 0 0;
+  overflow: hidden;
+  border: 1.5px solid var(--fg);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 10px 10px 0 color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+.shot-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.shot-lights {
+  display: flex;
+  gap: 5px;
+}
+
+.shot-lights i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--fg-muted);
+  border-radius: 50%;
+}
+
+.shot-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 01 Problem, 02 Approach, 03 Outcome: a label column, then the text. */
+.case-section {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 680px);
+  gap: clamp(24px, 5vw, 64px);
+  padding-block: 72px;
+  border-top: 1px solid var(--border);
+}
+
+.case-section > .label {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .case-section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.case-text h2 {
+  margin: 0 0 16px;
+  font: 400 clamp(30px, 3.4vw, 44px) / 1.05 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.case-text p {
+  margin: 0 0 16px;
+  color: var(--fg-secondary);
+  font-size: 17px;
+}
+
+.case-text code {
+  font: 500 0.88em var(--font-mono);
+}
+
+/* The decisions table, written as a Markdown table. Its header row is for
+   screen readers: the two columns explain themselves on screen. */
+.case-text table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--fg);
+}
+
+.case-text thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.case-text td {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: baseline;
+  color: var(--fg-secondary);
+}
+
+.case-text td:first-child {
+  width: 200px;
+  padding-right: 20px;
+  color: var(--fg);
+  font: 400 24px / 1.15 var(--font-display);
+}
+
+@media (max-width: 600px) {
+  .case-text td:first-child {
+    width: 120px;
+    font-size: 20px;
+  }
+}
+
+.case-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin: 8px 0 20px;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+
+.case-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.case-stats dt {
+  color: var(--fg-secondary);
+  font-size: 14px;
+}
+
+.case-stats dd {
+  margin: 0;
+  color: var(--accent);
+  font: 400 52px / 1 var(--font-display);
+}
+
+@media (max-width: 600px) {
+  .case-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.case-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  padding-block: 72px;
+  border-top: 1.5px solid var(--fg);
+}
+
+.case-next .label {
+  margin: 0 0 10px;
+}
+
+.case-next-link {
+  font: 400 clamp(44px, 6vw, 84px) / 1 var(--font-display);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.case-next-link em {
+  color: var(--accent);
+}
+
+.case-next-link:hover {
+  color: var(--accent);
+}

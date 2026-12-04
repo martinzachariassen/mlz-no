@@ -1,0 +1,118 @@
+/* Motion curves for interactions. Kept here rather than in brand/tokens.json:
+   they tune how this site feels, they're not part of the public brand.
+   --ease-out decelerates hard (expo-out), for anything arriving or settling.
+   --ease-in is for leaving: things exit faster than they arrive.
+   --spring settles with a ~4% overshoot, for small things that move under
+   the pointer; without linear() support it falls back to --ease-out. */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --spring: var(--ease-out);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(
+      0,
+      0.02,
+      0.073,
+      0.148,
+      0.236,
+      0.33,
+      0.425,
+      0.518,
+      0.604,
+      0.684,
+      0.754,
+      0.816,
+      0.868,
+      0.912,
+      0.947,
+      0.976,
+      0.997,
+      1.014,
+      1.025,
+      1.032,
+      1.037,
+      1.038,
+      1.038,
+      1.036,
+      1.034,
+      1.031,
+      1.027,
+      1.023,
+      1.02,
+      1.016,
+      1.013,
+      1.01,
+      1.008,
+      1.006,
+      1.004,
+      1.002,
+      1.001,
+      1
+    );
+  }
+}
+
+/* Rise: hero elements fade up on load, one beat after another. Fill is
+   `backwards`, so without animation support they simply rest in place. */
+.rise {
+  animation: rise 0.9s var(--ease) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Stagger delays are classes rather than inline styles, since the CSP's
+   style-src is 'self' with no 'unsafe-inline'. */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+.delay-200 {
+  animation-delay: 0.2s;
+}
+.delay-300 {
+  animation-delay: 0.3s;
+}
+.delay-400 {
+  animation-delay: 0.4s;
+}
+.delay-500 {
+  animation-delay: 0.5s;
+}
+.delay-600 {
+  animation-delay: 0.6s;
+}
+
+/* Reveal: sections fade up as they scroll into view. Only scripts/reveal.js
+   adds .is-pending, and only to sections still below the fold, so without
+   JavaScript (or with reduced motion) everything is visible from the start. */
+[data-reveal] {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+
+[data-reveal].is-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Theme switch (js/theme-toggle.js): the new theme is revealed as a circle
+   clipped by a Web Animation, so the default cross-fade and blending are
+   switched off. body's colour transition is paused too, so the revealed
+   view already has the final colours rather than starting mid-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching body {
+  transition: none;
+}

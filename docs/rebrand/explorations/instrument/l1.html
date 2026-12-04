@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Layout 1 Story · mlz.no</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")</script>
+<style>
+:root{--radius:4px;--ease:cubic-bezier(.2,.7,.2,1);--fd:"Instrument Serif",serif;--fb:"Geist",system-ui,sans-serif;--fm:"Geist Mono",monospace}
+[data-theme=light]{--bg:#f4f2ee;--fg:#14130f;--fg2:#44413a;--fg3:#6b675d;--bd:#d9d5cb;--accent:#4d4691;--tint:#e4e0f7;--card:#faf8f4}
+[data-theme=dark]{--bg:#121214;--fg:#eceae4;--fg2:#b9b6ad;--fg3:#8d8a82;--bd:#2c2c30;--accent:#a29aff;--tint:#25223f;--card:#18181b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--fb);-webkit-font-smoothing:antialiased}
+a{color:inherit}::selection{background:var(--tint)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font:500 12px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--fg3)}
+.d{font-family:var(--fd);font-weight:400;letter-spacing:-.025em;line-height:.98;margin:0}.d em{font-style:italic;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1.5px solid var(--fg);border-radius:var(--radius);text-decoration:none;font:500 12px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);background:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent)}}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.tag{font:500 11px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--bd);padding:5px 8px;border-radius:var(--radius);color:var(--fg2);display:inline-flex;gap:6px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;animation:p 2s var(--ease) infinite}@keyframes p{50%{opacity:.2}}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.rise{opacity:0;transform:translateY(10px);animation:r .9s var(--ease) forwards}@keyframes r{to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font:700 18px var(--fm);letter-spacing:-.04em;text-decoration:none}.logo i{color:var(--accent);font-style:normal}
+.bar nav{display:flex;gap:24px;font:500 12px var(--fm);letter-spacing:.14em;text-transform:uppercase}.bar nav a{text-decoration:none;color:var(--fg2)}.bar nav a:hover{color:var(--accent)}
+.tt{background:none;border:1px solid var(--bd);color:var(--fg3);border-radius:var(--radius);width:34px;height:34px;cursor:pointer}
+@media(max-width:640px){.bar nav{display:none}}
+section{padding:88px 0;border-top:1px solid var(--bd)}
+.sec{display:grid;grid-template-columns:160px 1fr;gap:40px}@media(max-width:760px){.sec{grid-template-columns:1fr;gap:14px}}
+h2.d{font-size:clamp(38px,5.4vw,76px);margin-bottom:32px}
+/* about */
+.about{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start}@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about .big{font:400 clamp(28px,3.6vw,46px)/1.12 var(--fd);letter-spacing:-.02em;max-width:24ch;margin:0 0 26px}.about .big em{color:var(--accent)}
+.about p{margin:0 0 16px;max-width:58ch;color:var(--fg2);font-size:17px}
+.photo{aspect-ratio:4/5;border-radius:var(--radius);border:1.5px solid var(--fg);background:radial-gradient(circle at 30% 25%,var(--accent),transparent 65%),repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in oklab,var(--fg) 7%,transparent) 9px 10px);display:flex;align-items:flex-end;padding:12px;box-shadow:8px 8px 0 var(--accent)}
+.photo span{font:11px var(--fm);letter-spacing:.14em;text-transform:uppercase;background:var(--bg);padding:4px 8px;border-radius:var(--radius)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);margin-top:32px}
+.vals div{background:var(--bg);padding:18px}.vals b{display:block;font:400 26px var(--fd);letter-spacing:-.02em;margin-bottom:4px}.vals span{font-size:13px;color:var(--fg2)}
+.now{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;padding:14px 18px;border:1px solid var(--bd);border-radius:var(--radius);background:color-mix(in oklab,var(--tint) 35%,var(--bg));font-size:14px}.now b{font-weight:500}
+.meta{display:flex;gap:24px;flex-wrap:wrap}.meta div{display:flex;flex-direction:column}.meta b{font-weight:500;font-size:15px}
+/* case */
+.case{display:grid;grid-template-columns:1.1fr 1fr;border:1.5px solid var(--fg);border-radius:var(--radius);overflow:hidden;background:var(--card)}@media(max-width:860px){.case{grid-template-columns:1fr}}
+.case .l{padding:30px}.case .l h3{font-size:clamp(36px,4.6vw,62px);margin:10px 0 12px}.case .l p{color:var(--fg2);margin:0 0 14px;max-width:44ch}
+.pts{display:grid;gap:10px;margin:16px 0 22px;font-size:14px}.pts div{display:grid;grid-template-columns:84px 1fr;gap:12px}.pts span{color:var(--fg3);font:500 11px/1.9 var(--fm);letter-spacing:.14em;text-transform:uppercase}
+.case .r{background:var(--tint);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:300px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px}.chart i{flex:1;background:var(--accent);border-radius:2px 2px 0 0;animation:grow 1.2s var(--ease) both;transform-origin:bottom}@keyframes grow{from{transform:scaleY(0)}}
+.case code{font:500 12px var(--fm);background:var(--bg);padding:10px 12px;border-radius:var(--radius);display:block}
+/* list */
+.list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--fg)}.list li{border-bottom:1px solid var(--bd)}
+.list a{display:grid;grid-template-columns:40px 1fr auto;gap:6px 18px;align-items:baseline;padding:20px 0;text-decoration:none;transition:padding .4s var(--ease)}
+.list .n{font:500 12px var(--fm);color:var(--fg3)}.list .t{font:400 clamp(26px,3.4vw,44px)/1.05 var(--fd);letter-spacing:-.02em}
+.list .m{font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);text-align:right}
+.list .x{grid-column:2/4;color:var(--fg2);font-size:14px;max-width:62ch;max-height:0;opacity:0;overflow:hidden;transition:all .4s var(--ease)}
+@media(hover:hover){.list a:hover{padding-left:14px}.list a:hover .t{color:var(--accent)}.list a:hover .x{max-height:64px;opacity:1}}
+@media(hover:none){.list .x{max-height:none;opacity:1}}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.app{border:1.5px solid var(--fg);border-radius:26px;padding:16px;aspect-ratio:9/15;max-height:420px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(165deg,var(--tint),var(--bg) 62%);transition:transform .5s var(--ease)}
+@media(hover:hover){.app:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:8px 8px 0 var(--accent)}}
+.app .nt{width:56px;height:6px;border-radius:3px;background:var(--fg);align-self:center;opacity:.85}.app h3{font-size:38px;margin:12px 0 6px}.app p{margin:0;font-size:13px;color:var(--fg2)}
+.cta{text-align:center;padding:110px 0}.cta h2{font-size:clamp(52px,10vw,140px);margin:0 0 28px}.cta .links{justify-content:center}
+footer{padding:22px 0;border-top:1px solid var(--bd);font:12px var(--fm);color:var(--fg3)}footer .wrap{display:flex;justify-content:space-between}
+.sw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;background:var(--fg);border-radius:10px;box-shadow:0 10px 30px #0006}
+.sw a{color:var(--bg);font:500 12px var(--fm);padding:9px 12px;border-radius:6px;text-decoration:none;opacity:.65;white-space:nowrap}.sw a[aria-current]{background:var(--bg);color:var(--fg);opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
+</style></head><body><header class="bar"><div class="wrap"><a class="logo" href="#">mlz<i>.</i></a><nav><a href="#about">About</a><a href="#work">Work</a><a href="#apps">Apps</a><a href="#contact">Contact</a></nav><button class="tt" aria-label="Toggle theme">◐</button></div></header><main>
+<div class="wrap" style="padding-top:72px;padding-bottom:56px"><p class="mono rise">Senior Software Developer · Oslo</p>
+<h1 class="d rise" style="animation-delay:.12s;margin:20px 0;font-size:clamp(52px,11vw,150px)">Who is <em>Martin</em> Zachariassen?</h1>
+<p class="rise" style="animation-delay:.25s;max-width:54ch;font-size:clamp(17px,1.6vw,20px);color:var(--fg2);margin:0 0 26px">A backend developer building privacy-first tools, open-source infrastructure and, next, apps. Here is who I am and what I make.</p>
+<div class="rise" style="animation-delay:.4s"><div class="now"><span class="mono">Now</span><span><b>Building</b> App One</span><span><b>Shipping</b> analytics updates</span><span><b>Tinkering</b> Neovim</span></div></div></div>
+<section id="work" style="padding-top:56px"><div class="wrap"><div class="mono" style="margin-bottom:18px">Selected work</div><article class="case reveal"><div class="l"><span class="tag">Featured</span><h3 class="d">analytics<em>.mlz.no</em></h3>
+<p>Cookie-free, self-hostable web analytics, because most sites don't need a consent banner to count visits.</p>
+<div class="pts"><div><span>Problem</span>Analytics tools are heavy, track people and need cookie banners.</div><div><span>Approach</span>One Go binary, one SQLite file, a 1.1 KB script, a React dashboard.</div><div><span>Result</span>Runs this site's stats. Self-host in minutes.</div></div>
+<div class="links"><a class="btn solid" href="#">Live demo ↗</a><a class="btn" href="#">Source ↗</a></div></div>
+<div class="r"><div class="chart"><i style="height:30%"></i><i style="height:52%;animation-delay:.1s"></i><i style="height:40%;animation-delay:.2s"></i><i style="height:76%;animation-delay:.3s"></i><i style="height:60%;animation-delay:.4s"></i><i style="height:100%;animation-delay:.5s"></i><i style="height:72%;animation-delay:.6s"></i></div><code>&lt;script src="…/script.js"&gt; <span style="color:var(--fg3)">// 1.1 KB</span></code></div></article></div></section>
+<section id="about"><div class="wrap sec"><div class="mono">About</div><div><div class="about reveal"><div>
+<p class="big">I build the quiet parts of the internet, and I care about the details <em>nobody sees.</em></p>
+<p>[Draft] Two or three honest sentences: what you do at work, what you do for fun, and what ties it together. Write it the way you would say it.</p>
+<p>[Draft] Outside work: WoW UI tinkering, a Neovim config, dotfiles that rebuild a Mac from scratch.</p>
+<div class="vals"><div><b>Privacy by default</b><span>Analytics without cookies. A shortener that doesn't profile.</span></div><div><b>Small &amp; self-hostable</b><span>One binary, one SQLite file.</span></div><div><b>Reproducible</b><span>Terraform and dotfiles. Nothing by hand.</span></div></div>
+</div><div class="photo"><span>Your photo</span></div></div></div></div></section>
+<section><div class="wrap sec"><div class="mono">More projects</div><div><ul class="list reveal"><li><a href="#"><span class="n">01</span><span class="t">hlekkr</span><span class="m">Kotlin · Ktor</span><span class="x">Privacy-first URL shortener that counts clicks but never profiles you.</span></a></li><li><a href="#"><span class="n">02</span><span class="t">domeneshop-mcp</span><span class="m">TypeScript · MCP</span><span class="x">Manage domains and DNS from Claude. Installable with Homebrew.</span></a></li><li><a href="#"><span class="n">03</span><span class="t">mlz-design</span><span class="m">React · Tailwind v4</span><span class="x">This brand as an installable design-system package.</span></a></li><li><a href="#"><span class="n">04</span><span class="t">ip.mlz.no</span><span class="m">Go · Cloud Run</span><span class="x">"What is my IP". A static site plus a tiny Go service.</span></a></li><li><a href="#"><span class="n">05</span><span class="t">MLZ_UI</span><span class="m">Lua · WoW</span><span class="x">One-click, fully undoable clean UI setup wizard for World of Warcraft.</span></a></li><li><a href="#"><span class="n">06</span><span class="t">dotfiles</span><span class="m">Shell</span><span class="x">A fresh Mac to a full workstation with one idempotent command.</span></a></li></ul></div></div></section>
+<section id="apps"><div class="wrap sec"><div class="mono">Next up</div><div><h2 class="d reveal">Apps, coming <em>soon</em></h2><div class="apps reveal"><div class="app"><span class="nt"></span><div><span class="tag"><span class="dot"></span>Building</span><h3 class="d">App One</h3><p>Working title. One sentence on the problem it solves.</p></div></div><div class="app"><span class="nt"></span><div><span class="tag">Designing</span><h3 class="d">App Two</h3><p>Working title. One sentence on the problem it solves.</p></div></div><div class="app"><span class="nt"></span><div><span class="tag">Idea</span><h3 class="d">App Three</h3><p>Working title. One sentence on the problem it solves.</p></div></div></div></div></div></section>
+<section class="cta" id="contact"><div class="wrap"><h2 class="d reveal">Say <em>hi.</em></h2><div class="links"><a class="btn solid" href="mailto:hi@mlz.no">hi@mlz.no</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div></div></section></main><footer><div class="wrap"><span>© 2026 · Martin Zachariassen</span><span>59°N · 10°E</span></div></footer><div class="sw"><a href="l1.html" aria-current="page">1 Story</a><a href="l2.html">2 Profile</a><a href="l3.html">3 Apps-first</a></div>
+<script>
+document.querySelectorAll(".tt").forEach(b=>b.onclick=()=>{const r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;localStorage.theme=n});
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add("in"),io.unobserve(x.target))),{threshold:.1});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script></body></html>

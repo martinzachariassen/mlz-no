@@ -1,16 +1,47 @@
 # CLAUDE.md
 
-Personal homepage (mlz.no) — a static site with no build step. Everything in
-`public/` is served as-is via Firebase Hosting.
+Personal homepage (mlz.no) — a static site built with Astro
+(`output: 'static'`) and served from `dist/` by Firebase Hosting. No server,
+no UI framework, no client-side router.
 
 ## The project
 
 - Bun (version pinned in `mise.toml`) is the package manager/runner — not
-  npm/yarn.
+  npm/yarn. Astro and the Firebase CLI run on Node, also pinned there.
+- `bun run dev` is the Astro dev server; `bun run build` writes `dist/`;
+  `bun run serve` serves `dist/` in the Hosting emulator with the real
+  headers.
 - Biome for lint and format (`bun run lint`, `bun run format`).
 - A pre-commit hook (`.githooks/pre-commit`) runs `bun run lint` — don't
   bypass it with `--no-verify`.
-- No server, no client-side router: every page is its own `.html` file.
+- Pages are `src/pages/*.astro`, each built to its own `.html` file and served
+  without the extension (`cleanUrls`). Layouts and components are in
+  `src/layouts/` and `src/components/`, CSS in `src/styles/`, scripts in
+  `src/scripts/`. `public/` holds only files served verbatim (`brand/`,
+  `assets/`, `theme-init.js`, `robots.txt`, `favicon.ico`). `sitemap.xml`
+  and `llms.txt` are generated (`src/pages/*.ts`) from the page list in
+  `src/lib/pages.ts`: add a new page there, or `verify.sh` fails.
+- The CSP allows no inline styles or scripts, so nothing may be inlined into
+  the HTML: no `<style>` or `<script>` with a body, no `style=""`, no
+  `define:vars`, no `is:inline` except on a `<script src>` that must stay
+  unbundled. `astro.config.ts` turns Astro's own inlining off and
+  `scripts/verify.sh` fails if `dist/` has any.
+- Analytics come from analytics.mlz.no (cookie-free, served from
+  `t.mlz.no`). Whenever a page, component or interaction is built or
+  changed, check that its tracking is complete:
+  - Page views: every page renders through `src/layouts/Base.astro`, which
+    loads `https://t.mlz.no/api/script.js`. A page that bypasses `Base` is
+    not counted, and `scripts/verify.sh` fails. The CSP in `firebase.json` must keep allowing `t.mlz.no` in
+    `script-src` and `connect-src`.
+  - Clicks: buttons and links people act on carry `data-mlz-event="<name>"`
+    (kebab-case), with props as `data-mlz-event-<key>="<value>"`. Use
+    `window.mlz?.track()` from a script only where the click is
+    intercepted (see `src/scripts/copy-email.js`).
+  - Outbound links are tracked automatically as `outbound-link`; don't add
+    an event to them unless they need their own name (like
+    `contact-github`).
+  - Keep the existing event names: dashboards on analytics.mlz.no depend on
+    them.
 - All hardening (CSP, HSTS, cache-control) is declared in `firebase.json`,
   not in code. The `headers` list there is last-match-wins — be careful with
   ordering.
@@ -47,6 +78,23 @@ Always use the template in `.github/pull_request_template.md` when opening a
 PR — don't write a free-form description. Tick what applies and mark the
 rest N/A.
 
+### Integration branches
+
+Bigger efforts that take many PRs (currently the rebrand, on `rebrand`) are
+built on an integration branch instead of a stack of PRs against `main`:
+
+- One draft PR, `<branch>` → `main`, stays open for the whole effort. Its
+  preview channel shows the current state of the site.
+- New work branches off the integration branch and opens its PR against it,
+  not against `main`. Squash or rebase merge, as on `main`.
+- Unrelated fixes and Dependabot bumps still go straight to `main`.
+- The repo allows no merge commits (`required_linear_history`), so keep the
+  integration branch current by rebasing it onto `main` and force-pushing
+  it — never by merging `main` into it. Open PRs against it then need a
+  rebase too.
+- When the effort is done, the draft PR is marked ready and rebase-merged
+  into `main`, which deploys it.
+
 ## Releases
 
 Versions follow [SemVer](https://semver.org/); `CHANGELOG.md` ([Keep a
@@ -66,8 +114,10 @@ in `package.json` are the source. The brand baseline is versioned separately
 
 ## CI
 
-`scripts/verify.sh` (run by `ci.yml` and `deploy.yml`, or locally) boots
-the Hosting emulator and verifies that security headers,
-cache policy, and the custom 404 page actually work in practice — not just
-that `firebase.json` is syntactically valid. Test changes to `firebase.json`
-or `public/404.html` against it.
+`scripts/verify.sh` (run by `ci.yml` and `deploy.yml`, or locally after
+`bun run build`; `mise run verify` does both) boots the Hosting emulator on
+`dist/` and verifies that security headers, cache policy, clean URLs, the
+custom 404 page and the absence of inline code actually work in practice —
+not just that `firebase.json` is syntactically valid. Test changes to
+`firebase.json`, `astro.config.ts` or `src/pages/404.astro` against it.
+`bun run check` (`astro check`) type-checks `.astro` and `.ts` files.

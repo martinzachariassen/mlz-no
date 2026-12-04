@@ -10,8 +10,21 @@ node = "26.13.1" # Active LTS ("Lithium"), 2026-11-10
 terraform = "1.17.2"
 
 [tasks.dev]
-description = "Serve public/ in the Hosting emulator on :5050"
+description = "Astro dev server with live reload on :4321"
 run = "bun run dev"
+
+[tasks.build]
+description = "Build the site into dist/"
+run = "bun run build"
+
+[tasks.serve]
+description = "Serve dist/ in the Hosting emulator on :5050, with the real headers"
+depends = ["build"]
+run = "bun run serve"
+
+[tasks."astro:check"]
+description = "Type-check .astro and .ts files"
+run = "bun run check"
 
 [tasks.lint]
 description = "Biome lint and format check (same as the pre-commit hook)"
@@ -26,12 +39,13 @@ description = "Regenerate files derived from public/brand/tokens.json"
 run = "bun run brand"
 
 [tasks.verify]
-description = "Check headers, cache policy and the 404 page in the emulator"
+description = "Check headers, cache policy, inlining and the 404 page in the emulator"
+depends = ["build"]
 run = "./scripts/verify.sh"
 
 [tasks.check]
 description = "Everything CI runs for the site"
-depends = ["lint", "brand:check", "verify"]
+depends = ["lint", "brand:check", "astro:check", "verify"]
 
 [tasks."brand:check"]
 description = "Fail if generated brand files drifted from tokens.json"

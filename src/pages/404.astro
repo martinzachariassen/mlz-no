@@ -1,0 +1,26 @@
+---
+// Builds dist/404.html, which Firebase Hosting serves with a real 404 status
+// for any unknown path. The filename is the entire contract: there is no
+// config key for it.
+import Button from "../components/Button.astro";
+import Base from "../layouts/Base.astro";
+import "../styles/hero.css";
+---
+
+<Base
+  title="404 — Page Not Found · Martin Zachariassen"
+  description="The page you were looking for does not exist."
+  noindex
+>
+  <div class="wrap hero">
+    <h1 class="display rise delay-100">4<em>0</em>4</h1>
+
+    <p class="eyebrow label rise delay-200">Page not found</p>
+
+    <nav class="actions rise delay-300" aria-label="Back home">
+      <Button href="/" label="Back home" data-mlz-event="notfound-home" />
+    </nav>
+  </div>
+
+  <script src="../scripts/not-found.js"></script>
+</Base>

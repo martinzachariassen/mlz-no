@@ -1,0 +1,33 @@
+---
+const sitemap = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Work" },
+  { href: "/now", label: "Now" },
+  { href: "https://github.com/martinzachariassen", label: "GitHub", rel: "me" },
+];
+---
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <div>
+      <p class="footer-copy">
+        © <span data-year>{new Date().getFullYear()}</span> Martin Zachariassen
+        · 59.9°N 10.7°E
+      </p>
+      <nav aria-label="Sitemap">
+        <ul class="footer-sitemap">
+          {sitemap.map(({ href, label, rel }) => <li><a href={href} rel={rel}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-colophon">
+      Static HTML on Firebase Hosting. No cookies, no third-party trackers.
+      Visits are counted anonymously by <a
+        href="https://github.com/martinzachariassen/analytics-mlz-no/blob/main/docs/privacy.md"
+        >analytics.mlz.no</a
+      >, which I built and host myself.
+    </p>
+  </div>
+</footer>
+
+<script src="../scripts/year.js"></script>

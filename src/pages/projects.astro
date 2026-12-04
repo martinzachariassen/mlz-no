@@ -1,0 +1,94 @@
+---
+import { getCollection } from "astro:content";
+import Row from "../components/Row.astro";
+import Base from "../layouts/Base.astro";
+import "../styles/page.css";
+import "../styles/projects.css";
+
+const projects = await getCollection("projects");
+const work = new Set((await getCollection("work")).map((w) => w.data.project.id));
+
+for (const { id, data } of projects) {
+  if (data.caseStudy !== work.has(id)) {
+    throw new Error(`${id}: caseStudy in projects.yaml must match src/content/work/`);
+  }
+}
+
+const categories = [
+  { value: "tools", label: "Tools" },
+  { value: "infrastructure", label: "Infrastructure" },
+  { value: "setup", label: "Setup" },
+  { value: "fun", label: "For fun" },
+].filter(({ value }) => projects.some((p) => p.data.category === value));
+---
+
+<Base
+  title="Work · Martin Zachariassen"
+  description="Everything Martin Zachariassen has made: open-source tools and infrastructure, mostly small and privacy-first."
+  image="projects.png"
+>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb label rise">Work</p>
+      <h1 class="display rise delay-100">Everything I’ve <em>made</em></h1>
+      <p class="lede rise delay-200">
+        Open-source tools and infrastructure, mostly small and privacy-first.
+        ✦ marks a full case study.
+      </p>
+    </div>
+
+    <div class="rise delay-300">
+      <fieldset class="chips" data-filter hidden>
+        <legend class="sr-only">Filter by category</legend>
+        <button
+          type="button"
+          class="chip"
+          data-filter-value="all"
+          aria-pressed="true"
+          data-mlz-event="project-filter"
+          data-mlz-event-category="all"
+        >
+          All {projects.length}
+        </button>
+        {
+          categories.map(({ value, label }) => (
+            <button
+              type="button"
+              class="chip"
+              data-filter-value={value}
+              aria-pressed="false"
+              data-mlz-event="project-filter"
+              data-mlz-event-category={value}
+            >
+              {label}
+            </button>
+          ))
+        }
+      </fieldset>
+      <p class="sr-only" role="status" data-filter-status></p>
+
+      <ul class="rows" data-projects>
+        {
+          projects.map(({ id, data }) => (
+            <Row
+              href={data.caseStudy ? `/work/${id}` : (data.source ?? data.url)}
+              title={data.name}
+              text={data.description}
+              meta={data.stack.join(" · ")}
+              category={data.category}
+              caseStudy={data.caseStudy}
+            />
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="projects-more">
+      <a class="more" href="https://github.com/martinzachariassen" rel="noopener noreferrer" target="_blank">
+        More on GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="../scripts/project-filter.js"></script>
+</Base>

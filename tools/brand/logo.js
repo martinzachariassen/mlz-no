@@ -10,7 +10,7 @@ document.documentElement.dataset.theme = variant === "dark" ? "light" : "dark";
 const mark = document.createElement("img");
 mark.className = "mark";
 mark.alt = "";
-mark.src = `/public/brand/logo/mark-${variant}.svg`;
+mark.src = `/public/brand/logo/crown-icon-mono-${variant}.svg`;
 
 if (kind === "icon") {
   // App icon for site.webmanifest: the mark on a full-bleed --bg square, so

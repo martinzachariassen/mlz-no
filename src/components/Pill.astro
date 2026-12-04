@@ -1,0 +1,10 @@
+---
+interface Props {
+  // Only for the one thing actively being built.
+  active?: boolean;
+}
+
+const { active = false } = Astro.props;
+---
+
+<span class="pill">{active && <span class="dot" aria-hidden="true" />}<slot /></span>

@@ -1,0 +1,29 @@
+---
+// One row of a <ul class="rows"> list.
+interface Props {
+  href: string;
+  title: string;
+  text: string;
+  meta: string;
+  // Read by scripts/project-filter.js on /projects.
+  category?: string;
+  // Adds ✦ and "Read the case study"; the ✦ is decorative, the text says it.
+  caseStudy?: boolean;
+}
+
+const { href, title, text, meta, category, caseStudy = false } = Astro.props;
+---
+
+<li data-category={category}>
+  <a class="row" href={href}>
+    <span class="row-title">
+      {title}
+      {caseStudy && <>{" "}<span class="row-mark" aria-hidden="true">✦</span></>}
+    </span>
+    <span class="row-text">
+      {text}
+      {caseStudy && <>{" "}<b class="row-cta">Read the case study →</b></>}
+    </span>
+    <span class="row-meta">{meta}</span>
+  </a>
+</li>

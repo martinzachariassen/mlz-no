@@ -1,0 +1,13 @@
+---
+// A link rather than a <button>: the mailto: href is what runs without
+// JavaScript, and when the clipboard cannot be written. The toast it reports
+// to is in layouts/Base.astro, once per page.
+const address = "hi@mlz.no";
+---
+
+<a class="btn btn-solid" href={`mailto:${address}`} data-copy-email={address}>
+  <span>{address}</span>
+  <span aria-hidden="true">⧉</span>
+</a>
+
+<script src="../scripts/copy-email.js"></script>

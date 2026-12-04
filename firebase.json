@@ -1,10 +1,11 @@
 {
-  // Firebase Hosting serves public/ as static files, as-is — no build step.
-  // There is no server: no Cloud Function, no rewrite to any backend, so
-  // nothing executes per request. Security hardening and cache policy
-  // therefore can't live in code — this file is the only place to apply them.
+  // Firebase Hosting serves dist/, the static output of `bun run build`
+  // (Astro), as plain files. There is no server: no Cloud Function, no rewrite
+  // to any backend, so nothing executes per request. Security hardening and
+  // cache policy therefore can't live in code — this file is the only place
+  // to apply them.
   "hosting": {
-    "public": "public",
+    "public": "dist",
     // Hosting's default ignore list, spelled out rather than left implicit: this
     // file must never be uploaded, or it would be servable at /firebase.json.
     "ignore": [
@@ -12,10 +13,11 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    // The build emits real .html files at fixed paths and there is no
-    // client-side router, so URLs are taken literally. Leaving both off keeps an
-    // unknown path a genuine 404 rather than a redirect to a normalized form.
-    "cleanUrls": false,
+    // Astro builds each page to its own file (build.format "file"), so
+    // src/pages/now.astro becomes now.html, served here as /now. /now.html and
+    // /now/ redirect to /now, so every page has one URL. An unknown path is
+    // still a genuine 404.
+    "cleanUrls": true,
     "trailingSlash": false,
     // The brand baseline's folder URLs are handed out to other projects, but a
     // static host has no directory listing, so send them to the guide.
@@ -31,7 +33,16 @@
         "type": 301
       }
     ],
-    // public/404.html is served with a real 404 status for unknown paths.
+    // The ignore list above keeps dot-folders out of the deploy, so
+    // .well-known/ can't be a folder in dist/: serve its one file from the
+    // root instead (src/pages/security.txt.ts).
+    "rewrites": [
+      {
+        "source": "/.well-known/security.txt",
+        "destination": "/security.txt"
+      }
+    ],
+    // dist/404.html is served with a real 404 status for unknown paths.
     // That is Hosting's built-in behaviour for a 404.html in the deploy root —
     // there is no config key for it, so the filename is the entire contract.
     // Order matters, and it is *last* match wins: every matching block is
@@ -82,11 +93,22 @@
           }
         ]
       },
+      // Astro's bundled CSS and JS. Their names carry a hash of the content,
+      // so a changed file gets a new URL and the old one can be kept forever.
+      {
+        "source": "/_astro/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
       // Favicons, social cards, fonts and the manifest keep stable URLs across
       // deploys, so they get a day of caching rather than immutability —
       // otherwise replacing one would never reach anyone who had loaded the
-      // old version. Nothing here is content-hashed (there's no build step),
-      // so nothing qualifies for `immutable`.
+      // old version. They come from public/ unhashed, so none of them
+      // qualifies for `immutable`.
       {
         "source": "/assets/**",
         "headers": [

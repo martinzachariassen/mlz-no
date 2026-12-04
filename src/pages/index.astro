@@ -1,0 +1,286 @@
+---
+import { Picture } from "astro:assets";
+import { getCollection } from "astro:content";
+import portrait from "../assets/portrait.jpeg";
+import dashboard from "../assets/work/analytics-card.png";
+import dashboardDark from "../assets/work/analytics-card-dark.png";
+import Button from "../components/Button.astro";
+import CopyEmail from "../components/CopyEmail.astro";
+import Pill from "../components/Pill.astro";
+import Row from "../components/Row.astro";
+import Base from "../layouts/Base.astro";
+import { monthName, nowEntries } from "../lib/now";
+import { site } from "../lib/pages";
+import { person, personId, websiteId } from "../lib/schema";
+import "../styles/home.css";
+
+const projects = await getCollection("projects");
+const feature = projects.find((p) => p.data.caseStudy);
+const featured = projects.filter((p) => p.data.featured);
+if (!feature) throw new Error("projects.yaml needs one entry with caseStudy");
+
+const [latestNow] = await nowEntries();
+const [spotlight, ...lines] = latestNow.data.card;
+const current = spotlight.stages.indexOf(spotlight.stage);
+const now = {
+  month: monthName(latestNow.id, true),
+  spotlight,
+  stages: spotlight.stages.map((name, i) => ({
+    name,
+    state: i < current ? "done" : i === current ? "current" : "todo",
+  })),
+  lines,
+};
+
+const jsonLd = {
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: "Martin Zachariassen",
+      url: `${site}/`,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site}/#page`,
+      url: `${site}/`,
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+    person,
+  ],
+};
+
+const github = "https://github.com/martinzachariassen";
+const linkedin = "https://linkedin.com/in/martinzachariassen";
+---
+
+<Base
+  title="Martin Zachariassen — Senior Software Developer"
+  description="Backend developer and architect at Storebrand Livsforsikring in Oslo. On my own time I make privacy-first tools and small open-source infrastructure."
+  ogTitle="Martin Zachariassen"
+  ogDescription="Backend developer and architect in Oslo. Privacy-first tools and small open-source infrastructure on the side."
+  jsonLd={jsonLd}
+>
+
+  <div class="wrap hero">
+    <div>
+      <p class="kicker rise">Who is Martin Zachariassen?</p>
+      <h1 class="display rise delay-100">
+        I build <em>quiet</em> software that respects people.
+      </h1>
+      <p class="lede rise delay-200">
+        Backend developer and architect at Storebrand Livsforsikring, working
+        on the internal systems the business depends on. On my own time I make
+        privacy-first tools and small open-source infrastructure.
+      </p>
+      <div class="actions rise delay-300">
+        <CopyEmail />
+        <Button href={github} label="GitHub" rel="noopener noreferrer me" data-mlz-event="contact-github" />
+        <Button href={linkedin} label="LinkedIn" rel="noopener noreferrer me" data-mlz-event="contact-linkedin" />
+      </div>
+    </div>
+
+    <div class="hero-side rise delay-300">
+      <Picture
+        src={portrait}
+        formats={["avif", "webp"]}
+        width={600}
+        height={750}
+        fit="cover"
+        widths={[300, 600]}
+        sizes="(max-width: 860px) 110px, 300px"
+        loading="eager"
+        alt="Martin Zachariassen, smiling, in a dark jacket."
+        class="portrait"
+      />
+      <a class="now-card" href="/now">
+        <span class="now-main">
+          <span class="now-head label">
+            <span>Now {now.spotlight.label}</span>
+            <span>{now.month} →</span>
+          </span>
+          <span class="now-spot">
+            <Picture
+              src={now.spotlight.icon}
+              formats={["avif", "webp"]}
+              width={44}
+              height={44}
+              widths={[44, 88]}
+              sizes="44px"
+              alt=""
+              class="now-icon"
+            />
+            <span>
+              <span class="now-name">{now.spotlight.name}</span>
+              <span class="now-text">{now.spotlight.text}</span>
+            </span>
+          </span>
+          <ol class="now-stages">
+            {
+              now.stages.map(({ name, state }) => (
+                <li data-state={state} aria-current={state === "current" ? "step" : undefined}>
+                  {name}
+                </li>
+              ))
+            }
+          </ol>
+        </span>
+        <span class="now-lines">
+          {
+            now.lines.map(({ label, text }) => (
+              <span>
+                <span class="now-verb">{label}</span> <span>{text}</span>
+              </span>
+            ))
+          }
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="work-title">Selected <em>work</em></h2>
+        <a class="section-link" href="/projects">All {projects.length} projects →</a>
+      </div>
+
+      <article class="feature" data-reveal>
+        <div class="feature-text">
+          <Pill>Case study · 01</Pill>
+          <h3 class="display">analytics<em>.mlz.no</em></h3>
+          <p>
+            Most sites don’t need a consent banner just to count visits. So I
+            built analytics that never sets a cookie.
+          </p>
+          <dl class="feature-points">
+            <div>
+              <dt>Problem</dt>
+              <dd>Analytics tools are heavy, track people and force cookie banners.</dd>
+            </div>
+            <div>
+              <dt>Approach</dt>
+              <dd>One Go binary, one SQLite file, a 1.1 KB script, a React dashboard.</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>Counts every visit to mlz.no since November 2026. Self-hosts in minutes.</dd>
+            </div>
+          </dl>
+          <div class="actions">
+            <Button href="/work/analytics" label="Read the case study" solid />
+            <Button href={feature.data.url} label="Source" />
+          </div>
+        </div>
+        <div class="feature-visual">
+          <Picture
+            src={dashboard}
+            formats={["avif", "webp"]}
+            widths={[560, 1120]}
+            sizes="(max-width: 860px) 90vw, 480px"
+            alt="The analytics dashboard: visitor totals and a daily visitors chart for a demo site."
+            pictureAttributes={{ class: "feature-shot light-only" }}
+          />
+          <Picture
+            src={dashboardDark}
+            formats={["avif", "webp"]}
+            widths={[560, 1120]}
+            sizes="(max-width: 860px) 90vw, 480px"
+            alt="The analytics dashboard: visitor totals and a daily visitors chart for a demo site."
+            pictureAttributes={{ class: "feature-shot dark-only" }}
+          />
+          <code class="snippet" aria-hidden="true">&lt;script src="…/script.js"&gt; <b>// 1.1 KB, no cookies</b></code>
+        </div>
+      </article>
+
+      <ul class="rows">
+        {
+          featured.map(({ id, data }) => (
+            <Row
+              href={data.caseStudy ? `/work/${id}` : (data.source ?? data.url)}
+              title={data.name}
+              text={data.description}
+              meta={data.stack.join(" · ")}
+              caseStudy={data.caseStudy}
+            />
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="about-title">About <em>me</em></h2>
+      </div>
+      <div class="about" data-reveal>
+        <p class="about-big">
+          I like the parts of software nobody notices until they break, and I
+          like it when <em>they don’t.</em>
+        </p>
+        <div>
+          <p>
+            I’m a backend developer and architect at Storebrand Livsforsikring,
+            working on internal systems the business depends on: keeping old ones
+            running, modernising or replacing them, building new ones, and the
+            DevOps, metrics and monitoring around them.
+          </p>
+          <p>
+            Outside work I build my own things. Visits to this site are counted
+            by analytics.mlz.no, a cookie-free, self-hostable web analytics tool
+            I wrote and host myself. I’m also building Lyng, an iPhone and Apple
+            Watch app for people who exercise for fun. It’s at v0.1.0 in
+            TestFlight with a handful of features while I test the core before
+            building more.
+          </p>
+          <p>
+            The thread through all of it: systems you can trust, and data that’s
+            easy to read.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt class="label">Based in</dt>
+              <dd>Oslo, Norway</dd>
+            </div>
+            <div>
+              <dt class="label">Work</dt>
+              <dd>Storebrand Livsforsikring · backend, APIs, infra</dd>
+            </div>
+            <div>
+              <dt class="label">Building</dt>
+              <dd>analytics.mlz.no · Lyng (TestFlight)</dd>
+            </div>
+            <div>
+              <dt class="label">Stack</dt>
+              <dd>Java and Kotlin at work · Go, TypeScript and Swift on my own</dd>
+            </div>
+            <div>
+              <dt class="label">Infra</dt>
+              <dd>GCP, Terraform, Docker, GitHub Actions</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="display" id="contact-title" data-reveal>Say <em>hi.</em></h2>
+      <p>
+        Running analytics.mlz.no yourself, curious about Lyng, or want to talk
+        backend? No form, no mailing list: just an inbox I read myself, and a
+        reply within a day or two.
+      </p>
+      <div class="actions">
+        <CopyEmail />
+        <Button href={github} label="GitHub" rel="noopener noreferrer me" data-mlz-event="contact-github" />
+        <Button href={linkedin} label="LinkedIn" rel="noopener noreferrer me" data-mlz-event="contact-linkedin" />
+      </div>
+    </div>
+  </section>
+</Base>

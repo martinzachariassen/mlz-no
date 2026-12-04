@@ -1,6 +1,6 @@
 name: Deploy
 
-# Publishes public/ to Firebase Hosting; no build step.
+# Builds the site with Astro and publishes dist/ to Firebase Hosting.
 #
 # Keyless auth: GitHub's OIDC token is exchanged via Workload Identity
 # Federation for short-lived credentials impersonating the deploy service
@@ -37,7 +37,7 @@ jobs:
       - name: Set up tools from mise.toml
         uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
-          install_args: bun
+          install_args: bun node
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -47,6 +47,12 @@ jobs:
 
       - name: Brand files in sync with tokens.json
         run: bun run brand:check
+
+      - name: Type check
+        run: bun run check
+
+      - name: Build
+        run: bun run build
 
       - name: Check firebase.json headers, cache policy and /brand
         run: ./scripts/verify.sh
@@ -70,7 +76,7 @@ jobs:
       - name: Set up tools from mise.toml
         uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
-          install_args: bun
+          install_args: bun node
           cache: false
 
       - name: Install dependencies
@@ -84,6 +90,11 @@ jobs:
           project_id: ${{ env.PROJECT }}
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      # Built again here rather than handed over from the verify job: the
+      # job that publishes uses nothing another workflow could have written.
+      - name: Build
+        run: bun run build
 
       # Uses the devDependency-pinned firebase-tools, same version CI tested.
       - name: Deploy
