@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <mask id="hole-light" maskUnits="userSpaceOnUse">
+    <rect x="1" y="1" width="30" height="30" rx="6" fill="#fff"/>
+    <polygon points="7,25 7,7 11.5,7 16,18.5 20.5,7 25,7 25,25" fill="#000"/>
+  </mask>
+  <rect x="1" y="1" width="30" height="30" rx="6" fill="#e9ebef" mask="url(#hole-light)"/>
+</svg>

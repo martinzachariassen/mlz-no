@@ -186,50 +186,46 @@ variable fonts (100–900). All three are under the SIL Open Font License (see
 
 ## Logo
 
-The mark is an M cut out of a rounded square (32 × 32 grid, radius 6).
-The cut-out is transparent, so the mark works on any background.
+The logo is the crown mark: an M in a rounded square (32 × 32 grid,
+radius 6). It lives in
+[`martinzachariassen/mlz-crown-mark`](https://github.com/martinzachariassen/mlz-crown-mark)
+and the files here are copied from it unchanged (see its guide for
+construction, clear space and do/don't). Its colours and the Space Mono
+wordmark are its own and don't follow the site tokens.
 
 | File | Use |
 | --- | --- |
-| [`logo/mark.svg`](https://mlz.no/brand/logo/mark.svg) | Default. Follows the viewer's colour scheme. |
-| [`logo/mark-dark.svg`](https://mlz.no/brand/logo/mark-dark.svg) | Dark mark for light backgrounds. |
-| [`logo/mark-light.svg`](https://mlz.no/brand/logo/mark-light.svg) | Light mark for dark backgrounds. |
-| `logo/png/mark-{dark,light}-{64,256,512,1024}.png` | Raster mark, transparent background. |
-| `logo/png/lockup-{dark,light}@2x.png` | Mark + “mlz.” wordmark, transparent background. |
+| [`logo/crown-lockup-horizontal-light.svg`](https://mlz.no/brand/logo/crown-lockup-horizontal-light.svg) | Mark + “mlz.” for light backgrounds. The header logo. |
+| [`logo/crown-lockup-horizontal-dark.svg`](https://mlz.no/brand/logo/crown-lockup-horizontal-dark.svg) | Same, for dark backgrounds. |
+| `logo/crown-icon-{light,dark}.svg` | Favicon and app icon. |
+| `logo/crown-icon-mono-{dark,light}.svg` | Single-ink badge with a transparent M. |
+| `logo/crown-icon-social-{light,dark}.svg` | Avatars that get circle-cropped. |
+| `logo/crown-mark-{dark,light,accent}.svg` | The M without the badge. |
+| `logo/png/mark-{dark,light}-{64,256,512,1024}.png` | Raster mark. Not yet re-rendered from the crown files. |
+| `logo/png/lockup-{dark,light}@2x.png` | Raster lockup. Not yet re-rendered from the crown files. |
 
-Inline, as on mlz.no, so it follows the page theme:
-
-```html
-<svg viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="MLZ">
-  <rect x="1" y="1" width="30" height="30" rx="6" fill="var(--fg)" />
-  <polygon points="7,25 7,7 11.5,7 16,18.5 20.5,7 25,7 25,25" fill="var(--bg)" />
-</svg>
-```
+Use the file that matches the surface, and switch on the page theme the way
+the header does: both images in the page, one hidden by `data-theme`.
 
 Rules:
 
-- Colour is `--fg` only: dark on light, light on dark. Never the accent,
-  never a gradient.
-- Minimum size 16px. Keep clear space of at least 25% of the mark's width on
-  every side.
-- Don't stretch, rotate, outline, add effects or recolour it.
-- Lockup: the mark, then “mlz.” in Geist Mono 700 (`letter-spacing: -0.03em`,
-  the period in `--accent`), vertically centred. Proportions: font size
-  0.85 × the mark, gap 0.4 × the mark (mark 40px → text 34px, gap 16px). An
-  SVG wordmark isn't available yet; use the PNG lockup or set the text live.
+- Use the files as they are: don't redraw, stretch, rotate, outline, add
+  effects or recolour them.
+- Minimum size 16px. Keep clear space of at least one leg of the M (4.5 of
+  32 units) on every side.
 
 ## Favicon and app icon
 
 ```html
-<link rel="icon" href="https://mlz.no/brand/logo/mark.svg" type="image/svg+xml" />
+<link rel="icon" href="https://mlz.no/brand/logo/crown-icon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="https://mlz.no/brand/logo/crown-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="https://mlz.no/brand/logo/png/mark-dark-256.png" />
 <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
 ```
 
-`mark.svg` follows the viewer's colour scheme, so one file covers both tab
-bars. Copy the files into your project instead of hotlinking if you want
-the icon to keep working offline or under a strict CSP.
+Copy the files into your project instead of hotlinking if you want the icon
+to keep working offline or under a strict CSP.
 
 ## Changing the baseline
 
@@ -237,7 +233,7 @@ In `martinzachariassen/mlz-no`:
 
 1. Edit `public/brand/tokens.json` (OKLCH components).
 2. Run `bun run brand`. It fills in hex, checks contrast, and regenerates
-   `tokens.css`, `tailwind.css`, `brand.json`, the logo SVGs and the table
+   `tokens.css`, `tailwind.css`, `brand.json` and the table
    above. CI fails if they're out of date. If `fg` or the mark changed, also
    run `bun run brand:png` (macOS + Chrome) to re-render the PNGs.
 3. Bump `$extensions["no.mlz"].version` in `tokens.json` for a breaking or

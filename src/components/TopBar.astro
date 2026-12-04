@@ -15,7 +15,10 @@ const current = (href: string, match: string[]) => {
 
 <header class="topbar">
   <div class="wrap topbar-row">
-    <a href="/" class="logo" aria-label="mlz.no, home" data-mlz-event="brand-home">mlz<span class="logo-period">.</span></a>
+    <a href="/" class="logo" data-mlz-event="brand-home">
+      <img class="logo-light" src="/brand/logo/crown-lockup-horizontal-light.svg" width="93" height="28" alt="mlz.no, home" />
+      <img class="logo-dark" src="/brand/logo/crown-lockup-horizontal-dark.svg" width="93" height="28" alt="mlz.no, home" />
+    </a>
 
     <nav class="topbar-nav" aria-label="Main">
       {

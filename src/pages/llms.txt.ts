@@ -36,7 +36,7 @@ ${projects.map(({ data }) => `- [${data.name}](${data.url}): ${data.description}
 - [Design tokens](${site}/brand/tokens.json): source of truth, W3C Design Tokens format (OKLCH + hex)
 - [CSS variables](${site}/brand/tokens.css): @font-face rules and light/dark variables
 - [Tailwind v4 preset](${site}/brand/tailwind.css): vendor with curl, then @import
-- [Logo](${site}/brand/logo/mark.svg): also mark-dark.svg, mark-light.svg and PNGs under /brand/logo/png/
+- [Logo](${site}/brand/logo/crown-lockup-horizontal-light.svg): also the dark lockup, the icons and marks (crown-*.svg) and PNGs under /brand/logo/png/
 
 When using these files, follow the brand guide; don't invent colours, fonts or logo variants.
 `;

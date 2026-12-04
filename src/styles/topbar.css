@@ -18,13 +18,18 @@
 }
 
 .logo {
-  font: 700 17px / 1 var(--font-mono);
-  letter-spacing: -0.04em;
-  text-decoration: none;
+  display: block;
+  line-height: 0;
 }
 
-.logo-period {
-  color: var(--accent);
+.logo img {
+  display: block;
+}
+
+/* Both lockups are in the page; only the one for the current theme shows. */
+[data-theme="dark"] .logo-light,
+:root:not([data-theme="dark"]) .logo-dark {
+  display: none;
 }
 
 .topbar-nav {

@@ -176,7 +176,7 @@ fi
 
 # Favicon has a stable URL, so it must not be immutable (200 checked first so
 # a missing/renamed file can't pass this vacuously).
-favicon="$base/assets/icons/favicon.svg"
+favicon="$base/brand/logo/crown-icon-light.svg"
 if [ "$(curl -s -o /dev/null -w '%{http_code}' "$favicon")" != "200" ]; then
   bad "favicon is not served (cannot check its cache policy)"
 elif grep -qi '^cache-control:.*immutable' <<< "$(headers "$favicon")"; then
@@ -186,7 +186,7 @@ else
 fi
 
 # The brand baseline is linked live from other origins (BRAND.md).
-for path in /brand/tokens.css /brand/tokens.json /brand/brand.json /brand/tailwind.css /brand/BRAND.md /brand/logo/mark.svg /llms.txt /sitemap.xml /robots.txt; do
+for path in /brand/tokens.css /brand/tokens.json /brand/brand.json /brand/tailwind.css /brand/BRAND.md /brand/logo/crown-lockup-horizontal-light.svg /llms.txt /sitemap.xml /robots.txt; do
   status="$(curl -s -o /dev/null -w '%{http_code}' "$base$path")"
   if [ "$status" = "200" ]; then ok "$path is served"; else bad "$path returned $status"; fi
 done
