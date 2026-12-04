@@ -59,19 +59,31 @@ const work = defineCollection({
 // row, the heading being its label (Building, Work, Reading, ...).
 const now = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/content/now" }),
-  schema: z.object({
-    updated: z.coerce.date(),
-    // The Now card on the home page, which shows the newest month's.
-    card: z
-      .array(
-        z.object({
-          label: z.string(),
-          text: z.string(),
-          active: z.boolean().default(false),
-        }),
-      )
-      .length(3),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      updated: z.coerce.date(),
+      // The Now card on the home page, which shows the newest month's: the
+      // first entry is the project in the spotlight, with where it stands,
+      // and the other two are lines under it. A flat list, because Biome
+      // formats the frontmatter as Markdown and flattens nested YAML.
+      card: z.tuple([
+        z
+          .object({
+            label: z.string(),
+            name: z.string(),
+            text: z.string(),
+            icon: image(),
+            stages: z.array(z.string()).min(2).max(4),
+            stage: z.string(),
+          })
+          .refine((s) => s.stages.includes(s.stage), {
+            message: "stage must be one of stages",
+            path: ["stage"],
+          }),
+        z.object({ label: z.string(), text: z.string() }),
+        z.object({ label: z.string(), text: z.string() }),
+      ]),
+    }),
 });
 
 export const collections = { projects, work, now };

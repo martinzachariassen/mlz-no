@@ -20,7 +20,17 @@ const featured = projects.filter((p) => p.data.featured);
 if (!feature) throw new Error("projects.yaml needs one entry with caseStudy");
 
 const [latestNow] = await nowEntries();
-const now = { month: monthName(latestNow.id, true), lines: latestNow.data.card };
+const [spotlight, ...lines] = latestNow.data.card;
+const current = spotlight.stages.indexOf(spotlight.stage);
+const now = {
+  month: monthName(latestNow.id, true),
+  spotlight,
+  stages: spotlight.stages.map((name, i) => ({
+    name,
+    state: i < current ? "done" : i === current ? "current" : "todo",
+  })),
+  lines,
+};
 
 const jsonLd = {
   "@graph": [
@@ -87,15 +97,46 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
         class="portrait"
       />
       <a class="now-card" href="/now">
-        <span class="label">Now · {now.month} →</span>
-        {
-          now.lines.map(({ label, text, active }) => (
+        <span class="now-main">
+          <span class="now-head label">
+            <span>Now {now.spotlight.label}</span>
+            <span>{now.month} →</span>
+          </span>
+          <span class="now-spot">
+            <Picture
+              src={now.spotlight.icon}
+              formats={["avif", "webp"]}
+              width={44}
+              height={44}
+              widths={[44, 88]}
+              sizes="44px"
+              alt=""
+              class="now-icon"
+            />
             <span>
-              {active && <span class="dot" aria-hidden="true" />}
-              <b>{label}</b> {text}
+              <span class="now-name">{now.spotlight.name}</span>
+              <span class="now-text">{now.spotlight.text}</span>
             </span>
-          ))
-        }
+          </span>
+          <ol class="now-stages">
+            {
+              now.stages.map(({ name, state }) => (
+                <li data-state={state} aria-current={state === "current" ? "step" : undefined}>
+                  {name}
+                </li>
+              ))
+            }
+          </ol>
+        </span>
+        <span class="now-lines">
+          {
+            now.lines.map(({ label, text }) => (
+              <span>
+                <span class="now-verb">{label}</span> <span>{text}</span>
+              </span>
+            ))
+          }
+        </span>
       </a>
     </div>
   </div>

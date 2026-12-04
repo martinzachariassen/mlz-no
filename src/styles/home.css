@@ -30,14 +30,13 @@
 }
 
 .now-card {
-  display: grid;
-  gap: 6px;
+  display: block;
   margin-top: 14px;
-  padding: 14px;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
-  font-size: 14px;
+  font-size: 13px;
   text-decoration: none;
   transition: border-color 0.2s var(--ease);
 }
@@ -46,12 +45,135 @@
   border-color: var(--fg);
 }
 
-.now-card b {
-  font-weight: 500;
+.now-main {
+  display: grid;
+  gap: 16px;
+  padding: 16px 16px 18px;
 }
 
-.now-card .dot {
-  margin-right: 8px;
+.now-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+}
+
+.now-spot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.now-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.now-name {
+  display: block;
+  font: 400 30px / 1 var(--font-display);
+  transition: color 0.2s var(--ease);
+}
+
+.now-card:hover .now-name {
+  color: var(--accent);
+}
+
+.now-text {
+  display: block;
+  margin-top: 4px;
+  color: var(--fg-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Each step draws its half of the line on either side of its dot, so the
+   line runs from the first dot to the last and is filled up to the current. */
+.now-stages {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fg-muted);
+  font: 500 9.5px / 1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.now-stages li {
+  --left: var(--border);
+  --right: var(--border);
+  padding-top: 18px;
+  background:
+    linear-gradient(to right, var(--left) 50%, var(--right) 50%) no-repeat 0 5px
+    / 100% 1px;
+  position: relative;
+}
+
+.now-stages li::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: calc(50% - 3.5px);
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--fg-muted);
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.now-stages [data-state="done"] {
+  --left: var(--accent);
+  --right: var(--accent);
+}
+
+.now-stages [data-state="current"] {
+  --left: var(--accent);
+  color: var(--fg);
+}
+
+.now-stages li:first-child {
+  --left: transparent;
+}
+
+.now-stages li:last-child {
+  --right: transparent;
+}
+
+.now-stages [data-state="done"]::before,
+.now-stages [data-state="current"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.now-stages [data-state="current"]::before {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 4px var(--accent);
+}
+
+.now-lines {
+  display: grid;
+  gap: 6px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.now-lines > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.now-verb {
+  color: var(--fg-muted);
 }
 
 @media (max-width: 860px) {
@@ -68,6 +190,10 @@
 
   .now-card {
     margin-top: 0;
+  }
+
+  .now-stages {
+    letter-spacing: 0.02em;
   }
 }
 
