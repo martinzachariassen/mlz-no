@@ -74,10 +74,15 @@ const work = defineCollection({
         cardApproach: z.string(),
         cardOutcome: z.string(),
         // The picture on the card, with a dark-theme version if there is one.
-        // Without one, the card shows the three stats instead.
+        // Without one, the card shows the cardDemo, else the session, else
+        // the three stats.
         cardImage: image().optional(),
         cardImageDark: image().optional(),
         cardImageAlt: z.string().optional(),
+        // Instead of a picture, a piece of the project itself, built in HTML
+        // and played each time the card comes round. `ip`: ip.mlz.no finding
+        // an address (src/components/IpDemo.astro).
+        cardDemo: z.enum(["ip"]).optional(),
         // A line of code under the picture or stats, with a short note after
         // it in the accent colour.
         cardSnippet: z.string().optional(),
@@ -90,6 +95,10 @@ const work = defineCollection({
       .refine((d) => !d.cardImage || d.cardImageAlt, {
         message: "a cardImage needs cardImageAlt",
         path: ["cardImageAlt"],
+      })
+      .refine((d) => !(d.cardImage && d.cardDemo), {
+        message: "a card has a cardImage or a cardDemo, not both",
+        path: ["cardDemo"],
       })
       .refine((d) => !d.cardImageDark || d.cardImage, {
         message: "a cardImageDark needs a cardImage",

@@ -2,10 +2,11 @@
 import { getCollection } from "astro:content";
 import Row from "../components/Row.astro";
 import Base from "../layouts/Base.astro";
+import { projects as allProjects } from "../lib/projects";
 import "../styles/page.css";
 import "../styles/projects.css";
 
-const projects = await getCollection("projects");
+const projects = await allProjects();
 const work = new Set((await getCollection("work")).map((w) => w.data.project.id));
 
 for (const { id, data } of projects) {

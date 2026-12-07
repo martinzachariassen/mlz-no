@@ -309,6 +309,69 @@
   object-position: top left;
 }
 
+/* A case study's session in a window frame (src/components/Session.astro).
+   It plays only on the current card, so it starts over each time the card
+   comes round, and sooner and quicker than on the case study page: the last
+   line is in after about 4.5 s, leaving time to read it before the next card
+   at 8 s. */
+.feature-window {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--card);
+}
+
+.feature-window .session {
+  gap: 10px;
+  padding: 14px 16px 16px;
+  font-size: 11.5px;
+}
+
+.feature-window .session-calls {
+  gap: 5px;
+}
+
+.feature .session-prompt {
+  --at: 0.35s;
+}
+
+.feature .session-call:nth-child(1) {
+  --at: 0.85s;
+}
+
+.feature .session-call:nth-child(2) {
+  --at: 1.4s;
+}
+
+.feature .session-call:nth-child(3) {
+  --at: 1.95s;
+}
+
+.feature .session-call:nth-child(4) {
+  --at: 2.5s;
+}
+
+.feature .session-call:nth-child(5) {
+  --at: 3.05s;
+}
+
+.feature .session-call:nth-child(6) {
+  --at: 3.6s;
+}
+
+.feature .session-done {
+  --at: 4.15s;
+}
+
+/* Nor while the carousel waits below the fold to fade up (reveal.js), or
+   the first card would have played it before anyone scrolled down. */
+.feature:not(.is-current)
+  :is(.session-step, .session-mark, .session-time, .session-out),
+.carousel.is-pending
+  :is(.session-step, .session-mark, .session-time, .session-out) {
+  animation: none;
+}
+
 /* Both pictures are in the page; only the one for the current theme shows. */
 [data-theme="dark"] .feature-shot.light-only,
 :root:not([data-theme="dark"]) .feature-shot.dark-only {

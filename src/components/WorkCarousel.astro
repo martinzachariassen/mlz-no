@@ -5,11 +5,17 @@
 // jumps. Only the current card is visible: without JavaScript that stays the
 // first, and the controls stay hidden. The cards are generated from the
 // card* fields in src/content/work/, so a new case study gets one by itself.
+// The visual is the cardImage, else the cardDemo, else the case study's
+// session in a window, replayed each time the card comes round, else its
+// three stats.
 import { Picture } from "astro:assets";
 import { getEntry } from "astro:content";
 import { caseStudies } from "../lib/work";
+import "../styles/window.css";
 import Button from "./Button.astro";
+import IpDemo from "./IpDemo.astro";
 import Pill from "./Pill.astro";
+import Session from "./Session.astro";
 
 const cards = await Promise.all(
   (await caseStudies()).map(async (entry, i) => ({
@@ -22,6 +28,11 @@ const cards = await Promise.all(
 if (!cards.length) throw new Error("src/content/work/ needs a case study");
 
 const points = ["Problem", "Approach", "Outcome"] as const;
+
+// The session already starts with the prompt or command the snippet would
+// repeat, so a card that shows one leaves the snippet out.
+const showsSession = (data: (typeof cards)[number]["data"]) =>
+  !data.cardImage && !data.cardDemo && data.session !== undefined;
 ---
 
 <section class="carousel" aria-roledescription="carousel" aria-label="Case studies" data-carousel data-reveal>
@@ -81,6 +92,30 @@ const points = ["Problem", "Approach", "Outcome"] as const;
                   />
                 )}
               </>
+            ) : data.cardDemo === "ip" ? (
+              <IpDemo />
+            ) : showsSession(data) ? (
+              <figure
+                class="feature-shot feature-window"
+                aria-label={`Example session with ${data.title}${data.titleEm}: ${data.sessionPrompt}`}
+              >
+                <div class="shot-bar" aria-hidden="true">
+                  <span class="shot-lights">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span class="label">
+                    {data.title}
+                    {data.titleEm}
+                  </span>
+                </div>
+                <Session
+                  prompt={data.sessionPrompt ?? ""}
+                  calls={data.session ?? []}
+                  done={data.sessionDone ?? ""}
+                />
+              </figure>
             ) : (
               <dl class="feature-stats">
                 {data.stats.map(({ value, label }) => (
@@ -91,7 +126,7 @@ const points = ["Problem", "Approach", "Outcome"] as const;
                 ))}
               </dl>
             )}
-            {data.cardSnippet && (
+            {data.cardSnippet && !showsSession(data) && (
               <code class="snippet" aria-hidden="true">
                 {data.cardSnippet}
                 {data.cardSnippetNote && (

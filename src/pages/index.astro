@@ -1,6 +1,5 @@
 ---
 import { Picture } from "astro:assets";
-import { getCollection } from "astro:content";
 import portrait from "../assets/portrait.jpeg";
 import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
@@ -9,10 +8,11 @@ import WorkCarousel from "../components/WorkCarousel.astro";
 import Base from "../layouts/Base.astro";
 import { monthName, nowEntries } from "../lib/now";
 import { site } from "../lib/pages";
+import { projects as allProjects } from "../lib/projects";
 import { person, personId, websiteId } from "../lib/schema";
 import "../styles/home.css";
 
-const projects = await getCollection("projects");
+const projects = await allProjects();
 const featured = projects.filter((p) => p.data.featured);
 
 const [latestNow] = await nowEntries();
@@ -55,9 +55,9 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
 
 <Base
   title="Martin Zachariassen — Senior Software Developer"
-  description="Backend developer and architect at Storebrand Livsforsikring in Oslo. On my own time I make privacy-first tools and small open-source infrastructure."
+  description="Backend developer and architect at Storebrand Livsforsikring in Oslo. On my own time I make privacy-first tools, small open-source infrastructure and my first iPhone and Apple Watch apps."
   ogTitle="Martin Zachariassen"
-  ogDescription="Backend developer and architect in Oslo. Privacy-first tools and small open-source infrastructure on the side."
+  ogDescription="Backend developer and architect in Oslo. Privacy-first tools, small open-source infrastructure and first steps into iPhone and Apple Watch apps on the side."
   jsonLd={jsonLd}
 >
 
@@ -70,7 +70,8 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       <p class="lede rise delay-200">
         Backend developer and architect at Storebrand Livsforsikring, working
         on the internal systems the business depends on. On my own time I make
-        privacy-first tools and small open-source infrastructure.
+        privacy-first tools and small open-source infrastructure, and I've
+        recently started on my first iPhone and Apple Watch apps.
       </p>
       <div class="actions rise delay-300">
         <CopyEmail />
