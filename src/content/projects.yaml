@@ -25,6 +25,7 @@
   category: setup
   url: https://github.com/martinzachariassen/dotfiles
   featured: true
+  caseStudy: true
 
 - id: ip-mlz-no
   name: ip.mlz.no

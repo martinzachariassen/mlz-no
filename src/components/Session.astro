@@ -1,8 +1,9 @@
 ---
-// An assistant session for a case study's window frame: the prompt, one line
-// per tool call with its result under it, and the outcome. The lines come in
-// one after another, once (see .session in src/styles/work.css). It is real
-// text, so screen readers read it as a list of steps.
+// An assistant session or a terminal run for a case study's window frame: the
+// prompt or command, one line per tool call or step with its result under it,
+// and the outcome. The lines come in one after another, once (see .session in
+// src/styles/work.css). It is real text, so screen readers read it as a list
+// of steps.
 interface Props {
   prompt: string;
   calls: { tool: string; args?: string; out: string; time: string }[];
