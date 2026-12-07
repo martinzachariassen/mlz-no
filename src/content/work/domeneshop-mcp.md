@@ -13,10 +13,10 @@ stats:
 
 - value: "17"
   label: tools, covering every operation in the API
-- value: 15 / 15
-  label: API operations under contract tests
-- value: "3"
-  label: packages in a production install, down from 94
+- value: "5,800"
+  label: npm downloads in the first three months
+- value: "1,766"
+  label: downloads in the busiest week
 
 ---
 
@@ -28,6 +28,17 @@ Terraform. The DNS records were the one step I still did by hand: log in to the
 control panel, copy a value from one tab into a form in another, and hope I
 hadn’t dropped a dot. A wrong record takes a site or a mailbox offline, and DNS
 caching means you find out an hour later.
+
+Email was the worst of it. Doing mail properly on your own domain is a list of
+records nobody remembers the syntax of: SPF, so other servers accept your mail;
+DMARC, to say what happens to forgeries and where the reports go; TLS
+reporting; autoconfig and autodiscover, so mail apps set themselves up; SRV
+records for calendars and contacts; and CAA, so only the certificate
+authorities I use can issue for the domain. Each one is a string where one
+wrong character fails silently. Now I ask the assistant to set up all of it. It
+checks what is already there, explains every record before it adds it, and
+waits for my yes. Compared with checking every record by hand, that alone has
+been a joy.
 
 Domeneshop has a good API but no MCP server, so the assistant I did the rest of
 the work with couldn’t touch the DNS. I wanted to say “point
@@ -57,32 +68,33 @@ into the places where an assistant with a DNS token can do damage.
 
 ## It runs my DNS, and anyone with a Domeneshop account can use it.
 
-Version 1.0.0 came out on 7 September 2026. Three months and more than 80 pull
-requests later it is at 2.0.10, and it is how I change DNS on my own domains.
-npm counts about 1,600 downloads a month, some of them mirrors and bots, and it
-is listed on the MCP Registry and Glama.
+Version 1.0.0 came out on 7 September 2026, and for a month hardly anyone
+noticed: about fifteen downloads a week. On 21 October I gave it a proper
+going-over. It went into the official MCP Registry, got a Homebrew formula, a
+one-click bundle for Claude Desktop and a README a newcomer can follow, and
+that week it was downloaded 1,141 times. The busiest week so far had 1,766, in
+early November, and three months in it has passed 5,800. npm counts every
+install, mirrors and CI included, so there are fewer people than downloads, but
+it is a nice feeling that something I built for my own DNS gets used by so
+many others. Today it is at 2.0.10, more than 80 pull requests after the first
+commit.
 
-The spec is not the API, and that taught me the most. 2.0.0 passed every
-contract test and still broke for anyone with email: the live API returns an MX
-record’s priority as the string `"10"`, the spec says a number, and the
-server’s own output check rejected it. I found it smoke-testing against my own
-domains, not in CI. The live suite then found two more: updating a forward
-answers `204` with no body instead of the forward, and a forward whose host has
-a hyphen can be created and listed, but every lookup by host returns `404`.
-`e2etest` works and `e2e-test` doesn’t. The spec even spells the credit-note
-type `credit_node`. Each quirk is now written down in the repo and added to the
-contract tests as an overlay on the spec. A fake built from the spec only
-proves you agree with the spec.
+The biggest lesson was that the documentation is not the API. Version 2.0.0
+passed every contract test and still failed for anyone with email set up: the
+API returns an MX record’s priority as the text `"10"`, the spec promises a
+number, and the server rejected its own answer. The tests couldn’t catch it,
+because the fake API they ran against was built from the same spec. Pointing
+the server at my own domains did, and a live test suite then found two more: a
+forward whose name has a hyphen can be created and listed but not looked up, and
+updating a forward answers with no body at all. Each quirk is now written down
+and part of the tests, which check the API as it behaves, not only as it is
+documented.
 
-Getting it into people’s hands took more work than the server. The Homebrew
-formula follows npm: every release opens a pull request in my tap, signed
-through the GitHub API so it passes the tap’s signed-commits rule, and it
-merges itself once Homebrew’s checks pass. At first the release pull request
-itself, opened with the workflow’s own token, didn’t start CI, so every release
-meant closing and reopening it and pushing the tag by hand. A GitHub App now
-does both, and a release is one merge. OpenSSF Scorecard went from 5.7 to 7.7.
-Code review and branch protection need a second person, so a project with one
-maintainer stops short of ten, and that is a fair thing for it to say.
+Getting it into people’s hands took almost as much work as the server. For
+Homebrew I made my first tap, and every release now updates it on its own. The
+same merge publishes to npm, the MCP Registry and GitHub, with build provenance
+you can verify, which took the OpenSSF Scorecard from 5.7 to 7.7. The last
+points need a second reviewer, which a one-person project doesn’t have.
 
 The server was built with Claude Code, which suits a tool for AI assistants.
 What waits is small: following Domeneshop when the API changes, which the
