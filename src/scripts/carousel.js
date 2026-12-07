@@ -23,7 +23,11 @@
 
   let current = 0;
 
+  // A card that becomes the current one is sent `carousel:show`, for anything
+  // on it that plays when it comes round (src/scripts/ip-demo.js). So is the
+  // first card, once the carousel is first on screen (below).
   const show = (index) => {
+    const previous = current;
     current = (index + cards.length) % cards.length;
     cards.forEach((card, i) => {
       card.classList.toggle("is-current", i === current);
@@ -32,6 +36,8 @@
       if (i === current) pick.setAttribute("aria-current", "true");
       else pick.removeAttribute("aria-current");
     });
+    if (current !== previous)
+      cards[current].dispatchEvent(new CustomEvent("carousel:show"));
   };
 
   // While it rotates, screen readers are not interrupted by every change;
@@ -89,10 +95,19 @@
   );
 
   // Off screen, nobody is watching it turn.
+  const showFirst = () =>
+    cards[current].dispatchEvent(new CustomEvent("carousel:show"));
   if ("IntersectionObserver" in window) {
+    let seen = false;
     new IntersectionObserver(([entry]) => {
       root.classList.toggle("is-offscreen", !entry.isIntersecting);
+      if (entry.isIntersecting && !seen) {
+        seen = true;
+        showFirst();
+      }
     }).observe(root);
+  } else {
+    showFirst();
   }
 
   // With reduced motion there is no toggle either: base.css cuts every

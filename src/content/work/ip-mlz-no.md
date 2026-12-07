@@ -16,9 +16,7 @@ cardText: I got tired of “what is my IP” sites full of ads and maps. So I ma
 cardProblem: Finding my own IP meant ads, a cookie banner and a map of where I supposedly live.
 cardApproach: Static files on Hosting, one tiny Go service on Cloud Run, and all of it in Terraform.
 cardOutcome: Live at ip.mlz.no, A+ on Mozilla Observatory, and it stores no one’s address.
-cardImage: ../../assets/work/ip-mlz-no-card.png
-cardImageDark: ../../assets/work/ip-mlz-no-card-dark.png
-cardImageAlt: ip.mlz.no showing the address 203.0.113.42 in large type.
+cardDemo: ip
 cardSnippet: $ curl ip.mlz.no/ip
 cardSnippetNote: the bare address, never cached
 stats:
