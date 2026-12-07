@@ -44,10 +44,11 @@ const work = defineCollection({
         // Without one, the page has no screenshot.
         screenshot: image().optional(),
         screenshotAlt: z.string().optional(),
-        // Instead of a screenshot: an assistant session, played once in the
-        // same window frame. What was asked, the tool calls it made (one
-        // line each, `out` under it) and the result. Flat fields, because
-        // Biome formats the frontmatter as Markdown and flattens nested YAML.
+        // Instead of a screenshot: an assistant session or a terminal run,
+        // played once in the same window frame. What was asked or typed, the
+        // tool calls or steps (one line each, `out` under it) and the result.
+        // Flat fields, because Biome formats the frontmatter as Markdown and
+        // flattens nested YAML.
         sessionPrompt: z.string().optional(),
         session: z
           .array(
