@@ -228,10 +228,6 @@
   color: var(--accent);
 }
 
-.carousel + .rows {
-  margin-top: 28px;
-}
-
 /* Case study card: text on the card surface, a picture or the stats on tint. */
 .feature {
   display: grid;

@@ -55,7 +55,7 @@ stats:
 
 ---
 
-## DNS changes shouldn’t mean clicking through a control panel.
+## DNS was the last thing I still did by hand.
 
 Every subdomain on mlz.no needed records at Domeneshop: analytics, the tracker
 on t, the demo, ip, status. The rest of those services is code, most of it
@@ -78,9 +78,9 @@ been a joy.
 Domeneshop has a good API but no MCP server, so the assistant I did the rest of
 the work with couldn’t touch the DNS. I wanted to say “point
 demo.analytics.mlz.no at Firebase” and have it done, after seeing what was
-about to change and saying yes. It was also my reason to learn the Model
-Context Protocol properly, and to publish an npm package the way I would want
-to find one: tested, signed and easy to install in whatever client you use.
+about to change and saying yes. I also wanted to understand the Model Context
+Protocol, and to publish an npm package the way I’d like to find one: tested,
+signed and easy to install in whatever client you use.
 
 ## A thin layer over the API, careful where it counts.
 
@@ -89,30 +89,31 @@ in the background and talks to over stdio. Each tool is one call to the
 Domeneshop API, so there is little to learn and nothing hidden. The care goes
 into the places where an assistant with a DNS token can do damage.
 
-| Decision                                      | Why                                                                                                                                                                                                                                                                                                                                                                                            |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| One tool per API operation                    | Fifteen tools at 1.0, one per endpoint, so the model’s view of the account is the API’s. The price of mirroring the API: `update_dns_record` replaces the whole record, and an omitted TTL resets to an hour. So 1.1 added `patch_dns_record`, which reads the record first, and `upsert_dns_record`, which refuses to guess when a host has several MX or TXT records and lists them instead. |
-| Limits in what exists, not in what is allowed | Domeneshop has no scoped tokens: a token can do everything the account can. So the limit is which tools the server registers. Read-only mode, an allowlist and a denylist decide that at startup, and a hidden tool is never shown to the model at all. A misspelt tool name stops the server instead of being silently ignored.                                                               |
-| Check input before sending it                 | TTL ranges, IP addresses of the right family, the fields each of the eleven record types needs, URL schemes. A mistake comes back as a sentence the model can act on, not a bare `400`, and nothing has reached the API.                                                                                                                                                                       |
-| Say what each tool does                       | Every tool declares whether it reads, adds, overwrites or deletes, so clients know which calls to ask about first. Read tools return typed, structured results.                                                                                                                                                                                                                                |
-| Retry only what is safe to repeat             | Reads, updates and deletes are retried on rate limits and gateway errors; creates are not. A create that times out says it may still have been applied, so the model checks before trying again instead of making a duplicate record. A retried delete that gets `404` counts as done.                                                                                                         |
-| Test against the spec, then the real API      | Contract tests run every call against a fake API built from Domeneshop’s OpenAPI spec, all 15 operations and their documented errors. A weekly job opens an issue if the published spec changes. A live suite creates and deletes records on a test domain, never in CI.                                                                                                                       |
-| stdio only                                    | The server never needs HTTP, OAuth or Express, so moving to the split MCP SDK v2 dropped a production install from 94 packages to 3 and the Claude Desktop bundle from 3.7 MB to 2.2 MB.                                                                                                                                                                                                       |
-| Install it however you like                   | `npx`, npm, a Homebrew tap, the official MCP Registry, a one-click bundle for Claude Desktop and install buttons for Cursor and VS Code. One merge publishes a release to all of them.                                                                                                                                                                                                         |
-| Releases you can verify                       | You are handing a stranger’s package a token to your DNS. npm provenance, SLSA build provenance for the tarball and the bundle, pinned CI dependencies and job-level token permissions, measured by OpenSSF Scorecard.                                                                                                                                                                         |
+| Decision                                 | Why                                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| One tool per API operation               | Fifteen tools at 1.0, one per endpoint, so the model’s view of the account is the API’s. The catch with mirroring the API: `update_dns_record` replaces the whole record, and an omitted TTL resets to an hour. So 1.1 added `patch_dns_record`, which reads the record first, and `upsert_dns_record`, which refuses to guess when a host has several MX or TXT records and lists them instead. |
+| Limit what the model can see             | Domeneshop has no scoped tokens: a token can do everything the account can. So the limit is which tools the server registers. Read-only mode, an allowlist and a denylist decide that at startup, and a hidden tool is never shown to the model at all. A misspelt tool name stops the server instead of being silently ignored.                                                                 |
+| Check input before sending it            | TTL ranges, IP addresses of the right family, the fields each of the eleven record types needs, URL schemes. A mistake comes back as a sentence the model can act on, not a bare `400`, and nothing has reached the API.                                                                                                                                                                         |
+| Say what each tool does                  | Every tool declares whether it reads, adds, overwrites or deletes, so clients know which calls to ask about first. Read tools return typed, structured results.                                                                                                                                                                                                                                  |
+| Retry only what is safe to repeat        | Reads, updates and deletes are retried on rate limits and gateway errors; creates are not. A create that times out says it may still have been applied, so the model checks before trying again instead of making a duplicate record. A retried delete that gets `404` counts as done.                                                                                                           |
+| Test against the spec, then the real API | Contract tests run every call against a fake API built from Domeneshop’s OpenAPI spec, all 15 operations and their documented errors. A weekly job opens an issue if the published spec changes. A live suite creates and deletes records on a test domain, never in CI.                                                                                                                         |
+| stdio only                               | The server never needs HTTP, OAuth or Express, so moving to the split MCP SDK v2 dropped a production install from 94 packages to 3 and the Claude Desktop bundle from 3.7 MB to 2.2 MB.                                                                                                                                                                                                         |
+| Install it however you like              | `npx`, npm, a Homebrew tap, the official MCP Registry, a one-click bundle for Claude Desktop and install buttons for Cursor and VS Code. One merge publishes a release to all of them.                                                                                                                                                                                                           |
+| Releases you can verify                  | You are handing a stranger’s package a token to your DNS. npm provenance, SLSA build provenance for the tarball and the bundle, pinned CI dependencies and job-level token permissions, measured by OpenSSF Scorecard.                                                                                                                                                                           |
 
-## It runs my DNS, and anyone with a Domeneshop account can use it.
+## From fifteen downloads a week to 5,800 in three months.
 
 Version 1.0.0 came out on 7 September 2026, and for a month hardly anyone
 noticed: about fifteen downloads a week. On 21 October I gave it a proper
 going-over. It went into the official MCP Registry, got a Homebrew formula, a
 one-click bundle for Claude Desktop and a README a newcomer can follow, and
-that week it was downloaded 1,141 times. The busiest week so far had 1,766, in
-early November, and three months in it has passed 5,800. npm counts every
+that week it was downloaded 1,141 times. The busiest week had 1,766, in early
+November, and three months in it had passed 5,800 (the current count is on
+[npm](https://www.npmjs.com/package/domeneshop-mcp)). npm counts every
 install, mirrors and CI included, so there are fewer people than downloads, but
 it is a nice feeling that something I built for my own DNS gets used by so
-many others. Today it is at 2.0.10, more than 80 pull requests after the first
-commit.
+many others. By December it was at 2.0.10, more than 80 pull requests after
+the first commit.
 
 The biggest lesson was that the documentation is not the API. Version 2.0.0
 passed every contract test and still failed for anyone with email set up: the
@@ -132,6 +133,6 @@ you can verify, which took the OpenSSF Scorecard from 5.7 to 7.7. The last
 points need a second reviewer, which a one-person project doesn’t have.
 
 The server was built with Claude Code, which suits a tool for AI assistants.
-What waits is small: following Domeneshop when the API changes, which the
-weekly check will tell me. It does what I built it for. I ask for a DNS change,
-read what it is about to do, say yes, and never open the control panel.
+What’s left is small: keeping up when Domeneshop changes the API, and the
+weekly check will tell me when that happens. I haven’t opened the control panel
+since.

@@ -7,7 +7,6 @@
   stack: [TypeScript, MCP]
   category: tools
   url: https://github.com/martinzachariassen/domeneshop-mcp
-  featured: true
   caseStudy: true
 
 - id: analytics
@@ -20,12 +19,11 @@
 
 - id: ip-mlz-no
   name: ip.mlz.no
-  description: "What is my IP: a static page and a tiny Go service."
+  description: Your public IP address, and nothing else. Click to copy it.
   stack: [Go, Cloud Run]
   category: infrastructure
   url: https://ip.mlz.no
   source: https://github.com/martinzachariassen/ip-mlz-no
-  featured: true
   caseStudy: true
 
 - id: dotfiles
@@ -34,7 +32,6 @@
   stack: [Shell, Homebrew]
   category: setup
   url: https://github.com/martinzachariassen/dotfiles
-  featured: true
   caseStudy: true
 
 - id: mlz-no

@@ -3,7 +3,6 @@ import { Picture } from "astro:assets";
 import portrait from "../assets/portrait.jpeg";
 import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
-import Row from "../components/Row.astro";
 import WorkCarousel from "../components/WorkCarousel.astro";
 import Base from "../layouts/Base.astro";
 import { monthName, nowEntries } from "../lib/now";
@@ -13,7 +12,6 @@ import { person, personId, websiteId } from "../lib/schema";
 import "../styles/home.css";
 
 const projects = await allProjects();
-const featured = projects.filter((p) => p.data.featured);
 
 const [latestNow] = await nowEntries();
 const [spotlight, ...lines] = latestNow.data.card;
@@ -55,9 +53,9 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
 
 <Base
   title="Martin Zachariassen — Senior Software Developer"
-  description="Backend developer and architect at Storebrand Livsforsikring in Oslo. On my own time I make privacy-first tools, small open-source infrastructure and my first iPhone and Apple Watch apps."
+  description="Backend developer and architect at Storebrand Livsforsikring in Oslo. On my own time I make privacy-first tools, small open-source infrastructure and my first app, for iPhone and Apple Watch."
   ogTitle="Martin Zachariassen"
-  ogDescription="Backend developer and architect in Oslo. Privacy-first tools, small open-source infrastructure and first steps into iPhone and Apple Watch apps on the side."
+  ogDescription="Backend developer and architect in Oslo. Privacy-first tools, small open-source infrastructure and a first iPhone and Apple Watch app on the side."
   jsonLd={jsonLd}
 >
 
@@ -65,13 +63,13 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
     <div>
       <p class="kicker rise">Who is Martin Zachariassen?</p>
       <h1 class="display rise delay-100">
-        I build <em>quiet</em> software that respects people.
+        I build software that looks after <em>itself</em>.
       </h1>
       <p class="lede rise delay-200">
         Backend developer and architect at Storebrand Livsforsikring, working
         on the internal systems the business depends on. On my own time I make
-        privacy-first tools and small open-source infrastructure, and I've
-        recently started on my first iPhone and Apple Watch apps.
+        privacy-first tools and small open-source infrastructure, and I’ve
+        recently started on my first app, for iPhone and Apple Watch.
       </p>
       <div class="actions rise delay-300">
         <CopyEmail />
@@ -146,20 +144,6 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       </div>
 
       <WorkCarousel />
-
-      <ul class="rows">
-        {
-          featured.map(({ id, data }) => (
-            <Row
-              href={data.caseStudy ? `/work/${id}` : (data.source ?? data.url)}
-              title={data.name}
-              text={data.description}
-              meta={data.stack.join(" · ")}
-              caseStudy={data.caseStudy}
-            />
-          ))
-        }
-      </ul>
     </div>
   </section>
 
@@ -188,10 +172,6 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
             TestFlight with a handful of features while I test the core before
             building more.
           </p>
-          <p>
-            The thread through all of it: systems you can trust, and data that’s
-            easy to read.
-          </p>
           <dl class="facts">
             <div>
               <dt class="label">Based in</dt>
@@ -203,7 +183,11 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
             </div>
             <div>
               <dt class="label">Building</dt>
-              <dd>analytics.mlz.no · Lyng (TestFlight)</dd>
+              <dd>Lyng (TestFlight)</dd>
+            </div>
+            <div>
+              <dt class="label">Running</dt>
+              <dd>analytics.mlz.no</dd>
             </div>
             <div>
               <dt class="label">Stack</dt>
@@ -224,8 +208,8 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       <h2 class="display" id="contact-title" data-reveal>Say <em>hi.</em></h2>
       <p>
         Running analytics.mlz.no yourself, curious about Lyng, or want to talk
-        backend? No form, no mailing list: just an inbox I read myself, and a
-        reply within a day or two.
+        backend? Send me an email. I read it myself, and I usually reply within
+        a day or two.
       </p>
       <div class="actions">
         <CopyEmail />

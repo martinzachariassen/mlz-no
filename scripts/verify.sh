@@ -68,6 +68,15 @@ else
   echo "$dupes"
 fi
 
+# Unfinished copy is written as [Placeholder: ...] and must not ship.
+placeholders="$(grep -rlF --include='*.html' --include='*.txt' --include='*.xml' '[Placeholder' dist || true)"
+if [ -z "$placeholders" ]; then
+  ok "dist/ has no [Placeholder] text"
+else
+  bad "dist/ still has [Placeholder] text:"
+  echo "$placeholders"
+fi
+
 # sitemap.xml is built from src/lib/pages.ts, a list kept by hand: a new page
 # that isn't added there would be missing from the sitemap and llms.txt.
 missing=""

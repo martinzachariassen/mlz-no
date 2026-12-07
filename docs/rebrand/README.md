@@ -47,7 +47,7 @@ in [`explorations/instrument2/research.html`](explorations/instrument2/research.
 
 | Finding | Decision |
 | --- | --- |
-| The best sites lead with a short first-person role line of fewer than ten words. | The question "Who is Martin Zachariassen?" is a small italic kicker. The headline answers it: *I build quiet software that respects people.* |
+| The best sites lead with a short first-person role line of fewer than ten words. | The question "Who is Martin Zachariassen?" is a small italic kicker. The headline answers it: *I build software that looks after itself.* (At first: *I build quiet software that respects people.*) |
 | Reviewers skim for 6–7 seconds and look at titles most. This figure comes from resume research. | The strongest project goes first, not the newest. The analytics case study sits right under the hero. |
 | Most homepages show 3–4 projects, usually as a text list. | The home page shows one case study and three rows, and links to `/projects` for the rest. |
 | Photos of real people build trust (NN/g). | A real portrait sits in the hero. |
@@ -192,7 +192,7 @@ Top to bottom:
 1. **Hero**, in two columns (text, then a 300px side column). On mobile the
    text comes first.
    - Kicker: *Who is Martin Zachariassen?*
-   - H1: "I build *quiet* software that respects people."
+   - H1: "I build software that looks after *itself*."
    - Lede: "Backend developer in Oslo. I make privacy-first tools, small
      open-source infrastructure and, next, a few apps of my own."
    - Actions: Copy email (primary), GitHub ↗, LinkedIn ↗

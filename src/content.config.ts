@@ -14,8 +14,6 @@ const projects = defineCollection({
     url: z.url(),
     // The repository, when `url` is the live site rather than the source.
     source: z.url().optional(),
-    // Shown as a row under "Selected work" on the home page.
-    featured: z.boolean().default(false),
     // Has a page under /work/, and a card in the carousel on the home page.
     caseStudy: z.boolean().default(false),
   }),
