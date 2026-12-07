@@ -58,6 +58,16 @@ else
   echo "$inline"
 fi
 
+# A component that sets rel and also spreads a rel passed in writes it twice,
+# and browsers keep only the first: rel="me" on the profile links was lost so.
+dupes="$(grep -roE --include='*.html' '<a [^>]*rel="[^"]*"[^>]* rel="' dist | cut -c1-160 || true)"
+if [ -z "$dupes" ]; then
+  ok "no link in dist/ has two rel attributes"
+else
+  bad "links in dist/ with two rel attributes:"
+  echo "$dupes"
+fi
+
 # sitemap.xml is built from src/lib/pages.ts, a list kept by hand: a new page
 # that isn't added there would be missing from the sitemap and llms.txt.
 missing=""
