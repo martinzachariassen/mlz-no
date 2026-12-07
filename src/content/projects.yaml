@@ -35,6 +35,7 @@
   url: https://ip.mlz.no
   source: https://github.com/martinzachariassen/ip-mlz-no
   featured: true
+  caseStudy: true
 
 - id: mlz-no
   name: mlz.no
