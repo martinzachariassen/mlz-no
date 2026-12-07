@@ -1,6 +1,5 @@
 ---
 import { Picture } from "astro:assets";
-import { getCollection } from "astro:content";
 import portrait from "../assets/portrait.jpeg";
 import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
@@ -9,10 +8,11 @@ import WorkCarousel from "../components/WorkCarousel.astro";
 import Base from "../layouts/Base.astro";
 import { monthName, nowEntries } from "../lib/now";
 import { site } from "../lib/pages";
+import { projects as allProjects } from "../lib/projects";
 import { person, personId, websiteId } from "../lib/schema";
 import "../styles/home.css";
 
-const projects = await getCollection("projects");
+const projects = await allProjects();
 const featured = projects.filter((p) => p.data.featured);
 
 const [latestNow] = await nowEntries();

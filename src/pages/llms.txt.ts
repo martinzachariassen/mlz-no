@@ -1,10 +1,10 @@
-import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 import { type Page, pages, site } from "../lib/pages";
+import { projects as allProjects } from "../lib/projects";
 
 // Built to dist/llms.txt, in the llmstxt.org format.
 export const GET: APIRoute = async () => {
-  const projects = await getCollection("projects");
+  const projects = await allProjects();
   const all = await pages();
   const work = all.filter((p) => p.path.startsWith("/work/"));
   const main = all.filter(

@@ -1,5 +1,6 @@
-import { getCollection, getEntry } from "astro:content";
+import { getEntry } from "astro:content";
 import { monthName, nowEntries } from "./now";
+import { caseStudies } from "./work";
 
 export const site = "https://mlz.no";
 
@@ -16,7 +17,7 @@ export interface Page {
 export async function pages(): Promise<Page[]> {
   const [latest, ...earlier] = await nowEntries();
   const work = await Promise.all(
-    (await getCollection("work")).map(async (entry) => ({
+    (await caseStudies()).map(async (entry) => ({
       path: `/work/${entry.id}`,
       title: (await getEntry(entry.data.project)).data.name,
       description: entry.data.description,
