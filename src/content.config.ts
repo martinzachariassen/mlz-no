@@ -44,6 +44,24 @@ const work = defineCollection({
         // Without one, the page has no screenshot.
         screenshot: image().optional(),
         screenshotAlt: z.string().optional(),
+        // Instead of a screenshot: an assistant session, played once in the
+        // same window frame. What was asked, the tool calls it made (one
+        // line each, `out` under it) and the result. Flat fields, because
+        // Biome formats the frontmatter as Markdown and flattens nested YAML.
+        sessionPrompt: z.string().optional(),
+        session: z
+          .array(
+            z.object({
+              tool: z.string(),
+              args: z.string().optional(),
+              out: z.string(),
+              time: z.string(),
+            }),
+          )
+          .min(1)
+          .max(6)
+          .optional(),
+        sessionDone: z.string().optional(),
         stats: z
           .array(z.object({ value: z.string(), label: z.string() }))
           .length(3),
@@ -51,6 +69,23 @@ const work = defineCollection({
       .refine((d) => !d.screenshot || d.screenshotAlt, {
         message: "a screenshot needs screenshotAlt",
         path: ["screenshotAlt"],
+      })
+      .refine(
+        (d) =>
+          [d.sessionPrompt, d.session, d.sessionDone].every(
+            (f) => f === undefined,
+          ) ||
+          [d.sessionPrompt, d.session, d.sessionDone].every(
+            (f) => f !== undefined,
+          ),
+        {
+          message: "sessionPrompt, session and sessionDone go together",
+          path: ["session"],
+        },
+      )
+      .refine((d) => !(d.screenshot && d.session), {
+        message: "a case study has a screenshot or a session, not both",
+        path: ["session"],
       }),
 });
 

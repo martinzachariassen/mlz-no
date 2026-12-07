@@ -79,6 +79,160 @@
   height: auto;
 }
 
+/* An assistant session in the window frame, from src/components/Session.astro.
+   The prompt comes first, then each tool call: its line, then a moment later
+   its result, time and tick. It plays once, after the frame has risen. The
+   timing is per nth-child in --at, since the CSP rules out inline styles.
+   Fill is `both`, so without animation support everything is simply there. */
+.session {
+  display: grid;
+  gap: 14px;
+  padding: 22px clamp(16px, 3vw, 28px) 24px;
+  font: 500 13px / 1.65 var(--font-mono);
+}
+
+.session p,
+.session ol {
+  margin: 0;
+}
+
+.session-prompt {
+  --at: 1.1s;
+  color: var(--fg);
+}
+
+.session-caret {
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+.session-calls {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.session-call {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+.session-call:nth-child(1) {
+  --at: 1.7s;
+}
+
+.session-call:nth-child(2) {
+  --at: 2.45s;
+}
+
+.session-call:nth-child(3) {
+  --at: 3.2s;
+}
+
+.session-call:nth-child(4) {
+  --at: 3.95s;
+}
+
+.session-call:nth-child(5) {
+  --at: 4.7s;
+}
+
+.session-call:nth-child(6) {
+  --at: 5.45s;
+}
+
+.session-done {
+  --at: 6.2s;
+  justify-self: start;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+  color: var(--accent);
+}
+
+.session-step {
+  animation: session-in 0.45s var(--ease) var(--at) both;
+}
+
+/* The call's square is hollow while it runs and fills when it is done. */
+.session-mark {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  animation: session-fill 0.2s linear calc(var(--at) + 0.45s) both;
+}
+
+.session-tool {
+  color: var(--accent);
+}
+
+.session-args,
+.session-out {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-args {
+  color: var(--glitch-2);
+}
+
+.session-time {
+  grid-column: 4;
+  color: var(--fg-muted);
+}
+
+.session-ok {
+  margin-left: 8px;
+  color: var(--accent);
+}
+
+.session-out {
+  grid-column: 2 / -1;
+  color: var(--fg-secondary);
+}
+
+.session-time,
+.session-out {
+  animation: session-in 0.3s var(--ease) calc(var(--at) + 0.45s) both;
+}
+
+@keyframes session-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes session-fill {
+  from {
+    background: transparent;
+  }
+}
+
+/* The global reduced-motion rule shortens animations but keeps their delays,
+   which would leave the session blank for seconds: show the end at once. */
+@media (prefers-reduced-motion: reduce) {
+  .session-step,
+  .session-mark,
+  .session-time,
+  .session-out {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .session {
+    font-size: 11.5px;
+  }
+}
+
 /* 01 Problem, 02 Approach, 03 Outcome: a label column, then the text. */
 .case-section {
   display: grid;

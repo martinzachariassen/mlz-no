@@ -9,6 +9,35 @@ role: "Solo: design, development, releases"
 year: "2026"
 status: Published, runs my own DNS
 license: MIT
+sessionPrompt: Set up email for example.no
+session:
+
+- tool: list_dns_records
+  args: example.no
+  out: 6 records · MX in place, no SPF, DMARC or TLS reporting
+  time: 0.3s
+- tool: create_dns_record
+  args: TXT @
+  out: "v=spf1 include:_spf.domeneshop.no -all"
+  time: 0.4s
+- tool: create_dns_record
+  args: TXT _dmarc
+  out: "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.no"
+  time: 0.4s
+- tool: create_dns_record
+  args: TXT _smtp._tls
+  out: "v=TLSRPTv1; rua=mailto:dmarc@example.no"
+  time: 0.4s
+- tool: create_dns_record
+  args: CNAME autoconfig
+  out: autoconfig.domeneshop.no
+  time: 0.5s
+- tool: create_dns_record
+  args: SRV _caldavs._tcp
+  out: 0 0 443 caldav.domeneshop.no
+  time: 0.4s
+
+sessionDone: example.no is ready for mail · 5 records added
 stats:
 
 - value: "17"

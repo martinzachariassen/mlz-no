@@ -2,6 +2,7 @@
 import { Picture } from "astro:assets";
 import { getCollection, getEntry } from "astro:content";
 import Button from "../../components/Button.astro";
+import Session from "../../components/Session.astro";
 import Base from "../../layouts/Base.astro";
 import { site } from "../../lib/pages";
 import { author } from "../../lib/schema";
@@ -103,20 +104,31 @@ const jsonLd = {
       </dl>
 
       {
-        data.screenshot && (
-          <figure class="shot rise delay-400">
+        (data.screenshot || data.session) && (
+          <figure
+            class="shot rise delay-400"
+            aria-label={data.session && `Example session with ${windowTitle}: ${data.sessionPrompt}`}
+          >
             <div class="shot-bar" aria-hidden="true">
               <span class="shot-lights"><i></i><i></i><i></i></span>
               <span class="label">{windowTitle}</span>
             </div>
-            <Picture
-              src={data.screenshot}
-              formats={["avif", "webp"]}
-              widths={[800, 1600, 2160]}
-              sizes="(max-width: 1160px) 100vw, 1080px"
-              alt={data.screenshotAlt ?? ""}
-              class="shot-image"
-            />
+            {data.screenshot ? (
+              <Picture
+                src={data.screenshot}
+                formats={["avif", "webp"]}
+                widths={[800, 1600, 2160]}
+                sizes="(max-width: 1160px) 100vw, 1080px"
+                alt={data.screenshotAlt ?? ""}
+                class="shot-image"
+              />
+            ) : (
+              <Session
+                prompt={data.sessionPrompt ?? ""}
+                calls={data.session ?? []}
+                done={data.sessionDone ?? ""}
+              />
+            )}
           </figure>
         )
       }

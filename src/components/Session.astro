@@ -1,0 +1,43 @@
+---
+// An assistant session for a case study's window frame: the prompt, one line
+// per tool call with its result under it, and the outcome. The lines come in
+// one after another, once (see .session in src/styles/work.css). It is real
+// text, so screen readers read it as a list of steps.
+interface Props {
+  prompt: string;
+  calls: { tool: string; args?: string; out: string; time: string }[];
+  done: string;
+}
+
+const { prompt, calls, done } = Astro.props;
+---
+
+<div class="session">
+  <p class="session-prompt session-step">
+    <span class="session-caret" aria-hidden="true">&gt;</span>
+    {prompt}
+  </p>
+  <ol class="session-calls">
+    {
+      calls.map(({ tool, args, out, time }) => (
+        <li class="session-call session-step">
+          <span class="session-mark" aria-hidden="true" />
+          <span class="session-tool">{tool}</span>
+          {args && <span class="session-args">{args}</span>}
+          <span class="session-time">
+            {time}
+            <span class="session-ok" aria-hidden="true">✓</span>
+          </span>
+          <span class="session-out">
+            <span aria-hidden="true">└ </span>
+            {out}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="session-done session-step">
+    <span aria-hidden="true">✓ </span>
+    {done}
+  </p>
+</div>
