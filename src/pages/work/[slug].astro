@@ -1,19 +1,17 @@
 ---
 import { Picture } from "astro:assets";
-import { getCollection, getEntry } from "astro:content";
+import { getEntry } from "astro:content";
 import Button from "../../components/Button.astro";
 import Session from "../../components/Session.astro";
 import Base from "../../layouts/Base.astro";
 import { site } from "../../lib/pages";
 import { author } from "../../lib/schema";
+import { caseStudies } from "../../lib/work";
 import "../../styles/page.css";
 import "../../styles/work.css";
 
 export async function getStaticPaths() {
-  const order = (await getCollection("projects")).map((p) => p.id);
-  const work = (await getCollection("work")).sort(
-    (a, b) => order.indexOf(a.data.project.id) - order.indexOf(b.data.project.id),
-  );
+  const work = await caseStudies();
   return work.map((entry, i) => ({
     params: { slug: entry.id },
     props: { entry, number: i + 1, next: work[i + 1] },

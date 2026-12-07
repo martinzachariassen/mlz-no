@@ -2,12 +2,10 @@
 import { Picture } from "astro:assets";
 import { getCollection } from "astro:content";
 import portrait from "../assets/portrait.jpeg";
-import dashboard from "../assets/work/analytics-card.png";
-import dashboardDark from "../assets/work/analytics-card-dark.png";
 import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
-import Pill from "../components/Pill.astro";
 import Row from "../components/Row.astro";
+import WorkCarousel from "../components/WorkCarousel.astro";
 import Base from "../layouts/Base.astro";
 import { monthName, nowEntries } from "../lib/now";
 import { site } from "../lib/pages";
@@ -15,9 +13,7 @@ import { person, personId, websiteId } from "../lib/schema";
 import "../styles/home.css";
 
 const projects = await getCollection("projects");
-const feature = projects.find((p) => p.data.caseStudy);
 const featured = projects.filter((p) => p.data.featured);
-if (!feature) throw new Error("projects.yaml needs one entry with caseStudy");
 
 const [latestNow] = await nowEntries();
 const [spotlight, ...lines] = latestNow.data.card;
@@ -148,53 +144,7 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
         <a class="section-link" href="/projects">All {projects.length} projects →</a>
       </div>
 
-      <article class="feature" data-reveal>
-        <div class="feature-text">
-          <Pill>Case study · 01</Pill>
-          <h3 class="display">analytics<em>.mlz.no</em></h3>
-          <p>
-            Most sites don’t need a consent banner just to count visits. So I
-            built analytics that never sets a cookie.
-          </p>
-          <dl class="feature-points">
-            <div>
-              <dt>Problem</dt>
-              <dd>Analytics tools are heavy, track people and force cookie banners.</dd>
-            </div>
-            <div>
-              <dt>Approach</dt>
-              <dd>One Go binary, one SQLite file, a 1.1 KB script, a React dashboard.</dd>
-            </div>
-            <div>
-              <dt>Outcome</dt>
-              <dd>Counts every visit to mlz.no since November 2026. Self-hosts in minutes.</dd>
-            </div>
-          </dl>
-          <div class="actions">
-            <Button href="/work/analytics" label="Read the case study" solid />
-            <Button href={feature.data.url} label="Source" />
-          </div>
-        </div>
-        <div class="feature-visual">
-          <Picture
-            src={dashboard}
-            formats={["avif", "webp"]}
-            widths={[560, 1120]}
-            sizes="(max-width: 860px) 90vw, 480px"
-            alt="The analytics dashboard: visitor totals and a daily visitors chart for a demo site."
-            pictureAttributes={{ class: "feature-shot light-only" }}
-          />
-          <Picture
-            src={dashboardDark}
-            formats={["avif", "webp"]}
-            widths={[560, 1120]}
-            sizes="(max-width: 860px) 90vw, 480px"
-            alt="The analytics dashboard: visitor totals and a daily visitors chart for a demo site."
-            pictureAttributes={{ class: "feature-shot dark-only" }}
-          />
-          <code class="snippet" aria-hidden="true">&lt;script src="…/script.js"&gt; <b>// 1.1 KB, no cookies</b></code>
-        </div>
-      </article>
+      <WorkCarousel />
 
       <ul class="rows">
         {
@@ -283,4 +233,6 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       </div>
     </div>
   </section>
+
+  <script src="../scripts/carousel.js"></script>
 </Base>

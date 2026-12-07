@@ -38,6 +38,12 @@ session:
   time: 0.4s
 
 sessionDone: example.no is ready for mail · 5 records added
+cardText: DNS changes used to mean a control panel and a careful eye. Now I ask my assistant, read what it is about to change, and say yes.
+cardProblem: DNS was the last step I did by hand, where one wrong character fails silently.
+cardApproach: A TypeScript MCP server with one tool per API call, every input checked before it is sent.
+cardOutcome: Runs my own DNS, and passed 5,800 npm downloads in its first three months.
+cardSnippet: "> Set up email for example.no"
+cardSnippetNote: 5 records, each shown before it is added
 stats:
 
 - value: "17"

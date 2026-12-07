@@ -1,0 +1,104 @@
+// The case study carousel on the home page (src/components/WorkCarousel.astro).
+// The controls stay hidden until this runs, so without JavaScript the first
+// card shows and nothing is there that does nothing when pressed.
+//
+// The timing lives in CSS: the current picker's bar fills over the interval,
+// and its animationend moves to the next card. Anything that should pause the
+// rotation (hover, the carousel being off screen) pauses that animation, so
+// the bar always shows how long is left and no timer can drift from it.
+//
+// It follows the WAI-ARIA carousel pattern: a button stops and starts the
+// rotation, keyboard focus inside the carousel stops it for good, and with
+// reduced motion it never starts.
+(() => {
+  const root = document.querySelector("[data-carousel]");
+  const controls = root?.querySelector("[data-carousel-controls]");
+  if (!root || !controls) return;
+
+  const live = root.querySelector("[data-carousel-cards]");
+  const cards = [...root.querySelectorAll("[data-card]")];
+  const picks = [...root.querySelectorAll("[data-carousel-pick]")];
+  const toggle = root.querySelector("[data-carousel-toggle]");
+  const toggleLabel = root.querySelector("[data-carousel-toggle-label]");
+
+  let current = 0;
+
+  const show = (index) => {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      card.classList.toggle("is-current", i === current);
+    });
+    picks.forEach((pick, i) => {
+      if (i === current) pick.setAttribute("aria-current", "true");
+      else pick.removeAttribute("aria-current");
+    });
+  };
+
+  // While it rotates, screen readers are not interrupted by every change;
+  // once stopped, a card picked by hand is announced.
+  const setPlaying = (playing) => {
+    root.classList.toggle("is-playing", playing);
+    live.setAttribute("aria-live", playing ? "off" : "polite");
+    toggleLabel.textContent = playing
+      ? "Stop showing the case studies in turn"
+      : "Show the case studies in turn";
+  };
+
+  for (const [i, pick] of picks.entries()) {
+    pick.addEventListener("click", () => show(i));
+  }
+
+  // Only the current bar runs, so its end is the cue to move on.
+  for (const pick of picks) {
+    pick.addEventListener("animationend", (event) => {
+      if (event.target.classList.contains("carousel-bar")) show(current + 1);
+    });
+  }
+
+  toggle.addEventListener("click", () => {
+    setPlaying(!root.classList.contains("is-playing"));
+  });
+
+  // A keyboard user who tabs in is reading or about to act: stop, and leave
+  // it to the toggle to start again. A mouse click on a control doesn't count.
+  root.addEventListener("focusin", (event) => {
+    if (event.target !== toggle && event.target.matches(":focus-visible"))
+      setPlaying(false);
+  });
+
+  // Swipe between cards on touch screens. A mostly vertical move is a scroll.
+  let startX = 0;
+  let startY = 0;
+  live.addEventListener(
+    "touchstart",
+    (event) => {
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  live.addEventListener(
+    "touchend",
+    (event) => {
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      show(current + (dx < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
+
+  // Off screen, nobody is watching it turn.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      root.classList.toggle("is-offscreen", !entry.isIntersecting);
+    }).observe(root);
+  }
+
+  // With reduced motion there is no toggle either: base.css cuts every
+  // animation to 0.01ms, so a bar would end at once and the cards would race.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setPlaying(!reduce);
+  toggle.hidden = reduce;
+  controls.hidden = false;
+})();

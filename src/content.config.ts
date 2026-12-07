@@ -16,7 +16,7 @@ const projects = defineCollection({
     source: z.url().optional(),
     // Shown as a row under "Selected work" on the home page.
     featured: z.boolean().default(false),
-    // Has a page under /work/. The home page shows the first as its feature.
+    // Has a page under /work/, and a card in the carousel on the home page.
     caseStudy: z.boolean().default(false),
   }),
 });
@@ -66,10 +66,38 @@ const work = defineCollection({
         stats: z
           .array(z.object({ value: z.string(), label: z.string() }))
           .length(3),
+        // The case study's card in the carousel on the home page: a line or
+        // two to make you curious, then Problem, Approach and Outcome in one
+        // line each.
+        cardText: z.string(),
+        cardProblem: z.string(),
+        cardApproach: z.string(),
+        cardOutcome: z.string(),
+        // The picture on the card, with a dark-theme version if there is one.
+        // Without one, the card shows the three stats instead.
+        cardImage: image().optional(),
+        cardImageDark: image().optional(),
+        cardImageAlt: z.string().optional(),
+        // A line of code under the picture or stats, with a short note after
+        // it in the accent colour.
+        cardSnippet: z.string().optional(),
+        cardSnippetNote: z.string().optional(),
       })
       .refine((d) => !d.screenshot || d.screenshotAlt, {
         message: "a screenshot needs screenshotAlt",
         path: ["screenshotAlt"],
+      })
+      .refine((d) => !d.cardImage || d.cardImageAlt, {
+        message: "a cardImage needs cardImageAlt",
+        path: ["cardImageAlt"],
+      })
+      .refine((d) => !d.cardImageDark || d.cardImage, {
+        message: "a cardImageDark needs a cardImage",
+        path: ["cardImageDark"],
+      })
+      .refine((d) => !d.cardSnippetNote || d.cardSnippet, {
+        message: "a cardSnippetNote needs a cardSnippet",
+        path: ["cardSnippetNote"],
       })
       .refine(
         (d) =>
