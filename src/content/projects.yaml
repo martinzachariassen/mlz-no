@@ -16,6 +16,7 @@
   category: tools
   url: https://github.com/martinzachariassen/domeneshop-mcp
   featured: true
+  caseStudy: true
 
 - id: dotfiles
   name: dotfiles
