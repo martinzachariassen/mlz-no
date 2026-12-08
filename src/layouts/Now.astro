@@ -102,7 +102,7 @@ const jsonLd = {
           <ul>
             {earlier.map((e) => (
               <li>
-                <a href={e === entries[0] ? "/now" : `/now/${e.id}`}>
+                <a href={e === entries[0] ? "/now" : `/now/${e.id}`} data-mlz-event="now-archive" data-mlz-event-month={e.id}>
                   <span>{e === entries[0] ? `${monthName(e.id)} (now)` : monthName(e.id)}</span>
                   <span aria-hidden="true">→</span>
                 </a>

@@ -4,8 +4,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  /* Keeps anchored sections (/#contact) clear of the sticky top bar. */
-  scroll-padding-top: 72px;
+  /* Keeps anchored sections (/#contact) clear of the sticky top bar, which
+     grows by the safe area when the site runs as a home-screen app. */
+  scroll-padding-top: calc(72px + env(safe-area-inset-top));
   scroll-behavior: smooth;
 }
 
@@ -81,6 +82,7 @@ a {
        override has to beat every animation and transition, whatever their
        specificity, which is what !important is for */
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     /* biome-ignore-end lint/complexity/noImportantStyles: see above */
@@ -104,5 +106,7 @@ a {
   width: 100%;
   max-width: 1160px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 40px);
+  /* Clear of the notch when an iPhone is turned on its side. */
+  padding-inline: max(clamp(20px, 4vw, 40px), env(safe-area-inset-left))
+    max(clamp(20px, 4vw, 40px), env(safe-area-inset-right));
 }

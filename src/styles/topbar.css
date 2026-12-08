@@ -4,6 +4,8 @@
   z-index: 20;
   padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  /* biome-ignore lint/suspicious/noDuplicateProperties: the see-through bar overrides the solid one where color-mix() is supported (Safari 16.2+) */
   background: color-mix(in oklab, var(--bg) 84%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);

@@ -66,6 +66,14 @@
   font-size: clamp(9px, 3.6cqw, 11px);
 }
 
+/* Keyboard shortcuts mean nothing on a touch screen, and on a phone the line
+   doesn't fit either. */
+@media (hover: none) {
+  .ip-demo-hint {
+    visibility: hidden;
+  }
+}
+
 .ip-demo-sig {
   grid-row: 3;
   align-self: end;

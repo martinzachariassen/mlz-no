@@ -9,7 +9,9 @@
 //
 // It follows the WAI-ARIA carousel pattern: a button stops and starts the
 // rotation, keyboard focus inside the carousel stops it for good, and with
-// reduced motion it never starts.
+// reduced motion it never starts. On a touch screen, a swipe or a tap on a
+// number stops it too: on a phone the card is taller than the screen and the
+// toggle is out of sight below it, so a card must not change while it's read.
 (() => {
   const root = document.querySelector("[data-carousel]");
   const controls = root?.querySelector("[data-carousel-controls]");
@@ -22,6 +24,7 @@
   const toggleLabel = root.querySelector("[data-carousel-toggle-label]");
 
   let current = 0;
+  const canHover = window.matchMedia("(hover: hover)");
 
   // A card that becomes the current one is sent `carousel:show`, for anything
   // on it that plays when it comes round (src/scripts/ip-demo.js). So is the
@@ -48,10 +51,17 @@
     toggleLabel.textContent = playing
       ? "Stop showing the case studies in turn"
       : "Show the case studies in turn";
+    // Sent with the toggle's carousel-toggle event. The tracker reads it in
+    // the capture phase, before this script's click handler, so it names what
+    // the next click does.
+    toggle.dataset.mlzEventAction = playing ? "stop" : "start";
   };
 
   for (const [i, pick] of picks.entries()) {
-    pick.addEventListener("click", () => show(i));
+    pick.addEventListener("click", () => {
+      if (!canHover.matches) setPlaying(false);
+      show(i);
+    });
   }
 
   // Only the current bar runs, so its end is the cue to move on.
@@ -89,6 +99,7 @@
       const dx = event.changedTouches[0].clientX - startX;
       const dy = event.changedTouches[0].clientY - startY;
       if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      setPlaying(false);
       show(current + (dx < 0 ? 1 : -1));
     },
     { passive: true },

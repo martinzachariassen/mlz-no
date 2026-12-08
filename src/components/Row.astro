@@ -9,13 +9,17 @@ interface Props {
   category?: string;
   // Adds ✦ and "Read the case study"; the ✦ is decorative, the text says it.
   caseStudy?: boolean;
+  // data-mlz-event and its `case` prop. Leave out for outbound links, which
+  // are counted as outbound-link anyway.
+  event?: string;
+  eventCase?: string;
 }
 
-const { href, title, text, meta, category, caseStudy = false } = Astro.props;
+const { href, title, text, meta, category, caseStudy = false, event, eventCase } = Astro.props;
 ---
 
 <li data-category={category}>
-  <a class="row" href={href}>
+  <a class="row" href={href} data-mlz-event={event} data-mlz-event-case={eventCase}>
     <span class="row-title">
       {title}
       {caseStudy && <>{" "}<span class="row-mark" aria-hidden="true">✦</span></>}

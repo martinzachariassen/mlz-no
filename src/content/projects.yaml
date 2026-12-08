@@ -14,7 +14,8 @@
   description: Web analytics that never sets a cookie, so a site can count its visits without a consent banner.
   stack: [Go, SQLite, React]
   category: tools
-  url: https://github.com/martinzachariassen/analytics-mlz-no
+  url: https://analytics.mlz.no
+  source: https://github.com/martinzachariassen/analytics-mlz-no
   caseStudy: true
 
 - id: dotfiles

@@ -59,12 +59,12 @@ const caseNumber = String(number).padStart(2, "0");
 const windowTitle = `${data.title}${data.titleEm}`;
 
 const jsonLd = {
-  "@type": project.data.source ? "SoftwareSourceCode" : "CreativeWork",
+  "@type": "SoftwareSourceCode",
   name: project.data.name,
   headline: windowTitle,
   description: data.description,
   url: `${site}/work/${entry.id}`,
-  ...(project.data.source && { codeRepository: project.data.source }),
+  codeRepository: project.data.source ?? project.data.url,
   sameAs: project.data.url,
   keywords: project.data.stack,
   author,
@@ -160,14 +160,14 @@ const jsonLd = {
         next && nextProject && (
           <div>
             <p class="label">Next case study</p>
-            <a class="case-next-link" href={`/work/${next.id}`}>
+            <a class="case-next-link" href={`/work/${next.id}`} data-mlz-event="case-next" data-mlz-event-case={next.id}>
               {nextProject.data.name}
               <em aria-hidden="true"> →</em>
             </a>
           </div>
         )
       }
-      <a class="more" href="/projects">All projects</a>
+      <a class="more" href="/projects" data-mlz-event="case-all-projects">All projects</a>
     </div>
   </div>
 </Base>

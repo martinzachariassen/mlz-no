@@ -3,6 +3,7 @@ const sitemap = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Work" },
   { href: "/now", label: "Now" },
+  { href: "/#contact", label: "Contact" },
   { href: "https://github.com/martinzachariassen", label: "GitHub", rel: "me" },
 ];
 ---
@@ -16,7 +17,7 @@ const sitemap = [
       </p>
       <nav aria-label="Sitemap">
         <ul class="footer-sitemap">
-          {sitemap.map(({ href, label, rel }) => <li><a href={href} rel={rel}>{label}</a></li>)}
+          {sitemap.map(({ href, label, rel }) => <li><a href={href} rel={rel} data-mlz-event={rel ? undefined : "footer-link"} data-mlz-event-target={rel ? undefined : label.toLowerCase()}>{label}</a></li>)}
         </ul>
       </nav>
     </div>

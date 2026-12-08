@@ -47,7 +47,7 @@ cardSnippetNote: 5 records, each shown before it is added
 stats:
 
 - value: "17"
-  label: tools, covering every operation in the API
+  label: "tools: all 15 API operations, plus patch and upsert for DNS"
 - value: "5,800"
   label: npm downloads in the first three months
 - value: "1,766"
@@ -58,7 +58,7 @@ stats:
 ## DNS was the last thing I still did by hand.
 
 Every subdomain on mlz.no needed records at Domeneshop: analytics, the tracker
-on t, the demo, ip, status. The rest of those services is code, most of it
+on t, the demo and ip. The rest of those services is code, most of it
 Terraform. The DNS records were the one step I still did by hand: log in to the
 control panel, copy a value from one tab into a form in another, and hope I
 hadn’t dropped a dot. A wrong record takes a site or a mailbox offline, and DNS
