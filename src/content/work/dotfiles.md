@@ -38,7 +38,7 @@ session:
   time: 0.3s
 
 sessionDone: "Done · dot doctor: sign in to gh, open Raycast once"
-cardText: A new Mac used to cost me a day. Now it takes one command, and another tells me whether it still matches.
+cardText: One command turns an erased Mac into mine. Another checks, without touching anything, that nothing has drifted.
 cardProblem: Every new Mac took a day to set up, and the machines slowly drifted apart.
 cardApproach: A folder per tool, config files as links, and a doctor that only reads.
 cardOutcome: Every Mac I use matches the repo, and 684 tests keep it that way.
@@ -55,7 +55,7 @@ stats:
 
 ---
 
-## Setting up a Mac shouldn’t take a day, or depend on memory.
+## Every new Mac cost me a day.
 
 I use several Macs: my own, one from work and a few more. Every new or erased
 one used to cost me a day. Install the apps, find the tools, copy config files
@@ -98,12 +98,12 @@ still does.
 | Decision                            | Why                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Modules picked per machine          | Twelve modules, from `git` and `zsh` to `ios` and `macos-defaults`, and each machine enables its own list. My Mac runs the personal profile; the work Mac gets Intune, Office, Teams and Slack and leaves out the iOS toolchain. The folder listing is the only registry, so adding a module is adding a folder. A module owns both a tool and its config, so it is never half there.                                                                                                          |
-| Links, not copies                   | Config files are symlinked into my home directory, so editing `~/.config/git/config` edits the repo, and every change is a diff to commit. Only files are linked, never folders, or one module would own all of `~/.config`. A real file in the way is moved to a backup folder that nothing ever deletes.                                                                                                                                                                                     |
-| No state file                       | What is installed is worked out by looking. A scan finds every link into the repo, so the answer can’t go stale, and uninstalling is the same scan with nothing enabled. The price is the macOS settings: the old values were never recorded, so that one module can’t be undone, and it says so instead of guessing.                                                                                                                                                                          |
+| Config files as symlinks            | Config files are symlinked into my home directory, so editing `~/.config/git/config` edits the repo, and every change is a diff to commit. Only files are linked, never folders, or one module would own all of `~/.config`. A real file in the way is moved to a backup folder that nothing ever deletes.                                                                                                                                                                                     |
+| No state file                       | What is installed is worked out by looking. A scan finds every link into the repo, so the answer can’t go stale, and uninstalling is the same scan with nothing enabled. The exception is the macOS settings: the old values were never recorded, so that one module can’t be undone, and it says so instead of guessing.                                                                                                                                                                      |
 | The dry run is the real run         | `--dry-run` is the same code with every write turned into a line of text, so the preview can’t disagree with what happens. Running it again is safe and quiet: every step compares before it writes, and a second run ends on “this Mac already matches the repo”.                                                                                                                                                                                                                             |
 | A doctor that only reads            | `dot doctor` reads the evidence on disk and never asks the tool, because asking can write: `gcloud auth list`, `mise ls` and `colima status` each create folders on a machine that has none. A question it couldn’t ask is a warning, never green. Anything it reports but can’t fix has an off switch, because a line that is yellow forever is a line nobody reads.                                                                                                                          |
 | Installed is not set up             | The checks ask what a fresh Mac actually gets wrong: `gh` and `gcloud` have credentials, Claude Code can sign in, the 1Password agent holds a key, the menu bar apps have been opened once, FileVault and the firewall are on, and links open in the browser I chose.                                                                                                                                                                                                                          |
-| Packages nothing names              | One check looks the other way: what is on this machine that no Brewfile names? It lists what I installed by hand, so I can add it to a module and the next Mac gets it too. It is information, not a warning, because installing something by hand is not a mistake.                                                                                                                                                                                                                           |
+| Packages nothing names              | One check looks the other way: what is on this machine that no Brewfile names? It lists what I installed by hand, so I can add it to a module and the next Mac gets it too. It is only information, because installing something by hand is not a mistake.                                                                                                                                                                                                                                     |
 | No secrets in the repo              | There are no private keys on disk. SSH and commit signing go through the 1Password agent, and API keys are `op://` references that `op run` turns into values for one process only. A test fails on any line that isn’t a reference, so a pasted key can’t be committed by accident.                                                                                                                                                                                                           |
 | Pinned where it matters, and tested | Language runtimes are locked with checksums in `mise.lock`, so two Macs set up a month apart get the same versions. `dot apply` never upgrades a package; that is `brew upgrade`, when I choose. macOS still ships bash 3.2 from 2007, so bash 5 is installed first. The 684 tests each get a throwaway home directory, with `brew`, `defaults`, `mise` and `git` replaced by stand-ins, and one suite holds the shape: five commands, seven library files, and docs that agree with the code. |
 
@@ -113,7 +113,7 @@ start at login, because it holds its memory all day whether I use it or not.
 And the doctor wants macOS to install security updates on its own but not whole
 new versions, since the only way back from one is erasing the disk.
 
-## Every Mac I use matches, and I can ask whether it still does.
+## In use on every Mac I have.
 
 It runs on my own Mac, my work Mac and the others. The first commit was on 12
 September 2026, and version 0.2.0 came out on 24 November, 44 pull requests
@@ -127,7 +127,7 @@ checks that each Brewfile still resolves, and runs the installer for real on a
 fresh macOS runner. A hosted runner already has the Command Line Tools and
 Homebrew, though, so those first two steps stay a test by hand on a clean Mac.
 
-The edges taught me the most. A Mac nobody has touched has no setting at all
+A few things surprised me. A Mac nobody has touched has no setting at all
 for installing macOS versions automatically, and a missing setting means on:
 that machine can move to the next major release unasked. Reading “missing” as
 “off” would have made the check green on exactly the Mac it exists for, so only
@@ -151,5 +151,5 @@ or pushing straight to `main`. It is public so anyone can read it, borrow from
 it or fork it. A fork needs one change first, the name, email and signing key
 in `profiles.toml`, or its commits will carry my name.
 
-It does what I built it for. A new Mac is one command away from being mine, and
-the same command keeps the others that way.
+A new Mac is one command away from being mine, and the same command keeps the
+others that way.

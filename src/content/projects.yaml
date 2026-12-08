@@ -7,7 +7,6 @@
   stack: [TypeScript, MCP]
   category: tools
   url: https://github.com/martinzachariassen/domeneshop-mcp
-  featured: true
   caseStudy: true
 
 - id: analytics
@@ -18,23 +17,21 @@
   url: https://github.com/martinzachariassen/analytics-mlz-no
   caseStudy: true
 
-- id: ip-mlz-no
-  name: ip.mlz.no
-  description: "What is my IP: a static page and a tiny Go service."
-  stack: [Go, Cloud Run]
-  category: infrastructure
-  url: https://ip.mlz.no
-  source: https://github.com/martinzachariassen/ip-mlz-no
-  featured: true
-  caseStudy: true
-
 - id: dotfiles
   name: dotfiles
   description: One command turns a fresh Mac into my workstation, and another checks that it still is.
   stack: [Shell, Homebrew]
   category: setup
   url: https://github.com/martinzachariassen/dotfiles
-  featured: true
+  caseStudy: true
+
+- id: ip-mlz-no
+  name: ip.mlz.no
+  description: Your public IP address, and nothing else. Click to copy it.
+  stack: [Go, Cloud Run]
+  category: infrastructure
+  url: https://ip.mlz.no
+  source: https://github.com/martinzachariassen/ip-mlz-no
   caseStudy: true
 
 - id: mlz-no

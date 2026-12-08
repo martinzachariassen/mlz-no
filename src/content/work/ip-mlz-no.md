@@ -24,7 +24,7 @@ stats:
 - value: "110"
   label: lines of Go, standard library only
 - value: A+
-  label: on Mozilla Observatory, 135 of 100
+  label: on Mozilla Observatory, 135 points with bonuses
 - value: "0"
   label: addresses stored, not even in the request log
 
@@ -55,9 +55,9 @@ Terraform.
 | Decision                              | Why                                                                                                                                                                                                                                                                                          |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | One thing, fitted to any screen       | The address is sized to fill the screen, and a long IPv6 address wraps onto two lines on a phone. Click or press C to copy it, R for a CIDR. Turn on a VPN and the digits scramble into the new address. It follows the system’s light or dark theme, and everything honours reduced motion. |
-| One small service, not a framework    | About 110 lines of Go with only the standard library, so there are no dependencies to patch. It runs on Cloud Run behind a Hosting rewrite, on the same origin as the page.                                                                                                                  |
-| A cost ceiling, not a rate limiter    | One instance at most and a 10 second timeout bound the worst-case bill. A rate limiter needs shared state or a paid firewall, which would cost more than the abuse it stops. The price is that a flood slows `/ip` for everyone, not only for whoever sends it.                              |
-| Trust the address, not the header     | The raw Cloud Run URL is public, and there `X-Forwarded-For` is whatever the caller sends. The service parses it with `net/netip` and refuses anything that isn’t an address, so a spoofed value can only mislead the person who sent it.                                                    |
+| About 110 lines of Go                 | About 110 lines of Go with only the standard library, so there are no dependencies to patch. It runs on Cloud Run behind a Hosting rewrite, on the same origin as the page.                                                                                                                  |
+| A cost ceiling, not a rate limiter    | One instance at most and a 10 second timeout bound the worst-case bill. A rate limiter needs shared state or a paid firewall, which would cost more than the abuse it stops. The downside is that a flood slows `/ip` for everyone, not only for whoever sends it.                           |
+| Never trust the header                | The raw Cloud Run URL is public, and there `X-Forwarded-For` is whatever the caller sends. The service parses it with `net/netip` and refuses anything that isn’t an address, so a spoofed value can only mislead the person who sent it.                                                    |
 | Headers as config, proven by a script | CSP, HSTS and the cache rules live in `firebase.json`. `verify.sh` boots the Hosting emulator and runs 22 checks against them and the service, and CI, the deploy job and my laptop all run that same file.                                                                                  |
 | No keys anywhere                      | GitHub signs in to Google Cloud through Workload Identity Federation, matched on the repo’s numeric ID, so renaming the repo broke nothing. The deploy account can ship but can’t change IAM, so Terraform is applied by hand, and the service runs as an account with no roles at all.      |
 

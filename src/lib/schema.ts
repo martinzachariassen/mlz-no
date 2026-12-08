@@ -18,6 +18,7 @@ export const person = {
   jobTitle: "Senior Software Developer",
   worksFor: { "@type": "Organization", name: "Storebrand Livsforsikring" },
   email: "hi@mlz.no",
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Griffith University" },
   homeLocation: {
     "@type": "Place",
     name: "Oslo, Norway",

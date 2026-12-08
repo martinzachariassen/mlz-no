@@ -228,10 +228,6 @@
   color: var(--accent);
 }
 
-.carousel + .rows {
-  margin-top: 28px;
-}
-
 /* Case study card: text on the card surface, a picture or the stats on tint. */
 .feature {
   display: grid;
@@ -624,10 +620,19 @@
   }
 }
 
+/* In source (and on a phone) the story comes before the lists: quote, text,
+   principles, facts. Side by side, the text takes the right-hand column and
+   the quote, principles and facts stack on the left. */
 .about {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: clamp(32px, 6vw, 80px);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(32px, 6vw, 80px);
+}
+
+.about-text {
+  grid-column: 2;
+  grid-row: 1 / -1;
 }
 
 .about-big {
@@ -641,6 +646,35 @@
   color: var(--accent);
 }
 
+.principles-title {
+  margin: 40px 0 0;
+}
+
+.principles {
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.principles li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.principles strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.principles a {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
 .about p:not(.about-big) {
   max-width: 58ch;
   margin: 0 0 14px;
@@ -648,7 +682,8 @@
 }
 
 .facts {
-  margin: 22px 0 0;
+  align-self: start;
+  margin: 32px 0 0;
   border-top: 1px solid var(--border);
 }
 
@@ -667,6 +702,13 @@
 @media (max-width: 860px) {
   .about {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .about-text {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: 32px;
   }
 }
 
