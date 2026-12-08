@@ -2,7 +2,7 @@
   <a href="https://mlz.no">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png" />
-      <img src=".github/assets/banner-light.png" alt="The mlz.no homepage: the mlz. logo and a theme toggle in the top bar, &quot;Martin Zachariassen&quot; in large italic serif type, the line &quot;Senior Software Developer / Oslo, Norway&quot; beneath it, a short intro about building backend systems, GitHub, LinkedIn and Email buttons, and a footer with the copyright and the coordinates 59°N · 10°E" width="100%" />
+      <img src=".github/assets/banner-light.png" alt="The mlz.no home page: the mlz. logo, the links Work, Now and Contact, the Oslo time and a theme toggle in the top bar. Under the question &quot;Who is Martin Zachariassen?&quot; the heading &quot;I build software that looks after itself.&quot; in large serif type, a short intro, and buttons for email, GitHub and LinkedIn. On the right, a portrait and the Now card, with the app Lyng in TestFlight." width="100%" />
     </picture>
   </a>
 </p>
@@ -14,7 +14,8 @@
 </p>
 
 **The source for [mlz.no](https://mlz.no), Martin Zachariassen's personal
-homepage.** One static page, built with [Astro](https://astro.build) into
+homepage.** A small static site: the home page, a project list, case
+studies and a monthly /now page, built with [Astro](https://astro.build) into
 plain HTML and CSS, with no server and no client-side framework. Firebase
 Hosting serves the build output in `dist/`.
 
@@ -64,6 +65,8 @@ with them, run `mise run serve` (a build, then the Hosting emulator on
 | | |
 | --- | --- |
 | **Static output** | Astro builds plain HTML, CSS and small scripts. Nothing is inlined, so the strict CSP holds. |
+| **Content as files** | Projects, case studies and the monthly /now entries are YAML and Markdown in `src/content/`, checked against a schema, so a missing field fails the build. |
+| **Cookie-free analytics** | Page views and clicks go to [analytics.mlz.no](https://analytics.mlz.no), served from `t.mlz.no`. No cookies, no stored IP addresses. |
 | **Light and dark themes** | Follows the system setting, with a toggle that remembers your choice. The saved theme is applied before first paint, so there is no flash. |
 | **A design system** | Colours, fonts and the logo come from tokens in [`public/brand/`](public/brand/BRAND.md), published under `/brand/` for other sites to reuse. |
 | **Verified headers** | [`scripts/verify.sh`](scripts/verify.sh) checks that the security headers, cache policy, clean URLs, `/brand/` CORS and custom 404 work in practice, and that the build inlined nothing. |
@@ -93,16 +96,24 @@ src/ + public/ ──► astro build ──► dist/ ──► Firebase Hosting 
               headers, cache policy, redirects ◄──┴── firebase.json
 ```
 
-- `src/pages/index.astro` is the page, built on the layout in
-  `src/layouts/Base.astro` with the top bar and footer from
-  `src/components/`. Its styles are split by section in `src/styles/` (base,
-  topbar, hero, buttons, toast, footer, motion), and Astro bundles them into
-  one hashed file under `/_astro/`, cached as immutable.
-- Small scripts in `src/scripts/` add the theme toggle, the glitch effect on
-  the wordmark and footer (off for reduced motion), the footer year, and the
-  Email button, which copies the address and confirms it in a toast.
-  `public/theme-init.js` stays unbundled and runs first, so the saved theme is
-  applied before first paint.
+- The pages are in `src/pages/`: the home page (`index.astro`), `/projects`,
+  one case study per file in `src/content/work/` (all rendered by
+  `work/[slug].astro`), `/now` with an archive page per month
+  (`now/[month].astro`), and the 404. Every page renders through
+  `src/layouts/Base.astro`, which brings the top bar, the footer, the meta
+  tags and the analytics script.
+- The content lives in `src/content/` (schemas in `src/content.config.ts`),
+  and `src/lib/` reads it for the pages: the order of the projects, the
+  newest /now entry, the page list for `sitemap.xml` and `llms.txt`, and the
+  JSON-LD.
+- Styles are split by part in `src/styles/`, and Astro bundles them into
+  hashed files under `/_astro/`, cached as immutable. Images in `src/assets/`
+  are resized and converted to AVIF and WebP at build time.
+- Small scripts in `src/scripts/` add the theme toggle, the case study
+  carousel, the project filters, sections fading in on scroll, the Oslo
+  clock, and the Email button, which copies the address and confirms it in a
+  toast. All motion is off with reduced motion. `public/theme-init.js` stays
+  unbundled and runs first, so the saved theme is applied before first paint.
 - The layout links `/brand/tokens.css` directly, so the site uses the same
   tokens it publishes.
 - Every page is built to its own `.html` file and served without the
@@ -113,6 +124,42 @@ src/ + public/ ──► astro build ──► dist/ ──► Firebase Hosting 
 > The `headers` list in `firebase.json` is **last-match-wins**. Reordering it
 > can silently drop a rule, which is why `verify.sh` tests the served
 > responses rather than the config.
+
+## Content
+
+Everything that changes from month to month is a file in `src/content/`. The
+schemas in [`src/content.config.ts`](src/content.config.ts) say which fields
+each one needs, and the build fails if one is missing or misspelt.
+
+<details>
+<summary><strong>Add a case study</strong></summary>
+
+1. In `src/content/projects.yaml`, give the project `caseStudy: true`. Its
+   place in the file is its place on `/projects` and in the carousel on the
+   home page. If `url` is the live site, add the repository as `source`.
+2. Add `src/content/work/<id>.md`, named after the project's `id`. Copy the
+   frontmatter from an existing case study and fill it in. The body has
+   exactly three `##` sections: Problem, Approach and Outcome.
+3. Put a screenshot or card image, if there is one, in `src/assets/work/`
+   and point to it from the frontmatter, with alt text.
+4. Run `bun run og` for its social card, then `mise run verify`. The page,
+   the sitemap and `llms.txt` pick it up by themselves.
+
+</details>
+
+<details>
+<summary><strong>Update /now each month</strong></summary>
+
+1. Add `src/content/now/YYYY-MM.md`, starting from last month's file. The
+   newest file is `/now`; the one before it becomes `/now/YYYY-MM` in the
+   archive without any other change.
+2. Set `updated` to today's date, and update `card`, which is the Now card
+   on the home page: the project in the spotlight with its `stage`, and two
+   short lines under it.
+3. The body is one `##` section per row (Building, Work, Reading, …). The
+   book under Reading also shows up in the facts in About on the home page.
+
+</details>
 
 ## Design tokens
 
@@ -157,7 +204,7 @@ bun run build
 python3 -m http.server 8766 --bind 127.0.0.1 --directory dist &
 for theme in light:1 dark:0; do
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
-    --hide-scrollbars --window-size=1280,720 --force-device-scale-factor=2 \
+    --hide-scrollbars --window-size=1280,800 --force-device-scale-factor=2 \
     --force-prefers-reduced-motion \
     --blink-settings=preferredColorScheme=${theme#*:} \
     --virtual-time-budget=4000 \
@@ -166,7 +213,8 @@ done
 kill %1
 ```
 
-`--force-prefers-reduced-motion` keeps the glitch effect out of the shot.
+`--force-prefers-reduced-motion` skips the entrance animations, so the shot
+shows the finished page.
 
 </details>
 
@@ -193,12 +241,16 @@ applied by hand. The site content itself ships from `deploy.yml`; CI only runs
 <summary><strong>Project layout</strong></summary>
 
 ```
-src/             The site: pages/, layouts/, components/, styles/, scripts/
+src/pages/       One file per page or page template, plus sitemap, llms.txt, security.txt
+src/content/     Projects (YAML), case studies and /now entries (Markdown)
+src/lib/         Reads the content for the pages: order, page list, JSON-LD
+src/assets/      Images and fonts, optimised at build time
+src/             Also layouts/, components/, styles/ and scripts/
 public/          Files served as-is: assets/, brand/, theme-init.js, robots.txt …
 public/brand/    Design tokens, logo and brand guide (a public contract)
 astro.config.ts  Static build, with all inlining turned off for the CSP
 scripts/         brand.js, brand-png.js, og.js and verify.sh
-tools/           Source pages for the logo PNGs and the social card
+tools/           Source pages for the logo PNGs and the social cards
 infra/           Terraform for GCP, Hosting, the domain and the GitHub repo
 .github/         Workflows, PR template, Dependabot and the README banner
 firebase.json    Hosting config: headers, cache policy, redirects, emulator port

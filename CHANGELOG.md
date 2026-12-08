@@ -5,8 +5,68 @@ All notable changes to mlz.no are documented here. The format is based on
 follows [Semantic Versioning](https://semver.org/).
 
 The brand baseline in `public/brand/` is versioned separately, with
-`brand-vX.Y.Z` tags (see [`BRAND.md`](public/brand/BRAND.md)). It is
-unchanged in this release and stays at `brand-v1.0.0`.
+`brand-vX.Y.Z` tags (see [`BRAND.md`](public/brand/BRAND.md)). This
+release moves it to `brand-v2.0.0`.
+
+## [2.0.0] - 2026-12-08
+
+The rebrand: mlz.no goes from one page to a small site, built with Astro on
+a new design. The design spec is in
+[`docs/rebrand/`](docs/rebrand/README.md).
+
+### Added
+
+- A home page that answers "Who is Martin Zachariassen?": a hero with a
+  portrait and a Now card, Selected work, About with "How I work", and
+  Contact.
+- Case studies under `/work/`, one Markdown file each, with the same
+  structure (Problem, Approach, Outcome, a decisions table and three stats):
+  domeneshop-mcp, analytics.mlz.no, dotfiles and ip.mlz.no (#104, #105,
+  #106, #107). Where there is no screenshot, the window frame replays an
+  assistant session or a terminal run.
+- A carousel on the home page that takes the case studies in turn, with a
+  stop button and a picker that shows the time left. It pauses on hover and
+  off screen, stops on keyboard focus and, on touch screens, on a swipe or
+  a tap, and never rotates with reduced motion (#108, #112).
+- `/projects`, with every project and filters by category.
+- `/now`, written monthly, with an archive page for each earlier month. The
+  newest month also fills the Now card on the home page.
+- Open Graph cards for every page, rendered from `tools/og/og.html` with
+  `bun run og`, and JSON-LD for the person, the site and each case study.
+- `sitemap.xml` and `llms.txt`, generated from one page list, and
+  `/.well-known/security.txt` (RFC 9116). `verify.sh` fails if a page is
+  missing from the list or points at a social card that doesn't exist.
+- Click events for the new pages and parts: navigation, footer links, the
+  carousel, the project filters and rows, the case study links, the Now
+  card and the /now archive (#112).
+
+### Changed
+
+- The site is built with Astro into `dist/`, which Firebase Hosting serves
+  with clean URLs. Nothing is inlined, so the CSP is unchanged, and
+  `verify.sh` fails if the build inlines a style or script.
+- A new design on brand v2 (`brand-v2.0.0`): a warm paper palette with a
+  deep violet accent, Instrument Serif, Geist and Geist Mono instead of
+  Newsreader and IBM Plex Mono, and the crown mark from mlz-crown-mark as
+  the logo. The 404 page and the top bar (Work, Now, Contact, an Oslo clock
+  and the theme toggle) are rebuilt on it.
+- The footer has a sitemap and a colophon that says how the site is built
+  and what the analytics count.
+- Works on narrow phones and in landscape: safe-area insets, no stuck hover
+  states on touch, and fallbacks for Safari before 16.2 (#112).
+- The GitHub repository description and topics (#92).
+
+### Removed
+
+- The glitch effect on the wordmark and the 404 page, and the logo intro
+  that typed "mlz" in the top bar: neither is part of the new design.
+- From `/brand/`: `logo/mark.svg`, `logo/mark-light.svg`,
+  `logo/mark-dark.svg` and the Newsreader and IBM Plex Mono fonts. Pin
+  `brand-v1.0.0` to keep using them.
+
+### Dependencies
+
+- Astro, `@astrojs/check` and TypeScript added as dev dependencies.
 
 ## [1.3.2] - 2026-11-22
 
@@ -225,6 +285,7 @@ served via Firebase Hosting, with dark/light theming, a terminal easter egg
 on the 404 page, and security headers and cache policy declared in
 `firebase.json`.
 
+[2.0.0]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.2...v2.0.0
 [1.3.2]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/martinzachariassen/mlz-no/compare/v1.2.3...v1.3.0
