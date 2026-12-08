@@ -1,7 +1,9 @@
 # mlz.no rebrand: design spec
 
-Status: **approved design, not yet implemented.** This folder describes the
-new mlz.no: what it says, how it looks and how it behaves. The pages in
+Status: **implemented** in 2.0.0 (see the [changelog](../../CHANGELOG.md)).
+Where the site differs from this spec, see
+[Deviations](#11-deviations-from-the-spec). This folder describes the new
+mlz.no: what it says, how it looks and how it behaves. The pages in
 [`mockups/`](mockups/) are the visual reference. Open them in a browser and
 use the bar at the bottom of each one to move between pages.
 
@@ -259,12 +261,12 @@ Update about monthly, and update the Now card on home at the same time.
 
 Content still needed from Martin:
 
-- [ ] A portrait (4:5, natural light)
-- [ ] 2–3 about sentences
-- [ ] Real analytics numbers, the year and the license for the case study
-- [ ] A dashboard screenshot
-- [ ] The Now entries
-- [ ] Confirmation of how analytics counts visitors without cookies (the
+- [x] A portrait (4:5, natural light)
+- [x] 2–3 about sentences
+- [x] Real analytics numbers, the year and the license for the case study
+- [x] A dashboard screenshot
+- [x] The Now entries
+- [x] Confirmation of how analytics counts visitors without cookies (the
       case study mentions a daily rotating hash, which must match the code)
 
 ## 8. Accessibility
@@ -384,3 +386,26 @@ Suggested order, one PR each:
 4. `projects` and `work` collections, `/projects` and `/work/analytics`
 5. `apps` and `now` collections, `/apps` and `/now` with archive
 6. Generated sitemap and `llms.txt`, 404 page, release
+
+## 11. Deviations from the spec
+
+What shipped in 2.0.0 differs from the sections above in these ways. The
+sections themselves are left as they were approved.
+
+- **Selected work** on the home page is a carousel of all the case studies,
+  rotating on its own with a stop button, rather than one feature card and
+  three project rows. On a touch screen a swipe or a tap stops it.
+- **Four case studies** instead of one: domeneshop-mcp, analytics.mlz.no,
+  dotfiles and ip.mlz.no, in the order of `projects.yaml`. A case study
+  without a screenshot can show a replayed assistant session or terminal
+  run in the window frame instead.
+- **hlekkr** is not on the site, and the project list is the six projects in
+  6.3, without a `featured` field.
+- **`/apps`** and the `apps` collection are still deferred (see 3), and so is
+  **`/about`**. About on the home page has a "How I work" list, with each
+  principle linking to the case study that shows it.
+- **The Now card** shows the project in the spotlight with its stage
+  (Prototype, TestFlight, App Store) and two lines under it, from the
+  `card` field of the newest /now entry.
+- **The lede and job title** read "Backend developer and architect", and
+  the facts list has more rows than Based in, Work and Off hours.
