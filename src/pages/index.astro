@@ -5,7 +5,7 @@ import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
 import WorkCarousel from "../components/WorkCarousel.astro";
 import Base from "../layouts/Base.astro";
-import { monthName, nowEntries } from "../lib/now";
+import { monthName, nowEntries, nowRows } from "../lib/now";
 import { site } from "../lib/pages";
 import { projects as allProjects } from "../lib/projects";
 import { person, personId, websiteId } from "../lib/schema";
@@ -25,6 +25,45 @@ const now = {
   })),
   lines,
 };
+
+// The book from the newest /now's Reading section, for the facts in About:
+// "<em>Title</em> by Author", without the comment after it. Falls back to
+// the whole paragraph if it isn't shaped like that, and to nothing if the
+// month has no Reading section.
+const readingBody = nowRows(latestNow)
+  .find(({ label }) => label === "Reading")
+  ?.body.trim()
+  .replace(/^<p>([\s\S]*)<\/p>$/, "$1");
+const reading =
+  readingBody?.match(/^<em>[^<]+<\/em> by [^,.<]+/)?.[0] ?? readingBody;
+
+// The principles in About, each with the case study that shows it.
+const principles = [
+  {
+    title: "Nothing in your browser.",
+    text: "No cookies, no ads, no addresses kept.",
+    project: "analytics",
+    linkText: "analytics.mlz.no",
+  },
+  {
+    title: "Small enough to read.",
+    text: "If one person can’t read all of it, I don’t trust it.",
+    project: "ip-mlz-no",
+    linkText: "110 lines of Go",
+  },
+  {
+    title: "Everything as code.",
+    text: "From the GCP project to the Dock settings on my Mac.",
+    project: "dotfiles",
+    linkText: "dotfiles",
+  },
+  {
+    title: "Every choice has a price.",
+    text: "I write it down next to the decision.",
+    project: "analytics",
+    linkText: "the trade-offs",
+  },
+];
 
 const jsonLd = {
   "@graph": [
@@ -157,48 +196,89 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
           I like the parts of software nobody notices until they break, and I
           like it when <em>they don’t.</em>
         </p>
-        <div>
+        <div class="about-text">
           <p>
-            I’m a backend developer and architect at Storebrand Livsforsikring,
-            working on internal systems the business depends on: keeping old ones
-            running, modernising or replacing them, building new ones, and the
-            DevOps, metrics and monitoring around them.
+            I started out making things move. I studied motion graphics design
+            and 3D animation in Trondheim, and early on started a company doing
+            just that. Then I moved to Australia for an IT degree at Griffith
+            University, and in the final stretch started a second company, taking
+            on development work for clients. I’ve been a developer full-time since
+            2017, and today I’m a backend developer and architect at Storebrand
+            Livsforsikring, working on internal systems the business depends on:
+            keeping old ones running, modernising or replacing them, building new
+            ones, and the DevOps, metrics and monitoring around them.
           </p>
           <p>
-            Outside work I build my own things. Visits to this site are counted
-            by analytics.mlz.no, a cookie-free, self-hostable web analytics tool
-            I wrote and host myself. I’m also building Lyng, an iPhone and Apple
-            Watch app for people who exercise for fun. It’s at v0.1.0 in
-            TestFlight with a handful of features while I test the core before
-            building more.
+            Most of what I build on my own time starts with being annoyed. A
+            “what is my IP” page full of ads. A day lost setting up every new
+            Mac. DNS changes made by hand in a control panel. Each one became a
+            small tool I can read end to end, and an excuse to learn something:
+            GCP and Terraform with ip.mlz.no, SQLite with analytics.mlz.no, and
+            now Swift and watchOS with Lyng.
           </p>
-          <dl class="facts">
-            <div>
-              <dt class="label">Based in</dt>
-              <dd>Oslo, Norway</dd>
-            </div>
-            <div>
-              <dt class="label">Work</dt>
-              <dd>Storebrand Livsforsikring · backend, APIs, infra</dd>
-            </div>
-            <div>
-              <dt class="label">Building</dt>
-              <dd>Lyng (TestFlight)</dd>
-            </div>
-            <div>
-              <dt class="label">Running</dt>
-              <dd>analytics.mlz.no</dd>
-            </div>
-            <div>
-              <dt class="label">Stack</dt>
-              <dd>Java and Kotlin at work · Go, TypeScript and Swift on my own</dd>
-            </div>
-            <div>
-              <dt class="label">Infra</dt>
-              <dd>GCP, Terraform, Docker, GitHub Actions</dd>
-            </div>
-          </dl>
+          <p>
+            Away from the screen, which is less often than it should be, I run,
+            cycle and hike in Marka, the forest around Oslo. That’s where Lyng
+            comes from: my first app, for iPhone and Apple Watch, made for people
+            who train because they enjoy it.
+          </p>
         </div>
+        <div class="about-principles">
+          <h3 class="label principles-title">How I work</h3>
+          <ul class="principles">
+            {
+              principles.map(({ title, text, project, linkText }) => (
+                <li>
+                  <strong>{title}</strong> {text}{" "}
+                  <a
+                    href={`/work/${project}`}
+                    data-mlz-event="about-principle"
+                    data-mlz-event-project={project}
+                  >
+                    {linkText} →
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt class="label">Based in</dt>
+            <dd>Oslo, Norway</dd>
+          </div>
+          <div>
+            <dt class="label">Developer</dt>
+            <dd>Since 2017, after two companies of my own</dd>
+          </div>
+          <div>
+            <dt class="label">Studied</dt>
+            <dd>
+              Motion graphics and 3D animation, Trondheim · ICT, software
+              development major, Griffith University, Australia
+            </dd>
+          </div>
+          <div>
+            <dt class="label">Shipped</dt>
+            <dd>analytics.mlz.no · domeneshop-mcp · ip.mlz.no</dd>
+          </div>
+          <div>
+            <dt class="label">Stack</dt>
+            <dd>Java and Kotlin at work · Go, TypeScript and Swift on my own</dd>
+          </div>
+          <div>
+            <dt class="label">Infra</dt>
+            <dd>GCP, Terraform, Docker, GitHub Actions</dd>
+          </div>
+          {
+            reading && (
+              <div>
+                <dt class="label">Reading</dt>
+                <dd set:html={reading} />
+              </div>
+            )
+          }
+        </dl>
       </div>
     </div>
   </section>
