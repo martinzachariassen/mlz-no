@@ -1,0 +1,182 @@
+---
+// The case studies on the home page, one card each, taking turns (see
+// src/scripts/carousel.js). Every card is in the page, stacked in one grid
+// cell so the carousel is as tall as its tallest card and nothing below it
+// jumps. Only the current card is visible: without JavaScript that stays the
+// first, and the controls stay hidden. The cards are generated from the
+// card* fields in src/content/work/, so a new case study gets one by itself.
+// The visual is the cardImage, else the cardDemo, else the case study's
+// session in a window, replayed each time the card comes round, else its
+// three stats.
+import { Picture } from "astro:assets";
+import { getEntry } from "astro:content";
+import { caseStudies } from "../lib/work";
+import "../styles/window.css";
+import Button from "./Button.astro";
+import IpDemo from "./IpDemo.astro";
+import Pill from "./Pill.astro";
+import Session from "./Session.astro";
+
+const cards = await Promise.all(
+  (await caseStudies()).map(async (entry, i) => ({
+    id: entry.id,
+    data: entry.data,
+    project: (await getEntry(entry.data.project)).data,
+    number: String(i + 1).padStart(2, "0"),
+  })),
+);
+if (!cards.length) throw new Error("src/content/work/ needs a case study");
+
+const points = ["Problem", "Approach", "Outcome"] as const;
+
+// The session already starts with the prompt or command the snippet would
+// repeat, so a card that shows one leaves the snippet out.
+const showsSession = (data: (typeof cards)[number]["data"]) =>
+  !data.cardImage && !data.cardDemo && data.session !== undefined;
+---
+
+<section class="carousel" aria-roledescription="carousel" aria-label="Case studies" data-carousel data-reveal>
+  <div class="carousel-cards" aria-live="polite" data-carousel-cards>
+    {
+      cards.map(({ id, data, project, number }, i) => (
+        <article
+          class:list={["feature", i === 0 && "is-current"]}
+          id={`case-${id}`}
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${cards.length}`}
+          data-card
+        >
+          <div class="feature-text">
+            <Pill>Case study · {number}</Pill>
+            <h3 class="display">
+              {data.title}
+              <em>{data.titleEm}</em>
+            </h3>
+            <p>{data.cardText}</p>
+            <dl class="feature-points">
+              {points.map((point) => (
+                <div>
+                  <dt>{point}</dt>
+                  <dd>{data[`card${point}`]}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="actions">
+              <Button href={`/work/${id}`} label="Read the case study" solid data-mlz-event="carousel-read" data-mlz-event-case={id} />
+              <Button href={project.source ?? project.url} label="Source" />
+            </div>
+          </div>
+          <div class="feature-visual">
+            {data.cardImage ? (
+              <>
+                <Picture
+                  src={data.cardImage}
+                  formats={["avif", "webp"]}
+                  widths={[560, 1120]}
+                  sizes="(max-width: 860px) 90vw, 480px"
+                  alt={data.cardImageAlt ?? ""}
+                  pictureAttributes={{
+                    class: ["feature-shot", data.cardImageDark && "light-only"]
+                      .filter(Boolean)
+                      .join(" "),
+                  }}
+                />
+                {data.cardImageDark && (
+                  <Picture
+                    src={data.cardImageDark}
+                    formats={["avif", "webp"]}
+                    widths={[560, 1120]}
+                    sizes="(max-width: 860px) 90vw, 480px"
+                    alt={data.cardImageAlt ?? ""}
+                    pictureAttributes={{ class: "feature-shot dark-only" }}
+                  />
+                )}
+              </>
+            ) : data.cardDemo === "ip" ? (
+              <IpDemo />
+            ) : showsSession(data) ? (
+              <figure
+                class="feature-shot feature-window"
+                aria-label={`Example session with ${data.title}${data.titleEm}: ${data.sessionPrompt}`}
+              >
+                <div class="shot-bar" aria-hidden="true">
+                  <span class="shot-lights">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span class="label">
+                    {data.title}
+                    {data.titleEm}
+                  </span>
+                </div>
+                <Session
+                  prompt={data.sessionPrompt ?? ""}
+                  calls={data.session ?? []}
+                  done={data.sessionDone ?? ""}
+                />
+              </figure>
+            ) : (
+              <dl class="feature-stats">
+                {data.stats.map(({ value, label }) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {data.cardSnippet && !showsSession(data) && (
+              <code class="snippet" aria-hidden="true">
+                {data.cardSnippet}
+                {data.cardSnippetNote && (
+                  <>
+                    {" "}
+                    <b>{`// ${data.cardSnippetNote}`}</b>
+                  </>
+                )}
+              </code>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    cards.length > 1 && (
+      <div class="carousel-controls" data-carousel-controls hidden>
+        <button
+          type="button"
+          class="carousel-toggle"
+          data-carousel-toggle
+          data-mlz-event="carousel-toggle"
+        >
+          <span class="carousel-icon" aria-hidden="true" />
+          <span class="sr-only" data-carousel-toggle-label>
+            Stop showing the case studies in turn
+          </span>
+        </button>
+        <ol class="carousel-picker" aria-label="Choose a case study">
+          {cards.map(({ id, project, number }, i) => (
+            <li>
+              <button
+                type="button"
+                class="carousel-pick"
+                aria-controls={`case-${id}`}
+                aria-current={i === 0 ? "true" : undefined}
+                data-carousel-pick
+                data-mlz-event="carousel-select"
+                data-mlz-event-case={id}
+              >
+                <span class="carousel-num">{number}</span>
+                <span class="carousel-name">{project.name}</span>
+                <span class="carousel-bar" aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+</section>

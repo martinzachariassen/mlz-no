@@ -1,0 +1,48 @@
+.footer {
+  padding-top: 28px;
+  padding-bottom: max(56px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  font: 12px / 1.7 var(--font-mono);
+  color: var(--fg-muted);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-sitemap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A middle dot between the links, drawn rather than typed, so a screen
+   reader reads a list of links and not "dot" between each. */
+.footer-sitemap li + li::before {
+  content: "·";
+  margin-right: 0.6em;
+}
+
+.footer a {
+  color: var(--fg-secondary);
+  transition: color 0.2s var(--ease);
+}
+
+.footer a:hover {
+  color: var(--accent);
+}
+
+.footer-copy,
+.footer-colophon {
+  margin: 0;
+}
+
+.footer-colophon {
+  max-width: 60ch;
+}

@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>C — Terminal · mlz.no proposal</title><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<style>
+body{background:var(--bg)}
+.stage{min-height:100vh;display:grid;place-items:center;padding:60px 16px;background:radial-gradient(900px 500px at 20% 0,color-mix(in oklch,var(--accent) 22%,transparent),transparent),radial-gradient(700px 400px at 100% 100%,color-mix(in oklch,var(--glitch-2) 12%,transparent),transparent)}
+.win{width:min(980px,100%);border:1.5px solid var(--fg);border-radius:8px;background:color-mix(in oklch,var(--bg) 92%,var(--fg));box-shadow:10px 10px 0 var(--accent-deep);overflow:hidden}
+.top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--fg-muted)}
+.top i{width:11px;height:11px;border-radius:50%;background:var(--border)}.top span{margin:0 auto}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tabs button{background:none;border:0;border-right:1px solid var(--border);padding:10px 18px;font:inherit;font-size:12px;letter-spacing:.1em;color:var(--fg-muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--fg);background:var(--bg);box-shadow:inset 0 -2px var(--accent-deep)}
+.pane{padding:28px clamp(18px,4vw,40px);min-height:520px}
+.pane[hidden]{display:none}
+.p{color:var(--accent-deep);font-weight:700}.mut{color:var(--fg-muted)}
+.line{margin:0 0 6px;white-space:pre-wrap}
+h1{font-size:clamp(44px,8vw,96px);margin:18px 0}
+.out{margin:14px 0 26px;padding-left:16px;border-left:2px solid var(--border);color:var(--fg-secondary)}
+table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font-weight:400;color:var(--fg-muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+tr.row{cursor:pointer}@media(hover:hover){tr.row:hover td{background:color-mix(in oklch,var(--accent) 14%,transparent)}}
+.ok{color:#2f9e5b}.wip{color:var(--glitch-2)}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--accent-deep);vertical-align:-3px;animation:pulse 1s steps(1) infinite}
+.type{overflow:hidden;white-space:nowrap;display:inline-block;max-width:0;animation:typing 1.4s steps(28) .3s forwards;vertical-align:bottom}
+@keyframes typing{to{max-width:30ch}}
+.road{display:grid;gap:14px}.road .it{border:1px dashed var(--border);padding:14px 16px;border-radius:var(--radius)}.road b{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:26px}
+input.cmd{background:transparent;border:0;border-top:1px solid var(--border);width:100%;padding:14px 20px;font:inherit;color:var(--fg);outline:none}
+.hint{padding:0 20px 14px;font-size:11px;color:var(--fg-muted)}
+</style></head><body>
+<div class="stage"><div class="win">
+ <div class="top"><i></i><i></i><i></i><span>martin@mlz.no — zsh</span><button class="tt" aria-label="Toggle theme" style="width:26px;height:26px">◐</button></div>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="whoami">whoami</button><button role="tab" aria-selected="false" data-t="projects">ls projects/</button><button role="tab" aria-selected="false" data-t="apps">apps --roadmap</button><button role="tab" aria-selected="false" data-t="contact">contact</button></div>
+
+ <section class="pane" id="whoami">
+  <p class="line"><span class="p">➜</span> <span class="type">whoami --verbose</span></p>
+  <h1 class="display">Martin<br>Zachariassen<span style="color:var(--accent-deep)">.</span></h1>
+  <div class="out">
+   <p class="line">role      Senior Software Developer</p><p class="line">location  Oslo, Norway (59°N 10°E)</p><p class="line">focus     backend · APIs · data pipelines · infra</p><p class="line">values    privacy-first · self-hostable · reproducible</p><p class="line">now       building my first apps</p></div>
+  <p class="line mut"># [Draft] 2–3 personal sentences go here. Who you are beyond the job title.</p>
+  <p class="line"><span class="p">➜</span> <span class="caret"></span></p>
+ </section>
+
+ <section class="pane" id="projects" hidden>
+  <p class="line"><span class="p">➜</span> ls -la projects/ <span class="mut">   (click a row — or filter below)</span></p>
+  <div style="margin:14px 0;display:flex;gap:8px;flex-wrap:wrap" id="filters"><button class="btn" data-f="all" style="padding:4px 10px">all</button><button class="btn" data-f="go" style="padding:4px 10px">go</button><button class="btn" data-f="ts" style="padding:4px 10px">typescript</button><button class="btn" data-f="kt" style="padding:4px 10px">kotlin</button><button class="btn" data-f="other" style="padding:4px 10px">other</button></div>
+  <table><thead><tr><th>name</th><th>what</th><th>stack</th><th>status</th></tr></thead><tbody id="rows">
+   <tr class="row" data-k="go ts"><td>analytics-mlz-no</td><td>Cookie-free web analytics. One binary, one SQLite file.</td><td>Go · React</td><td class="ok">● live</td></tr>
+   <tr class="row" data-k="kt"><td>hlekkr</td><td>Privacy-first URL shortener.</td><td>Kotlin · Ktor</td><td class="ok">● open source</td></tr>
+   <tr class="row" data-k="ts"><td>domeneshop-mcp</td><td>MCP server for domains &amp; DNS.</td><td>TypeScript</td><td class="ok">● brew install</td></tr>
+   <tr class="row" data-k="ts"><td>mlz-design</td><td>Design system, React + Tailwind v4.</td><td>TypeScript</td><td class="ok">● published</td></tr>
+   <tr class="row" data-k="go"><td>ip-mlz-no</td><td>"What is my IP". Cloud Run.</td><td>Go</td><td class="ok">● live</td></tr>
+   <tr class="row" data-k="other"><td>MLZ_UI</td><td>WoW addon: one-click clean UI.</td><td>Lua</td><td class="ok">● open source</td></tr>
+   <tr class="row" data-k="other"><td>dotfiles</td><td>Fresh Mac → workstation in one command.</td><td>Shell</td><td class="ok">● open source</td></tr>
+   <tr class="row" data-k="other"><td>nvim-config</td><td>LazyVim, duct tape, questionable plugins.</td><td>Lua</td><td class="ok">● open source</td></tr>
+  </tbody></table>
+ </section>
+
+ <section class="pane" id="apps" hidden>
+  <p class="line"><span class="p">➜</span> apps --roadmap</p>
+  <div class="road" style="margin-top:18px">
+   <div class="it"><span class="wip">◐ building</span> <b>App One</b><br><span class="mut">Working title · [one-line pitch] · target: beta 2027</span></div>
+   <div class="it"><span class="mut">○ designing</span> <b>App Two</b><br><span class="mut">Working title · [one-line pitch]</span></div>
+   <div class="it"><span class="mut">○ idea</span> <b>App Three</b><br><span class="mut">Working title · [one-line pitch]</span></div>
+  </div>
+  <p class="line mut" style="margin-top:22px"># Idea: each app gets /apps/&lt;name&gt; with changelog + waitlist.</p>
+ </section>
+
+ <section class="pane" id="contact" hidden>
+  <p class="line"><span class="p">➜</span> cat contact.txt</p>
+  <h1 class="display">Let's talk<span style="color:var(--accent-deep)">.</span></h1>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mailto:hi@mlz.no">hi@mlz.no</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div>
+ </section>
+ <input class="cmd" id="cmd" placeholder="type: whoami · projects · apps · contact · theme   ↵" autocomplete="off" aria-label="Command">
+ <div class="hint">Tip: it's a real prompt. Easter eggs welcome.</div>
+</div></div>
+<a class="back" href="index.html">← all proposals</a>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function go(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!==t)}
+tabs.forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.getElementById('filters').onclick=e=>{const f=e.target.dataset.f;if(!f)return;document.querySelectorAll('#rows tr').forEach(r=>r.hidden=f!=='all'&&!r.dataset.k.split(' ').includes(f))};
+document.getElementById('cmd').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=e.target.value.trim().toLowerCase();e.target.value='';
+ if(v==='theme')document.querySelector('.tt').click();else if(['whoami','projects','apps','contact'].includes(v))go(v);else if(v==='sudo')alert('nice try');});
+</script></body></html>

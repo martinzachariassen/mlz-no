@@ -1,0 +1,64 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* 44px tall: the touch minimum, which the mockup's 11px padding just
+     misses at a 12px label. */
+  min-height: 44px;
+  padding: 11px 16px;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  font: 500 12px / 1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.btn-solid {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* letter-spacing also trails the last character, which left the label off
+   the button's centre; the glyph at the end gives that space back. */
+.btn > :last-child {
+  margin-right: -0.12em;
+}
+
+/* The lift is gated to devices that can really hover: on touch, :hover
+   sticks after a tap and left the button floating. Keyboard focus gets the
+   same state everywhere. */
+.btn:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--accent);
+  }
+}
+
+/* Pressed: the button drops back onto its shadow and a pixel past it. Short
+   so it reads as a click, not an animation. */
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--accent);
+  transition-duration: 0.08s;
+}

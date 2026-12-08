@@ -1,0 +1,24 @@
+---
+// ip.mlz.no in miniature, for its card in the carousel on the home page: the
+// address in large type, the hint under it and the signature at the bottom.
+// Each time the card comes round, the address scrambles into place the way
+// ip.mlz.no shows yours once it has found it (src/scripts/ip-demo.js).
+// Without JavaScript, or with reduced motion, it simply stands there. The
+// address is from the range kept for documentation, as on the case study's
+// screenshot.
+import "../styles/ip-demo.css";
+
+const address = "203.0.113.42";
+---
+
+<div
+  class="feature-shot ip-demo"
+  role="img"
+  aria-label={`ip.mlz.no showing the address ${address} in large type.`}
+>
+  <span class="ip-demo-address" data-ip-demo>{address}</span>
+  <span class="ip-demo-hint">press C to copy plain · R for CIDR</span>
+  <span class="ip-demo-sig">mlz.no</span>
+</div>
+
+<script src="../scripts/ip-demo.js"></script>

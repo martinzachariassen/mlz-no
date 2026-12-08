@@ -96,14 +96,23 @@ for (const theme of THEMES) {
     });
 }
 
+// Text sits on the page and on raised surfaces, so it must pass on both.
+const SURFACES = ["bg", "card"];
+
 for (const theme of THEMES) {
-  const bg = colors[theme].find((c) => c.name === "bg");
-  for (const c of colors[theme]) {
-    c.contrast = contrast(c.hex, bg.hex);
-    if (c.text && c.contrast < AA) {
-      errors.push(
-        `color.${theme}.${c.name}: ${c.contrast.toFixed(2)}:1 against bg, text roles need ≥ ${AA}:1`,
-      );
+  for (const surface of SURFACES) {
+    const under = colors[theme].find((c) => c.name === surface);
+    if (!under) {
+      errors.push(`color.${theme}.${surface} is missing`);
+      continue;
+    }
+    for (const c of colors[theme]) {
+      c.contrast = { ...c.contrast, [surface]: contrast(c.hex, under.hex) };
+      if (c.text && c.contrast[surface] < AA) {
+        errors.push(
+          `color.${theme}.${c.name}: ${c.contrast[surface].toFixed(2)}:1 against ${surface}, text roles need ≥ ${AA}:1`,
+        );
+      }
     }
   }
 }
@@ -251,35 +260,6 @@ function biomeFormat(text, file) {
   return proc.stdout.toString();
 }
 
-// --- Logo SVGs ----------------------------------------------------------------
-
-// The M is a real cut-out (evenodd), so the mark works on any background.
-const MARK_PATH =
-  "M7 1h18a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6Z" +
-  "M7 25V7h4.5L16 18.5 20.5 7H25v18Z";
-const fg = (theme) => colors[theme].find((c) => c.name === "fg").hex;
-
-const svg = (fill, style = "") =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <!-- GENERATED from tokens.json by scripts/brand.js — do not edit by hand. -->
-  <title>mlz</title>${style}
-  <path fill="${fill}" fill-rule="evenodd" d="${MARK_PATH}"/>
-</svg>
-`;
-
-const logos = {
-  // Follows the viewer's colour scheme (works in <img> and as a favicon).
-  "logo/mark.svg": svg(
-    fg("light"),
-    `
-  <style>@media (prefers-color-scheme: dark) { path { fill: ${fg("dark")}; } }</style>`,
-  ),
-  // Dark mark, for light backgrounds.
-  "logo/mark-dark.svg": svg(fg("light")),
-  // Light mark, for dark backgrounds.
-  "logo/mark-light.svg": svg(fg("dark")),
-};
-
 // --- JSON ---------------------------------------------------------------------
 
 // Like JSON.stringify(v, null, 2), but keeps short arrays/objects on one line.
@@ -322,7 +302,7 @@ const logoFiles = (() => {
             ? []
             : [relative(BRAND, join(d, e.name))],
       );
-  return [...new Set([...walk(dir), ...Object.keys(logos)])].sort();
+  return walk(dir).sort();
 })();
 
 const manifest = {
@@ -365,15 +345,18 @@ const manifest = {
 // --- BRAND.md colour table ------------------------------------------------------
 
 const cell = (c) => `\`${c.hex}\` · \`${oklch(c.components)}\``;
-const ratio = (c) => (c.name === "bg" ? "—" : `${c.contrast.toFixed(1)}:1`);
+const ratio = (c, surface) =>
+  SURFACES.includes(c.name) ? "—" : `${c.contrast[surface].toFixed(1)}:1`;
+const ratios = (light, dark, surface) =>
+  `${ratio(light, surface)} / ${ratio(dark, surface)}`;
 
 const table = [
-  "| Token | Light | Dark | Contrast on bg (light / dark) | Use |",
-  "| --- | --- | --- | --- | --- |",
+  "| Token | Light | Dark | Contrast on bg (light / dark) | On card | Use |",
+  "| --- | --- | --- | --- | --- | --- |",
   ...colors.light.map((light, i) => {
     const dark = colors.dark[i];
     const aa = light.text ? " (text, ≥ 4.5 enforced)" : "";
-    return `| \`--${light.name}\` | ${cell(light)} | ${cell(dark)} | ${ratio(light)} / ${ratio(dark)}${aa} | ${light.description} |`;
+    return `| \`--${light.name}\` | ${cell(light)} | ${cell(dark)} | ${ratios(light, dark, "bg")}${aa} | ${ratios(light, dark, "card")} | ${light.description} |`;
   }),
 ].join("\n");
 
@@ -398,7 +381,6 @@ const outputs = {
   "tailwind.css": biomeFormat(tailwindCss, path("tailwind.css")),
   "brand.json": `${pretty(manifest)}\n`,
   "BRAND.md": await withTable(path("BRAND.md")),
-  ...logos,
 };
 
 const stale = [];

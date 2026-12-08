@@ -1,0 +1,76 @@
+/* /now and its archive, from docs/rebrand/mockups/now.html. */
+.page-head .crumb .dot {
+  margin-inline: 4px 2px;
+}
+
+.now-rows {
+  margin: 0 0 72px;
+}
+
+.now-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 640px);
+  gap: 0 clamp(24px, 5vw, 64px);
+  padding-block: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.now-row dt {
+  padding-top: 4px;
+}
+
+.now-row dd {
+  margin: 0;
+}
+
+.now-row p {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 17px;
+}
+
+.now-row p + p {
+  margin-top: 12px;
+}
+
+.now-row strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .now-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.now-archive {
+  padding-bottom: 88px;
+}
+
+.now-archive h2 {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+
+.now-archive ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--fg);
+}
+
+.now-archive a {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-secondary);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.now-archive a:hover {
+  color: var(--accent);
+}

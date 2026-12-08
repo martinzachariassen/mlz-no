@@ -1,8 +1,8 @@
 <!doctype html>
-<!-- Source for public/assets/social/og.png (1200×630). Not deployed — it
-     lives outside public/. Uses the brand tokens and fonts
-     (public/brand/tokens.css, light theme), so regenerate it when those
-     change. See README → "Social card". -->
+<!-- Source for the cards in public/assets/social/ (1200×630), rendered by
+     scripts/og.js. Not deployed — it lives outside public/. Uses the brand
+     tokens and fonts (public/brand/tokens.css, light theme), so regenerate
+     them when those change. See README → "Regenerate the social cards". -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -50,7 +50,7 @@
       }
 
       .accent {
-        color: var(--accent-deep);
+        color: var(--accent);
       }
 
       main {
@@ -69,6 +69,19 @@
         font-variation-settings: "opsz" 72;
         font-size: 128px;
         line-height: 0.96;
+      }
+
+      /* A page card: the page's own h1, set like .display on the site. */
+      h1.page {
+        font-style: normal;
+        font-weight: 400;
+        letter-spacing: -0.022em;
+        text-wrap: balance;
+      }
+
+      h1.page em {
+        font-style: italic;
+        color: var(--accent);
       }
 
       .eyebrow {
@@ -111,14 +124,55 @@
       <main>
         <h1>Martin<br />Zachariassen</h1>
         <p class="eyebrow">
-          Senior Software Developer<span class="accent">/</span>Oslo, Norway
+          Backend developer &amp; architect<span class="accent">/</span>Oslo, Norway
         </p>
       </main>
 
       <footer>
         <span>mlz.no</span>
-        <span>59°N · 10°E</span>
+        <span>59.9°N · 10.7°E</span>
       </footer>
     </div>
+
+    <!-- Without a query this is the home card. scripts/og.js renders the page
+         cards with ?title=…&em=…&eyebrow=A / B&path=/work/x. -->
+    <script>
+      const query = new URLSearchParams(location.search);
+      if (query.has("title")) {
+        const h1 = document.querySelector("h1");
+        h1.className = "page";
+        h1.replaceChildren(query.get("title"));
+        if (query.get("em")) {
+          const em = document.createElement("em");
+          em.textContent = query.get("em");
+          h1.append(em);
+        }
+
+        const eyebrow = document.querySelector(".eyebrow");
+        eyebrow.replaceChildren();
+        (query.get("eyebrow") ?? "").split(" / ").forEach((part, i) => {
+          if (i > 0) {
+            const slash = document.createElement("span");
+            slash.className = "accent";
+            slash.textContent = "/";
+            eyebrow.append(slash);
+          }
+          eyebrow.append(part);
+        });
+
+        document.querySelector("footer span").textContent =
+          `mlz.no${query.get("path") ?? ""}`;
+
+        // Shrink a long title until it fits on two lines.
+        document.fonts.ready.then(() => {
+          let size = 128;
+          h1.style.fontSize = `${size}px`;
+          while (h1.offsetHeight > size * 0.96 * 2 + 1 && size > 64) {
+            size -= 4;
+            h1.style.fontSize = `${size}px`;
+          }
+        });
+      }
+    </script>
   </body>
 </html>

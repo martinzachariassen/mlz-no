@@ -1,10 +1,10 @@
 {
   "$comment": "GENERATED from tokens.json by scripts/brand.js — do not edit by hand.",
   "name": "mlz",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "guide": "https://mlz.no/brand/BRAND.md",
   "live": "https://mlz.no/brand/",
-  "pinned": "https://cdn.jsdelivr.net/gh/martinzachariassen/mlz-no@brand-v1.0.0/public/brand/",
+  "pinned": "https://cdn.jsdelivr.net/gh/martinzachariassen/mlz-no@brand-v2.0.0/public/brand/",
   "tokens": {
     "json": "https://mlz.no/brand/tokens.json",
     "css": "https://mlz.no/brand/tokens.css",
@@ -12,45 +12,60 @@
   },
   "colors": {
     "light": {
-      "bg": "#ebeff2",
-      "fg": "#101214",
-      "fg-secondary": "#3b3d40",
-      "fg-muted": "#5c6166",
-      "border": "#caced3",
-      "accent": "#968dfd",
-      "accent-deep": "#4d4691",
+      "bg": "#f4f2ee",
+      "fg": "#14130f",
+      "fg-secondary": "#44413a",
+      "fg-muted": "#6b675d",
+      "border": "#d9d5cb",
+      "card": "#faf8f4",
+      "tint": "#e4e0f7",
+      "accent": "#4d4691",
       "glitch-2": "#c94c18"
     },
     "dark": {
-      "bg": "#151619",
-      "fg": "#e9ebef",
-      "fg-secondary": "#b5b7bb",
-      "fg-muted": "#8f9299",
-      "border": "#2e3034",
-      "accent": "#968dfd",
-      "accent-deep": "#a29aff",
+      "bg": "#121214",
+      "fg": "#eceae4",
+      "fg-secondary": "#b9b6ad",
+      "fg-muted": "#8d8a82",
+      "border": "#2c2c30",
+      "card": "#18181b",
+      "tint": "#25223f",
+      "accent": "#a29aff",
       "glitch-2": "#ec6d3d"
     }
   },
   "fonts": {
     "display": {
-      "family": "Newsreader",
-      "stack": "\"Newsreader\", Georgia, \"Times New Roman\", serif",
-      "files": ["https://mlz.no/brand/fonts/newsreader-italic-variable.woff2"]
+      "family": "Instrument Serif",
+      "stack": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+      "files": [
+        "https://mlz.no/brand/fonts/instrument-serif-400.woff2",
+        "https://mlz.no/brand/fonts/instrument-serif-italic-400.woff2"
+      ]
+    },
+    "sans": {
+      "family": "Geist",
+      "stack": "\"Geist\", system-ui, \"Helvetica Neue\", Arial, sans-serif",
+      "files": ["https://mlz.no/brand/fonts/geist-variable.woff2"]
     },
     "mono": {
-      "family": "IBM Plex Mono",
-      "stack": "\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
-      "files": [
-        "https://mlz.no/brand/fonts/ibm-plex-mono-400.woff2",
-        "https://mlz.no/brand/fonts/ibm-plex-mono-700.woff2"
-      ]
+      "family": "Geist Mono",
+      "stack": "\"Geist Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+      "files": ["https://mlz.no/brand/fonts/geist-mono-variable.woff2"]
     }
   },
   "logo": {
-    "mark-dark": "https://mlz.no/brand/logo/mark-dark.svg",
-    "mark-light": "https://mlz.no/brand/logo/mark-light.svg",
-    "mark": "https://mlz.no/brand/logo/mark.svg",
+    "crown-icon-dark": "https://mlz.no/brand/logo/crown-icon-dark.svg",
+    "crown-icon-light": "https://mlz.no/brand/logo/crown-icon-light.svg",
+    "crown-icon-mono-dark": "https://mlz.no/brand/logo/crown-icon-mono-dark.svg",
+    "crown-icon-mono-light": "https://mlz.no/brand/logo/crown-icon-mono-light.svg",
+    "crown-icon-social-dark": "https://mlz.no/brand/logo/crown-icon-social-dark.svg",
+    "crown-icon-social-light": "https://mlz.no/brand/logo/crown-icon-social-light.svg",
+    "crown-lockup-horizontal-dark": "https://mlz.no/brand/logo/crown-lockup-horizontal-dark.svg",
+    "crown-lockup-horizontal-light": "https://mlz.no/brand/logo/crown-lockup-horizontal-light.svg",
+    "crown-mark-accent": "https://mlz.no/brand/logo/crown-mark-accent.svg",
+    "crown-mark-dark": "https://mlz.no/brand/logo/crown-mark-dark.svg",
+    "crown-mark-light": "https://mlz.no/brand/logo/crown-mark-light.svg",
     "png/lockup-dark@2x": "https://mlz.no/brand/logo/png/lockup-dark@2x.png",
     "png/lockup-light@2x": "https://mlz.no/brand/logo/png/lockup-light@2x.png",
     "png/mark-dark-1024": "https://mlz.no/brand/logo/png/mark-dark-1024.png",

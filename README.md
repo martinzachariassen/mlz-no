@@ -2,7 +2,7 @@
   <a href="https://mlz.no">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png" />
-      <img src=".github/assets/banner-light.png" alt="The mlz.no homepage: the mlz. logo and a theme toggle in the top bar, &quot;Martin Zachariassen&quot; in large italic serif type, the line &quot;Senior Software Developer / Oslo, Norway&quot; beneath it, a short intro about building backend systems, GitHub, LinkedIn and Email buttons, and a footer with the copyright and the coordinates 59°N · 10°E" width="100%" />
+      <img src=".github/assets/banner-light.png" alt="The mlz.no home page: the mlz. logo, the links Work, Now and Contact, the Oslo time and a theme toggle in the top bar. Under the question &quot;Who is Martin Zachariassen?&quot; the heading &quot;I build software that looks after itself.&quot; in large serif type, a short intro, and buttons for email, GitHub and LinkedIn. On the right, a portrait and the Now card, with the app Lyng in TestFlight." width="100%" />
     </picture>
   </a>
 </p>
@@ -14,8 +14,10 @@
 </p>
 
 **The source for [mlz.no](https://mlz.no), Martin Zachariassen's personal
-homepage.** One static page, no build step, no server: what is committed in
-`public/` is exactly what Firebase Hosting serves.
+homepage.** A small static site: the home page, a project list, case
+studies and a monthly /now page, built with [Astro](https://astro.build) into
+plain HTML and CSS, with no server and no client-side framework. Firebase
+Hosting serves the build output in `dist/`.
 
 Because nothing runs per request, all hardening (CSP, HSTS, cache-control)
 lives in [`firebase.json`](firebase.json) instead of code, and a script boots
@@ -23,9 +25,9 @@ the Hosting emulator to prove it actually takes effect.
 
 ## Getting started
 
-**1. Install the tools.** Bun, Node (the active LTS, which the Firebase CLI
-runs on) and Terraform are pinned in [`mise.toml`](mise.toml), so one command
-sets up all three:
+**1. Install the tools.** Bun, Node (the active LTS, which Astro and the
+Firebase CLI run on) and Terraform are pinned in [`mise.toml`](mise.toml), so
+one command sets up all three:
 
 ```sh
 mise install
@@ -39,28 +41,35 @@ nothing else to install. This also wires up a pre-commit hook that runs
 bun install
 ```
 
-**3. Run it.** Start the Hosting emulator and open
-[http://127.0.0.1:5050](http://127.0.0.1:5050):
+**3. Run it.** Start the Astro dev server and open
+[http://localhost:4321](http://localhost:4321):
 
 ```sh
 bun run dev
 ```
 
+The dev server sends none of the production headers. To see the built site
+with them, run `mise run serve` (a build, then the Hosting emulator on
+[http://127.0.0.1:5050](http://127.0.0.1:5050)).
+
 > [!TIP]
 > `mise run` lists the shortcuts; `mise run check` runs everything CI runs
 > for the site, and `mise run infra:check` does the same for `infra/`.
 >
-> Changed `firebase.json` or `public/404.html`? Run `./scripts/verify.sh`
-> before you push. It is the same quality gate CI and the deploy job run.
+> Changed `firebase.json`, `astro.config.ts` or `src/pages/404.astro`? Run
+> `mise run verify` before you push. It builds the site and runs the same
+> quality gate CI and the deploy job run.
 
 ## What's in it
 
 | | |
 | --- | --- |
-| **No build step** | Plain HTML, CSS and scripts. What is in `public/` is what is served. |
+| **Static output** | Astro builds plain HTML, CSS and small scripts. Nothing is inlined, so the strict CSP holds. |
+| **Content as files** | Projects, case studies and the monthly /now entries are YAML and Markdown in `src/content/`, checked against a schema, so a missing field fails the build. |
+| **Cookie-free analytics** | Page views and clicks go to [analytics.mlz.no](https://analytics.mlz.no), served from `t.mlz.no`. No cookies, no stored IP addresses. |
 | **Light and dark themes** | Follows the system setting, with a toggle that remembers your choice. The saved theme is applied before first paint, so there is no flash. |
 | **A design system** | Colours, fonts and the logo come from tokens in [`public/brand/`](public/brand/BRAND.md), published under `/brand/` for other sites to reuse. |
-| **Verified headers** | [`scripts/verify.sh`](scripts/verify.sh) checks that the security headers, cache policy, `/brand/` CORS and custom 404 work in practice. |
+| **Verified headers** | [`scripts/verify.sh`](scripts/verify.sh) checks that the security headers, cache policy, clean URLs, `/brand/` CORS and custom 404 work in practice, and that the build inlined nothing. |
 | **Keyless deploys** | Every PR gets a preview, every push to `main` goes to production, and GitHub logs in to Google Cloud with Workload Identity Federation. |
 | **Infrastructure as code** | The GCP project, Hosting, the custom domain and the repo settings are Terraform in [`infra/`](infra/README.md). |
 
@@ -68,10 +77,13 @@ bun run dev
 
 | Command | Does |
 | --- | --- |
-| `bun run dev` | Hosting emulator on http://127.0.0.1:5050 |
+| `bun run dev` | Astro dev server with live reload on http://localhost:4321 |
+| `bun run build` | Builds the site into `dist/` |
+| `bun run check` | `astro check`: type-checks `.astro` and `.ts` files |
+| `bun run serve` | Hosting emulator serving `dist/` on http://127.0.0.1:5050 |
 | `bun run lint` | `biome ci .`, the same check as the pre-commit hook and CI |
 | `bun run format` | `biome check --write .` |
-| `./scripts/verify.sh` | Boots the emulator and asserts headers, cache policy, CORS and the 404 |
+| `./scripts/verify.sh` | Boots the emulator on `dist/` and asserts headers, cache policy, clean URLs, CORS, the 404 and no inlining |
 | `bun run brand` | Regenerates everything derived from `public/brand/tokens.json` |
 | `bun run brand:check` | Fails if the generated brand files have drifted (run in CI) |
 | `bun run brand:png` | Re-renders the logo PNGs (macOS + Chrome) |
@@ -79,27 +91,75 @@ bun run dev
 ## How it works
 
 ```
-Browser ──► Firebase Hosting ──► static files from public/
-                 │
-                 └─ headers, cache policy, redirects, 404 ◄── firebase.json
+src/ + public/ ──► astro build ──► dist/ ──► Firebase Hosting ──► Browser
+                                                  │
+              headers, cache policy, redirects ◄──┴── firebase.json
 ```
 
-- `public/index.html` is the page. Its styles are split by section in
-  `public/css/` (base, topbar, hero, buttons, toast, footer, motion).
-- Small scripts in `public/js/` add the theme toggle, the glitch effect on the
-  wordmark and footer (off for reduced motion), the footer year, and the Email
-  button, which copies the address and confirms it in a toast.
-  `public/theme-init.js` runs first and applies the saved theme before first
-  paint.
-- `index.html` links `public/brand/tokens.css` directly, so the site uses the
-  same tokens it publishes.
-- Every page is a real `.html` file at a fixed path. Anything else gets
-  `public/404.html` as an actual 404.
+- The pages are in `src/pages/`: the home page (`index.astro`), `/projects`,
+  one case study per file in `src/content/work/` (all rendered by
+  `work/[slug].astro`), `/now` with an archive page per month
+  (`now/[month].astro`), and the 404. Every page renders through
+  `src/layouts/Base.astro`, which brings the top bar, the footer, the meta
+  tags and the analytics script.
+- The content lives in `src/content/` (schemas in `src/content.config.ts`),
+  and `src/lib/` reads it for the pages: the order of the projects, the
+  newest /now entry, the page list for `sitemap.xml` and `llms.txt`, and the
+  JSON-LD.
+- Styles are split by part in `src/styles/`, and Astro bundles them into
+  hashed files under `/_astro/`, cached as immutable. Images in `src/assets/`
+  are resized and converted to AVIF and WebP at build time.
+- Small scripts in `src/scripts/` add the theme toggle, the case study
+  carousel, the project filters, sections fading in on scroll, the Oslo
+  clock, and the Email button, which copies the address and confirms it in a
+  toast. All motion is off with reduced motion. `public/theme-init.js` stays
+  unbundled and runs first, so the saved theme is applied before first paint.
+- The layout links `/brand/tokens.css` directly, so the site uses the same
+  tokens it publishes.
+- Every page is built to its own `.html` file and served without the
+  extension (`/now.html` and `/now/` redirect to `/now`). Anything else gets
+  `src/pages/404.astro` as an actual 404.
 
 > [!WARNING]
 > The `headers` list in `firebase.json` is **last-match-wins**. Reordering it
 > can silently drop a rule, which is why `verify.sh` tests the served
 > responses rather than the config.
+
+## Content
+
+Everything that changes from month to month is a file in `src/content/`. The
+schemas in [`src/content.config.ts`](src/content.config.ts) say which fields
+each one needs, and the build fails if one is missing or misspelt.
+
+<details>
+<summary><strong>Add a case study</strong></summary>
+
+1. In `src/content/projects.yaml`, give the project `caseStudy: true`. Its
+   place in the file is its place on `/projects` and in the carousel on the
+   home page. If `url` is the live site, add the repository as `source`.
+2. Add `src/content/work/<id>.md`, named after the project's `id`. Copy the
+   frontmatter from an existing case study and fill it in. The body has
+   exactly three `##` sections: Problem, Approach and Outcome.
+3. Put a screenshot or card image, if there is one, in `src/assets/work/`
+   and point to it from the frontmatter, with alt text.
+4. Run `bun run og` for its social card, then `mise run verify`. The page,
+   the sitemap and `llms.txt` pick it up by themselves.
+
+</details>
+
+<details>
+<summary><strong>Update /now each month</strong></summary>
+
+1. Add `src/content/now/YYYY-MM.md`, starting from last month's file. The
+   newest file is `/now`; the one before it becomes `/now/YYYY-MM` in the
+   archive without any other change.
+2. Set `updated` to today's date, and update `card`, which is the Now card
+   on the home page: the project in the spotlight with its `stage`, and two
+   short lines under it.
+3. The body is one `##` section per row (Building, Work, Reading, …). The
+   book under Reading also shows up in the facts in About on the home page.
+
+</details>
 
 ## Design tokens
 
@@ -118,19 +178,16 @@ in `BRAND.md` are generated and committed. Don't edit them by hand; CI runs
 > bump (`brand-vX.Y.Z`, see [`BRAND.md`](public/brand/BRAND.md)).
 
 <details>
-<summary><strong>Regenerate the social card</strong></summary>
+<summary><strong>Regenerate the social cards</strong></summary>
 
-`public/assets/social/og.png` (the 1200×630 Open Graph image) is rendered from
+The 1200×630 Open Graph images in `public/assets/social/` are rendered from
 [`tools/og/og.html`](tools/og/og.html) using the site's tokens and fonts (light
-theme). Regenerate it whenever those change:
+theme): `og.png` for the home page, and one card for Work, Now and each case
+study. Regenerate them when the design changes or a case study is added
+(`verify.sh` fails if a page points at a card that doesn't exist):
 
 ```sh
-python3 -m http.server 8765 --bind 127.0.0.1 &   # serve the repo root
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
-  --hide-scrollbars --window-size=1200,630 --force-device-scale-factor=1 \
-  --virtual-time-budget=4000 --screenshot=public/assets/social/og.png \
-  http://127.0.0.1:8765/tools/og/og.html
-kill %1
+bun run og   # headless Chrome; set CHROME if it isn't in /Applications
 ```
 
 </details>
@@ -143,10 +200,11 @@ theme, kept in `.github/assets/` so it is not deployed. Retake it after a
 visible change to the page:
 
 ```sh
-python3 -m http.server 8766 --bind 127.0.0.1 --directory public &
+bun run build
+python3 -m http.server 8766 --bind 127.0.0.1 --directory dist &
 for theme in light:1 dark:0; do
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
-    --hide-scrollbars --window-size=1280,720 --force-device-scale-factor=2 \
+    --hide-scrollbars --window-size=1280,800 --force-device-scale-factor=2 \
     --force-prefers-reduced-motion \
     --blink-settings=preferredColorScheme=${theme#*:} \
     --virtual-time-budget=4000 \
@@ -155,7 +213,8 @@ done
 kill %1
 ```
 
-`--force-prefers-reduced-motion` keeps the glitch effect out of the shot.
+`--force-prefers-reduced-motion` skips the entrance animations, so the shot
+shows the finished page.
 
 </details>
 
@@ -167,10 +226,10 @@ long-lived credentials.
 
 | Workflow | Runs on | Does |
 | --- | --- | --- |
-| [`ci.yml`](.github/workflows/ci.yml) | PRs and pushes to `main` | Lint, `brand:check`, `verify.sh`, `terraform fmt` and `validate` |
+| [`ci.yml`](.github/workflows/ci.yml) | PRs and pushes to `main` | Lint, `brand:check`, `astro check`, build, `verify.sh`, `terraform fmt` and `validate` |
 | [`dependency-review.yml`](.github/workflows/dependency-review.yml) | PRs | Blocks dependencies with known vulnerabilities of moderate severity or worse |
-| [`preview.yml`](.github/workflows/preview.yml) | PRs | Deploys `public/` to a Hosting preview channel that expires after 7 days |
-| [`deploy.yml`](.github/workflows/deploy.yml) | Push to `main`, manual | Runs lint, `brand:check` and `verify.sh`, then deploys to production |
+| [`preview.yml`](.github/workflows/preview.yml) | PRs | Builds the site and deploys `dist/` to a Hosting preview channel that expires after 7 days |
+| [`deploy.yml`](.github/workflows/deploy.yml) | Push to `main`, manual | Runs the same checks as CI, then builds and deploys to production |
 | [`gcp-auth-check.yml`](.github/workflows/gcp-auth-check.yml) | Weekly, manual | Catches a broken Google Cloud login before the next deploy does |
 
 The GCP project, Firebase Hosting, the custom domain, the deploy login and the
@@ -182,10 +241,16 @@ applied by hand. The site content itself ships from `deploy.yml`; CI only runs
 <summary><strong>Project layout</strong></summary>
 
 ```
-public/          The site, served as-is: pages, css/, js/, assets/, brand/
+src/pages/       One file per page or page template, plus sitemap, llms.txt, security.txt
+src/content/     Projects (YAML), case studies and /now entries (Markdown)
+src/lib/         Reads the content for the pages: order, page list, JSON-LD
+src/assets/      Images and fonts, optimised at build time
+src/             Also layouts/, components/, styles/ and scripts/
+public/          Files served as-is: assets/, brand/, theme-init.js, robots.txt …
 public/brand/    Design tokens, logo and brand guide (a public contract)
-scripts/         brand.js, brand-png.js and verify.sh
-tools/           Source pages for the logo PNGs and the social card
+astro.config.ts  Static build, with all inlining turned off for the CSP
+scripts/         brand.js, brand-png.js, og.js and verify.sh
+tools/           Source pages for the logo PNGs and the social cards
 infra/           Terraform for GCP, Hosting, the domain and the GitHub repo
 .github/         Workflows, PR template, Dependabot and the README banner
 firebase.json    Hosting config: headers, cache policy, redirects, emulator port

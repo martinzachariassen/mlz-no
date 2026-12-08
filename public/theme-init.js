@@ -1,7 +1,7 @@
 // Blocking, same-origin, loaded synchronously in <head> — must run before
 // first paint so a returning dark-mode reader never sees a light flash.
 //
-// It also owns the theme logic that js/theme-toggle.js reuses via
+// It also owns the theme logic that src/scripts/theme-toggle.js reuses via
 // window.mlzTheme, so the two scripts can't drift apart.
 (() => {
   const root = document.documentElement;
@@ -11,7 +11,7 @@
   // <meta name="theme-color"> tags sit above this script and keep their
   // media attributes as the no-JS fallback; here they are both pointed at the
   // active theme, so a manual override is reflected too. Same values as --bg.
-  const chrome = { light: "#ebeff2", dark: "#151619" };
+  const chrome = { light: "#f4f2ee", dark: "#121214" };
 
   const system = () => (query.matches ? "dark" : "light");
 

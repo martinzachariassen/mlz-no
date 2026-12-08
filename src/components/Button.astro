@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+  label: string;
+  solid?: boolean;
+}
+
+const {
+  href,
+  label,
+  solid = false,
+  class: className,
+  rel,
+  ...rest
+} = Astro.props;
+
+// External links end with ↗ and open in a new tab; internal ones end with →.
+// A rel passed in (such as "me") is added to noopener noreferrer, not written
+// as a second rel attribute, which browsers would ignore.
+const external = /^https?:\/\//.test(href);
+const rels = new Set([
+  ...(external ? ["noopener", "noreferrer"] : []),
+  ...(rel ?? "").split(/\s+/).filter(Boolean),
+]);
+---
+
+<a
+  href={href}
+  class:list={["btn", solid && "btn-solid", className]}
+  target={external ? "_blank" : undefined}
+  rel={rels.size ? [...rels].join(" ") : undefined}
+  {...rest}
+>
+  <span>{label}</span>
+  <span aria-hidden="true">{external ? "↗" : "→"}</span>
+</a>

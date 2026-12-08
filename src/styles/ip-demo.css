@@ -1,0 +1,81 @@
+/* ip.mlz.no in miniature, from src/components/IpDemo.astro: its type and
+   layout, in this site's colours, which are close to its own. The address is
+   sized to the panel's width, as ip.mlz.no sizes it to the window's: 5.1 is
+   about its width in em, digits a fixed 1ch each. */
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/rajdhani-700.woff2") format("woff2");
+}
+
+/* Doubled up to win over .feature-shot's display: block in home.css. */
+.feature-shot.ip-demo {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  gap: 18px;
+  padding: 18px 24px 14px;
+  background: var(--bg);
+  container-type: inline-size;
+}
+
+.ip-demo-address {
+  grid-row: 1;
+  align-self: end;
+  display: inline-flex;
+  color: var(--fg);
+  font:
+    700 min(104px, calc((100cqw - 48px) / 5.1)) / 1 "Rajdhani",
+    var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A fixed width per digit, so the address doesn't jitter while it churns. */
+.ip-cell {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+  transition:
+    color 180ms var(--ease),
+    opacity 180ms var(--ease);
+}
+
+.ip-sep {
+  width: auto;
+}
+
+.ip-cell.is-scrambling {
+  color: var(--fg-muted);
+  opacity: 0.55;
+  transition-duration: 120ms;
+}
+
+.ip-demo-hint,
+.ip-demo-sig {
+  color: var(--fg-muted);
+  font: 500 11px / 1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.ip-demo-hint {
+  grid-row: 2;
+  font-size: clamp(9px, 3.6cqw, 11px);
+}
+
+/* Keyboard shortcuts mean nothing on a touch screen, and on a phone the line
+   doesn't fit either. */
+@media (hover: none) {
+  .ip-demo-hint {
+    visibility: hidden;
+  }
+}
+
+.ip-demo-sig {
+  grid-row: 3;
+  align-self: end;
+  letter-spacing: 0.04em;
+}

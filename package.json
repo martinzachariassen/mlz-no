@@ -1,8 +1,8 @@
 {
   "name": "mlz-no",
-  "version": "1.3.2",
+  "version": "2.0.0",
   "private": true,
-  "description": "Personal homepage for Martin Zachariassen: a static site served from Firebase Hosting, no build step.",
+  "description": "Personal homepage for Martin Zachariassen: a static site built with Astro and served from Firebase Hosting.",
   "homepage": "https://mlz.no",
   "author": "Martin Zachariassen <hi@mlz.no>",
   "license": "MIT",
@@ -13,15 +13,22 @@
   "type": "module",
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
-    "dev": "firebase emulators:start --only hosting",
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "serve": "firebase emulators:start --only hosting",
     "format": "biome check --write .",
     "lint": "biome ci .",
     "brand": "bun scripts/brand.js",
     "brand:check": "bun scripts/brand.js --check",
-    "brand:png": "bun scripts/brand-png.js"
+    "brand:png": "bun scripts/brand-png.js",
+    "og": "bun scripts/og.js"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.8",
-    "firebase-tools": "^15.37.0"
+    "astro": "^7.4.14",
+    "firebase-tools": "^15.37.0",
+    "typescript": "^6.0.3"
   }
 }

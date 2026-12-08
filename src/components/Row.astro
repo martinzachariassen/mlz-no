@@ -1,0 +1,33 @@
+---
+// One row of a <ul class="rows"> list.
+interface Props {
+  href: string;
+  title: string;
+  text: string;
+  meta: string;
+  // Read by scripts/project-filter.js on /projects.
+  category?: string;
+  // Adds ✦ and "Read the case study"; the ✦ is decorative, the text says it.
+  caseStudy?: boolean;
+  // data-mlz-event and its `case` prop. Leave out for outbound links, which
+  // are counted as outbound-link anyway.
+  event?: string;
+  eventCase?: string;
+}
+
+const { href, title, text, meta, category, caseStudy = false, event, eventCase } = Astro.props;
+---
+
+<li data-category={category}>
+  <a class="row" href={href} data-mlz-event={event} data-mlz-event-case={eventCase}>
+    <span class="row-title">
+      {title}
+      {caseStudy && <>{" "}<span class="row-mark" aria-hidden="true">✦</span></>}
+    </span>
+    <span class="row-text">
+      {text}
+      {caseStudy && <>{" "}<b class="row-cta">Read the case study →</b></>}
+    </span>
+    <span class="row-meta">{meta}</span>
+  </a>
+</li>

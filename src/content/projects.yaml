@@ -1,0 +1,50 @@
+# Every project on the site, in the order /projects lists them. Schema and
+# field meanings are in src/content.config.ts.
+
+- id: domeneshop-mcp
+  name: domeneshop-mcp
+  description: Manage domains and DNS at Domeneshop from Claude. Install with Homebrew or npm.
+  stack: [TypeScript, MCP]
+  category: tools
+  url: https://github.com/martinzachariassen/domeneshop-mcp
+  caseStudy: true
+
+- id: analytics
+  name: analytics.mlz.no
+  description: Web analytics that never sets a cookie, so a site can count its visits without a consent banner.
+  stack: [Go, SQLite, React]
+  category: tools
+  url: https://analytics.mlz.no
+  source: https://github.com/martinzachariassen/analytics-mlz-no
+  caseStudy: true
+
+- id: dotfiles
+  name: dotfiles
+  description: One command turns a fresh Mac into my workstation, and another checks that it still is.
+  stack: [Shell, Homebrew]
+  category: setup
+  url: https://github.com/martinzachariassen/dotfiles
+  caseStudy: true
+
+- id: ip-mlz-no
+  name: ip.mlz.no
+  description: Your public IP address, and nothing else. Click to copy it.
+  stack: [Go, Cloud Run]
+  category: infrastructure
+  url: https://ip.mlz.no
+  source: https://github.com/martinzachariassen/ip-mlz-no
+  caseStudy: true
+
+- id: mlz-no
+  name: mlz.no
+  description: This site. Static HTML on Firebase Hosting, with the whole setup as Terraform.
+  stack: [Astro, Terraform]
+  category: infrastructure
+  url: https://github.com/martinzachariassen/mlz-no
+
+- id: homebrew-tap
+  name: homebrew-tap
+  description: Homebrew formulae for my tools, so they install with one brew command.
+  stack: [Ruby, Homebrew]
+  category: infrastructure
+  url: https://github.com/martinzachariassen/homebrew-tap
