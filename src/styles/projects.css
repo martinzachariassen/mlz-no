@@ -28,9 +28,11 @@
     color 0.2s var(--ease);
 }
 
-.chip:hover {
-  border-color: var(--fg);
-  color: var(--fg);
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--fg);
+    color: var(--fg);
+  }
 }
 
 .chip[aria-pressed="true"] {

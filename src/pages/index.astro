@@ -91,8 +91,8 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
 ---
 
 <Base
-  title="Martin Zachariassen — Senior Software Developer"
-  description="Backend developer and architect at Storebrand Livsforsikring in Oslo. On my own time I make privacy-first tools, small open-source infrastructure and my first app, for iPhone and Apple Watch."
+  title="Martin Zachariassen · Backend developer and architect"
+  description="Backend developer and architect at Storebrand in Oslo. On my own time: privacy-first tools, small open-source infrastructure and a first iPhone app."
   ogTitle="Martin Zachariassen"
   ogDescription="Backend developer and architect in Oslo. Privacy-first tools, small open-source infrastructure and a first iPhone and Apple Watch app on the side."
   jsonLd={jsonLd}
@@ -130,8 +130,8 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
         alt="Martin Zachariassen, smiling, in a dark jacket."
         class="portrait"
       />
-      <a class="now-card" href="/now">
-        <span class="now-main">
+      <a class="now-card" href="/now" data-mlz-event="now-card">
+        <div class="now-main">
           <span class="now-head label">
             <span>Now {now.spotlight.label}</span>
             <span>{now.month} →</span>
@@ -142,8 +142,9 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
               formats={["avif", "webp"]}
               width={44}
               height={44}
-              widths={[44, 88]}
+              widths={[44, 88, 132]}
               sizes="44px"
+              loading="eager"
               alt=""
               class="now-icon"
             />
@@ -161,7 +162,7 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
               ))
             }
           </ol>
-        </span>
+        </div>
         <span class="now-lines">
           {
             now.lines.map(({ label, text }) => (
@@ -179,7 +180,7 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
     <div class="wrap">
       <div class="section-head">
         <h2 class="display" id="work-title">Selected <em>work</em></h2>
-        <a class="section-link" href="/projects">All {projects.length} projects →</a>
+        <a class="section-link" href="/projects" data-mlz-event="projects-all">All {projects.length} projects →</a>
       </div>
 
       <WorkCarousel />

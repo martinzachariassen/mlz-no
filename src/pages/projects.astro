@@ -78,6 +78,8 @@ const categories = [
               meta={data.stack.join(" · ")}
               category={data.category}
               caseStudy={data.caseStudy}
+              event={data.caseStudy ? "project-open" : undefined}
+              eventCase={data.caseStudy ? id : undefined}
             />
           ))
         }

@@ -15,7 +15,7 @@ export const author = {
 
 export const person = {
   ...author,
-  jobTitle: "Senior Software Developer",
+  jobTitle: "Backend developer and architect",
   worksFor: { "@type": "Organization", name: "Storebrand Livsforsikring" },
   email: "hi@mlz.no",
   alumniOf: { "@type": "CollegeOrUniversity", name: "Griffith University" },

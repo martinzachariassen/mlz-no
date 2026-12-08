@@ -19,7 +19,10 @@
         observer.unobserve(entry.target);
       }
     },
-    { threshold: 0.08 },
+    // Any visible part counts, not a share of the section: a section taller
+    // than the screen (a long case study in landscape, or zoomed in) could
+    // otherwise never reach the share and would stay hidden.
+    { rootMargin: "0px 0px -10% 0px" },
   );
 
   for (const el of pending) {

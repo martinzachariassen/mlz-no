@@ -62,7 +62,7 @@ const showsSession = (data: (typeof cards)[number]["data"]) =>
               ))}
             </dl>
             <div class="actions">
-              <Button href={`/work/${id}`} label="Read the case study" solid />
+              <Button href={`/work/${id}`} label="Read the case study" solid data-mlz-event="carousel-read" data-mlz-event-case={id} />
               <Button href={project.source ?? project.url} label="Source" />
             </div>
           </div>

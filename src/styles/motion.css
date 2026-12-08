@@ -103,7 +103,7 @@
   transform: translateY(14px);
 }
 
-/* Theme switch (js/theme-toggle.js): the new theme is revealed as a circle
+/* Theme switch (src/scripts/theme-toggle.js): the new theme is revealed as a circle
    clipped by a Web Animation, so the default cross-fade and blending are
    switched off. body's colour transition is paused too, so the revealed
    view already has the final colours rather than starting mid-fade. */

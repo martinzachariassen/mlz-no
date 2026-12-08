@@ -1,7 +1,7 @@
 // Blocking, same-origin, loaded synchronously in <head> — must run before
 // first paint so a returning dark-mode reader never sees a light flash.
 //
-// It also owns the theme logic that js/theme-toggle.js reuses via
+// It also owns the theme logic that src/scripts/theme-toggle.js reuses via
 // window.mlzTheme, so the two scripts can't drift apart.
 (() => {
   const root = document.documentElement;

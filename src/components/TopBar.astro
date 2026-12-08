@@ -23,7 +23,12 @@ const current = (href: string, match: string[]) => {
     <nav class="topbar-nav" aria-label="Main">
       {
         nav.map(({ href, label, match }) => (
-          <a href={href} aria-current={current(href, match)}>
+          <a
+            href={href}
+            aria-current={current(href, match)}
+            data-mlz-event="nav-link"
+            data-mlz-event-target={label.toLowerCase()}
+          >
             {label}
           </a>
         ))

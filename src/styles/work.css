@@ -49,6 +49,8 @@
   border: 1.5px solid var(--fg);
   border-radius: 10px;
   background: var(--card);
+  box-shadow: 10px 10px 0 var(--tint);
+  /* biome-ignore lint/suspicious/noDuplicateProperties: overrides the tint where color-mix() is supported (Safari 16.2+) */
   box-shadow: 10px 10px 0 color-mix(in oklab, var(--accent) 30%, transparent);
 }
 
@@ -93,6 +95,8 @@
 
 .case-text code {
   font: 500 0.88em var(--font-mono);
+  /* Paths like ~/.config/git/config would otherwise widen a narrow table. */
+  overflow-wrap: anywhere;
 }
 
 /* The decisions table, written as a Markdown table. Its header row is for

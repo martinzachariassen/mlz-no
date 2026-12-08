@@ -197,6 +197,18 @@
   }
 }
 
+/* Beside a portrait the card is too narrow on the smallest phones: the stage
+   names run into each other and the lines get clipped. Stack them instead. */
+@media (max-width: 400px) {
+  .hero-side {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    width: 120px;
+  }
+}
+
 .section {
   padding-block: 80px;
   border-top: 1px solid var(--border);
@@ -380,6 +392,13 @@
   }
 }
 
+/* A session's tool names don't break, so give it the width on a phone. */
+@media (max-width: 700px) {
+  .feature-visual {
+    padding: 14px;
+  }
+}
+
 .snippet {
   display: block;
   padding: 12px 14px;
@@ -494,8 +513,11 @@
   transition: border-color 0.2s var(--ease);
 }
 
-.carousel-toggle:hover {
-  border-color: var(--fg);
+/* Hover only where it exists: after a tap, iOS keeps :hover on the element. */
+@media (hover: hover) {
+  .carousel-toggle:hover {
+    border-color: var(--fg);
+  }
 }
 
 /* A play triangle when stopped, two pause bars while it turns. */
@@ -547,9 +569,14 @@
   transition: color 0.2s var(--ease);
 }
 
-.carousel-pick:hover,
 .carousel-pick[aria-current] {
   color: var(--fg);
+}
+
+@media (hover: hover) {
+  .carousel-pick:hover {
+    color: var(--fg);
+  }
 }
 
 .carousel-num {
