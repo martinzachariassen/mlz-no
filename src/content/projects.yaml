@@ -3,7 +3,7 @@
 
 - id: domeneshop-mcp
   name: domeneshop-mcp
-  description: Manage domains and DNS at Domeneshop from Claude. Install with Homebrew or npm.
+  description: Manage domains and DNS at Domeneshop from Claude or any other AI assistant.
   stack: [TypeScript, MCP]
   category: tools
   url: https://github.com/martinzachariassen/domeneshop-mcp
@@ -28,23 +28,31 @@
 
 - id: ip-mlz-no
   name: ip.mlz.no
-  description: Your public IP address, and nothing else. Click to copy it.
+  description: Your public IP address and nothing else. Click to copy.
   stack: [Go, Cloud Run]
   category: infrastructure
   url: https://ip.mlz.no
   source: https://github.com/martinzachariassen/ip-mlz-no
   caseStudy: true
 
+- id: lyng
+  name: Lyng
+  description: My first app, for Apple Watch and iPhone. Running, walking and strength, on screens you can read at a glance. In TestFlight.
+  stack: [Swift, SwiftUI, watchOS]
+  category: tools
+  url: https://mlz.no/now
+
 - id: mlz-no
   name: mlz.no
-  description: This site. Static HTML on Firebase Hosting, with the whole setup as Terraform.
+  description: This site. Static Astro on Firebase Hosting, with no inline code and the whole setup in Terraform.
   stack: [Astro, Terraform]
   category: infrastructure
   url: https://github.com/martinzachariassen/mlz-no
+  caseStudy: true
 
 - id: homebrew-tap
   name: homebrew-tap
-  description: Homebrew formulae for my tools, so they install with one brew command.
+  description: My Homebrew tap, so domeneshop-mcp installs with one brew command.
   stack: [Ruby, Homebrew]
   category: infrastructure
   url: https://github.com/martinzachariassen/homebrew-tap

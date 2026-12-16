@@ -37,34 +37,6 @@ const readingBody = nowRows(latestNow)
 const reading =
   readingBody?.match(/^<em>[^<]+<\/em> by [^,.<]+/)?.[0] ?? readingBody;
 
-// The principles in About, each with the case study that shows it.
-const principles = [
-  {
-    title: "Nothing in your browser.",
-    text: "No cookies, no ads, no addresses kept.",
-    project: "analytics",
-    linkText: "analytics.mlz.no",
-  },
-  {
-    title: "Small enough to read.",
-    text: "If one person can’t read all of it, I don’t trust it.",
-    project: "ip-mlz-no",
-    linkText: "110 lines of Go",
-  },
-  {
-    title: "Everything as code.",
-    text: "From the GCP project to the Dock settings on my Mac.",
-    project: "dotfiles",
-    linkText: "dotfiles",
-  },
-  {
-    title: "Every choice has a price.",
-    text: "I write it down next to the decision.",
-    project: "analytics",
-    linkText: "the trade-offs",
-  },
-];
-
 const jsonLd = {
   "@graph": [
     {
@@ -105,10 +77,10 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
         I build software that looks after <em>itself</em>.
       </h1>
       <p class="lede rise delay-200">
-        Backend developer and architect at Storebrand Livsforsikring, working
-        on the internal systems the business depends on. On my own time I make
-        privacy-first tools and small open-source infrastructure, and I’ve
-        recently started on my first app, for iPhone and Apple Watch.
+        I’m a backend developer and architect at Storebrand Livsforsikring,
+        where I work on the internal systems the business runs on. In my spare
+        time I build small open-source tools that don’t track anyone, and right
+        now I’m making my first app, for iPhone and Apple Watch.
       </p>
       <div class="actions rise delay-300">
         <CopyEmail />
@@ -194,54 +166,34 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       </div>
       <div class="about" data-reveal>
         <p class="about-big">
-          I like the parts of software nobody notices until they break, and I
-          like it when <em>they don’t.</em>
+          I like the parts of software nobody notices, as long as <em>they
+          keep working.</em>
         </p>
         <div class="about-text">
           <p>
-            I started out making things move. I studied motion graphics design
-            and 3D animation in Trondheim, and early on started a company doing
-            just that. Then I moved to Australia for an IT degree at Griffith
-            University, and in the final stretch started a second company, taking
-            on development work for clients. I’ve been a developer full-time since
-            2017, and today I’m a backend developer and architect at Storebrand
-            Livsforsikring, working on internal systems the business depends on:
-            keeping old ones running, modernising or replacing them, building new
-            ones, and the DevOps, metrics and monitoring around them.
+            I didn’t start out writing code. I studied visual effects and 3D
+            animation at Kristiania in Trondheim, and started my first company
+            doing exactly that. Then I moved to the Gold Coast in Australia to
+            study IT at Griffith University, and before I’d finished I had a
+            second company, building software for clients. I’ve worked as a
+            developer full-time since 2017. At Storebrand I keep old systems
+            running, modernise or replace the ones that need it, build new ones,
+            and look after the DevOps, metrics and monitoring around all of it.
           </p>
           <p>
-            Most of what I build on my own time starts with being annoyed. A
-            “what is my IP” page full of ads. A day lost setting up every new
-            Mac. DNS changes made by hand in a control panel. Each one became a
-            small tool I can read end to end, and an excuse to learn something:
-            GCP and Terraform with ip.mlz.no, SQLite with analytics.mlz.no, and
-            now Swift and watchOS with Lyng.
+            Most of my side projects start with something small that bugs me. A
+            “what is my IP” page buried in ads. A whole day gone every time I set
+            up a new Mac. DNS records typed by hand into a control panel. Each
+            one turned into a small tool, and each one was an excuse to learn
+            something new: GCP and Terraform with ip.mlz.no, Go and SQLite with
+            analytics.mlz.no, and now Swift and watchOS with Lyng.
           </p>
           <p>
-            Away from the screen, which is less often than it should be, I run,
-            cycle and hike in Marka, the forest around Oslo. That’s where Lyng
-            comes from: my first app, for iPhone and Apple Watch, made for people
-            who train because they enjoy it.
+            When I’m not at a screen (not as often as I should be) I run, cycle
+            and hike in Marka, the forest around Oslo. That’s where Lyng comes
+            from. It’s an app for running, walking and strength, for people who
+            train because they like it, not to win.
           </p>
-        </div>
-        <div class="about-principles">
-          <h3 class="label principles-title">How I work</h3>
-          <ul class="principles">
-            {
-              principles.map(({ title, text, project, linkText }) => (
-                <li>
-                  <strong>{title}</strong> {text}{" "}
-                  <a
-                    href={`/work/${project}`}
-                    data-mlz-event="about-principle"
-                    data-mlz-event-project={project}
-                  >
-                    {linkText} →
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
         </div>
         <dl class="facts">
           <div>
@@ -255,13 +207,13 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
           <div>
             <dt class="label">Studied</dt>
             <dd>
-              Motion graphics and 3D animation, Trondheim · ICT, software
-              development major, Griffith University, Australia
+              Visual effects and 3D animation, Kristiania, Trondheim · Bachelor
+              of ICT, Griffith University, Gold Coast
             </dd>
           </div>
           <div>
             <dt class="label">Shipped</dt>
-            <dd>analytics.mlz.no · domeneshop-mcp · ip.mlz.no</dd>
+            <dd>analytics.mlz.no · domeneshop-mcp · ip.mlz.no · dotfiles</dd>
           </div>
           <div>
             <dt class="label">Stack</dt>
@@ -288,9 +240,9 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
     <div class="wrap">
       <h2 class="display" id="contact-title" data-reveal>Say <em>hi.</em></h2>
       <p>
-        Running analytics.mlz.no yourself, curious about Lyng, or want to talk
-        backend? Send me an email. I read it myself, and I usually reply within
-        a day or two.
+        Hosting analytics.mlz.no yourself, want to try Lyng, or just want to
+        talk backend? Send me an email. I read everything myself and usually
+        answer within a day or two.
       </p>
       <div class="actions">
         <CopyEmail />

@@ -647,13 +647,13 @@
   }
 }
 
-/* In source (and on a phone) the story comes before the lists: quote, text,
-   principles, facts. Side by side, the text takes the right-hand column and
-   the quote, principles and facts stack on the left. */
+/* In source (and on a phone) the story comes before the facts: quote, text,
+   facts. Side by side, the text takes the right-hand column and the quote and
+   facts stack on the left. */
 .about {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto 1fr;
   column-gap: clamp(32px, 6vw, 80px);
 }
 
@@ -671,35 +671,6 @@
 
 .about-big em {
   color: var(--accent);
-}
-
-.principles-title {
-  margin: 40px 0 0;
-}
-
-.principles {
-  margin: 12px 0 0;
-  padding: 0;
-  border-top: 1px solid var(--border);
-  list-style: none;
-}
-
-.principles li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--fg-secondary);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.principles strong {
-  color: var(--fg);
-  font-weight: 600;
-}
-
-.principles a {
-  color: var(--accent);
-  white-space: nowrap;
 }
 
 .about p:not(.about-big) {

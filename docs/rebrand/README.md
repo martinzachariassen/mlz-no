@@ -402,8 +402,8 @@ sections themselves are left as they were approved.
 - **hlekkr** is not on the site, and the project list is the six projects in
   6.3, without a `featured` field.
 - **`/apps`** and the `apps` collection are still deferred (see 3), and so is
-  **`/about`**. About on the home page has a "How I work" list, with each
-  principle linking to the case study that shows it.
+  **`/about`**. About on the home page is a quote, the story and a list of
+  facts.
 - **The Now card** shows the project in the spotlight with its stage
   (Prototype, TestFlight, App Store) and two lines under it, from the
   `card` field of the newest /now entry.
