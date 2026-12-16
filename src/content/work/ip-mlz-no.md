@@ -59,7 +59,7 @@ imported into Terraform as it stood rather than rebuilt.
 | About 110 lines of Go                 | Standard library only, so no dependencies to patch. It runs on Cloud Run behind a Hosting rewrite, on the same origin as the page.                                                 |
 | A cost ceiling, not a rate limiter    | One instance at most and a 10 second timeout cap the worst-case bill. A real rate limiter needs shared state or a paid firewall. The downside: a flood slows `/ip` for everyone.   |
 | Never trust the header                | The raw Cloud Run URL is public, and there `X-Forwarded-For` is whatever the caller sends. The service parses it with `net/netip` and refuses anything that isn’t an address.      |
-| Headers as config, proven by a script | CSP, HSTS and cache rules live in `firebase.json`. `verify.sh` boots the Hosting emulator and runs 21 checks against them, and CI, the deploy and my laptop all run the same file. |
+| Headers as config, proven by a script | CSP, HSTS and cache rules live in `firebase.json`. `verify.sh` boots its own Hosting emulator and checks them there, and CI, the deploy and my laptop all run the same file.       |
 | No keys anywhere                      | GitHub signs in to Google Cloud through Workload Identity Federation. The deploy account can ship but can’t grant itself project roles, and the service runs with no roles at all. |
 
 ## It does one thing, and it taught me the cloud.
@@ -88,5 +88,25 @@ again. It got what the rest of mlz.no has instead: the brand colours, the same
 theme switch, and cookie-free counting with analytics.mlz.no, where a copy is
 counted but the address never is. Cloud Run’s request log for the service is
 excluded too, so the address isn’t stored anywhere.
+
+On 16 December I audited it the way I would audit someone else’s code, and
+filed ten issues before breakfast. The worst was an irony: when the lookup
+failed, the page scrambled through random digits forever, so a glance or a
+screenshot read as “my IP is 1.4.9.1”. A page whose only job is your address
+must never show a wrong one. Now a failure, or an answer that doesn’t look like
+an address, settles on a placeholder that can’t be mistaken for one, and stops
+moving.
+
+The checks had gaps too, and that was the real lesson. If an old emulator still
+held the port, `verify.sh` ran every check against it and passed. Lint passed on
+Go that didn’t compile. And `/ip/` with a trailing slash got Go’s bare 404 with
+none of the headers, cached by the CDN for ten minutes, which the emulator never
+showed because it adds the headers itself. A check is only worth what it
+actually tests. So `verify.sh` now refuses a server it didn’t start, and the
+service sets its own headers on every response instead of trusting Hosting to.
+The same pass made the page readable, not just visible: a heading for screen
+readers, the hint at full contrast, a confirmation that wraps at 400 % zoom,
+and without JavaScript a line linking to the plain-text `/ip` instead of an
+invisible button that loads forever.
 
 I open it, the address is there, and one click copies it. That’s all I wanted.
