@@ -29,6 +29,6 @@
     "@biomejs/biome": "^2.6.10",
     "astro": "^7.5.1",
     "firebase-tools": "^15.39.0",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   }
 }
