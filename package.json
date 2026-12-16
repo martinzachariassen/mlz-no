@@ -1,6 +1,6 @@
 {
   "name": "mlz-no",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "private": true,
   "description": "Personal homepage for Martin Zachariassen: a static site built with Astro and served from Firebase Hosting.",
   "homepage": "https://mlz.no",
