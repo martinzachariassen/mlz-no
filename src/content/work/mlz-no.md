@@ -10,10 +10,12 @@ year: "2026"
 status: Live, you’re reading it
 live: true
 license: MIT
+demo: banner
 cardText: My own homepage was where I tried everything first. It took seven setups to learn how little it needed.
 cardProblem: Every server I put in front of the site mostly existed to add headers, and got them wrong.
 cardApproach: Static Astro on Firebase Hosting, no inline code, headers proven by a script.
 cardOutcome: Live at mlz.no on the free plan, with no card on the account.
+cardDemo: banner
 cardSnippet: "style-src 'self'"
 cardSnippetNote: no inline code, checked on every build
 stats:

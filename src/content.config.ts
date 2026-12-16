@@ -42,6 +42,9 @@ const work = defineCollection({
         // Without one, the page has no screenshot.
         screenshot: image().optional(),
         screenshotAlt: z.string().optional(),
+        // Instead of a screenshot or a session: the animated mlz. lockup
+        // (src/components/BannerDemo.astro) in the window frame.
+        demo: z.enum(["banner"]).optional(),
         // Instead of a screenshot: an assistant session or a terminal run,
         // played once in the same window frame. What was asked or typed, the
         // tool calls or steps (one line each, `out` under it) and the result.
@@ -79,8 +82,9 @@ const work = defineCollection({
         cardImageAlt: z.string().optional(),
         // Instead of a picture, a piece of the project itself, built in HTML
         // and played each time the card comes round. `ip`: ip.mlz.no finding
-        // an address (src/components/IpDemo.astro).
-        cardDemo: z.enum(["ip"]).optional(),
+        // an address (src/components/IpDemo.astro). `banner`: the animated
+        // mlz. lockup (src/components/BannerDemo.astro).
+        cardDemo: z.enum(["ip", "banner"]).optional(),
         // A line of code under the picture or stats, with a short note after
         // it in the accent colour.
         cardSnippet: z.string().optional(),
@@ -89,6 +93,11 @@ const work = defineCollection({
       .refine((d) => !d.screenshot || d.screenshotAlt, {
         message: "a screenshot needs screenshotAlt",
         path: ["screenshotAlt"],
+      })
+      .refine((d) => !(d.demo && (d.screenshot || d.session)), {
+        message:
+          "a case study has a screenshot, a session or a demo, not more than one",
+        path: ["demo"],
       })
       .refine((d) => !d.cardImage || d.cardImageAlt, {
         message: "a cardImage needs cardImageAlt",

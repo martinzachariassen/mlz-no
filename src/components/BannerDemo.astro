@@ -1,0 +1,23 @@
+---
+// The animated mlz. lockup from the GitHub profile README
+// (github.com/martinzachariassen/martinzachariassen, rendered by its
+// scripts/banner.py), copied as it is published there. It is all CSS inside
+// the SVG, so it plays from a plain <img> without any script of ours, and sits
+// still with reduced motion. The site's theme is a data attribute, not the
+// system setting, so both versions are on the page and CSS shows one.
+import dark from "../assets/work/mlz-banner-dark.svg";
+import light from "../assets/work/mlz-banner-light.svg";
+import "../styles/banner-demo.css";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const alt = "The mlz. logo: the mark draws itself, then a cursor types “mlz” and settles into the full stop.";
+---
+
+<div class:list={["banner-demo", className]}>
+  <img class="banner-light" src={light.src} alt={alt} width={light.width} height={light.height} />
+  <img class="banner-dark" src={dark.src} alt={alt} width={dark.width} height={dark.height} />
+</div>
