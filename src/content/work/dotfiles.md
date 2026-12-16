@@ -144,10 +144,30 @@ In December I changed my mind about one of my own rules. The repo was never
 supposed to remove anything, but after a year of npm and PyPI worms that
 shipped within hours of a release, I decided an unused package lying around is
 something to attack. npm, uv and bun now only install releases that are at
-least seven days old, and Claude Code asks before every package install. Then I
-set seven agents loose to try to break the whole repo. They came back with 73
-findings, which I split into 14 issues and am fixing one pull request at a
-time.
+least seven days old, and Claude Code asks before every package install.
+
+Then I set seven agents loose to try to break the whole repo, each in its own
+scratch home directory with every tool stubbed. They came back with 73
+findings, each with a way to reproduce it. I split them into 14 issues and
+fixed them one pull request at a time, each starting with a test that failed
+on `main`.
+
+The hard part to read was how many of them broke my own promises. `dot remove`
+deleted symlinks the repo never made. Two runs in the same second shared a run
+ID, so one backup could overwrite another, in a tool that promises never to
+delete a file of mine. `install.sh --dry-run` didn’t read its arguments at
+all, so it started a real install. The doctor that only reads wrote to
+`.git/index`, because `git status` does. And this time the tool saying yes when
+it meant no was my own: a failed write printed “1 change” and exited 0, and
+uninstall said “Done.” after the Homebrew download failed, then went on to
+delete the checkout.
+
+Some of the 774 tests had been guarding the bugs, not the rules: where the two
+disagreed, the test had simply written down what the code did. And the hook
+that stops Claude Code from force-pushing could be talked around with
+`\git push --force`, with quotes, or with `--no-verif`, because git accepts
+any unambiguous prefix of an option. Every bypass is now a test case. Writing a
+rule down had never been the same as keeping it.
 
 The repo is built with Claude Code, and it sets Claude Code up as well: the
 skills I use to ship and release, and a hook that stops it from force-pushing

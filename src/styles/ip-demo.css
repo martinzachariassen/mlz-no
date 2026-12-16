@@ -1,7 +1,8 @@
 /* ip.mlz.no in miniature, from src/components/IpDemo.astro: its type and
    layout, in this site's colours, which are close to its own. The address is
-   sized to the panel's width, as ip.mlz.no sizes it to the window's: 5.1 is
-   about its width in em, digits a fixed 1ch each. */
+   sized to the panel's width, as ip.mlz.no sizes it to the window's. With
+   every digit in a cell 1ch wide, the address is about 5.4em wide, so 5.6
+   leaves a little room. */
 @font-face {
   font-family: "Rajdhani";
   font-style: normal;
@@ -27,7 +28,7 @@
   display: inline-flex;
   color: var(--fg);
   font:
-    700 min(104px, calc((100cqw - 48px) / 5.1)) / 1 "Rajdhani",
+    700 min(104px, calc((100cqw - 48px) / 5.6)) / 1 "Rajdhani",
     var(--font-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

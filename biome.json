@@ -10,6 +10,7 @@
       "public/**/*.js",
       "public/brand/*.css",
       "src/**",
+      "!src/assets/work/mlz-banner-*.svg",
       "astro.config.ts",
       "scripts/**/*.js",
       "tools/**/*.js"

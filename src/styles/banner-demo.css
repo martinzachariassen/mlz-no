@@ -1,0 +1,33 @@
+/* The mlz. lockup from src/components/BannerDemo.astro. The banner is a wide
+   strip with the lockup in its middle third, so it is drawn wider than its
+   frame and the empty sides are cut off. */
+.banner-demo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.banner-demo img {
+  display: block;
+  flex: none;
+  width: 150%;
+  max-width: none;
+  height: auto;
+}
+
+/* On a card the frame is much narrower than a case study page. Doubled up to
+   win over .feature-shot's display: block in home.css. */
+.feature-shot.banner-demo {
+  display: flex;
+}
+
+.feature-shot.banner-demo img {
+  width: 190%;
+}
+
+[data-theme="dark"] .banner-light,
+:root:not([data-theme="dark"]) .banner-dark {
+  display: none;
+}

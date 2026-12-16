@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import { getEntry } from "astro:content";
+import BannerDemo from "../../components/BannerDemo.astro";
 import Button from "../../components/Button.astro";
 import Session from "../../components/Session.astro";
 import Base from "../../layouts/Base.astro";
@@ -103,7 +104,7 @@ const jsonLd = {
       </dl>
 
       {
-        (data.screenshot || data.session) && (
+        (data.screenshot || data.session || data.demo) && (
           <figure
             class="shot rise delay-400"
             aria-label={data.session && `Example session with ${windowTitle}: ${data.sessionPrompt}`}
@@ -121,6 +122,8 @@ const jsonLd = {
                 alt={data.screenshotAlt ?? ""}
                 class="shot-image"
               />
+            ) : data.demo === "banner" ? (
+              <BannerDemo />
             ) : (
               <Session
                 prompt={data.sessionPrompt ?? ""}

@@ -12,6 +12,7 @@ import { Picture } from "astro:assets";
 import { getEntry } from "astro:content";
 import { caseStudies } from "../lib/work";
 import "../styles/window.css";
+import BannerDemo from "./BannerDemo.astro";
 import Button from "./Button.astro";
 import IpDemo from "./IpDemo.astro";
 import Pill from "./Pill.astro";
@@ -94,6 +95,8 @@ const showsSession = (data: (typeof cards)[number]["data"]) =>
               </>
             ) : data.cardDemo === "ip" ? (
               <IpDemo />
+            ) : data.cardDemo === "banner" ? (
+              <BannerDemo class="feature-shot" />
             ) : showsSession(data) ? (
               <figure
                 class="feature-shot feature-window"
