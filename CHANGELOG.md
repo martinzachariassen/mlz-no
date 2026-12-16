@@ -8,6 +8,27 @@ The brand baseline in `public/brand/` is versioned separately, with
 `brand-vX.Y.Z` tags (see [`BRAND.md`](public/brand/BRAND.md)). This
 release moves it to `brand-v2.0.0`.
 
+## [2.0.2] - 2026-12-16
+
+Card fixes and case study updates.
+
+### Added
+
+- The animated mlz. banner on the mlz.no card and in its case study (#123).
+
+### Changed
+
+- The ip.mlz.no case study covers the December audit, and the dotfiles case
+  study what the break-it hunt found (#123).
+- Dependencies: Biome 2.6.11 (#122).
+
+### Fixed
+
+- The ip.mlz.no demo address no longer runs past its frame, and card
+  pictures are only cut off at the bottom, not the side (#123).
+- The mlz.no case study no longer says the site is on Firebase's free plan:
+  it is on pay-as-you-go, inside Hosting's free quota (#123).
+
 ## [2.0.1] - 2026-12-16
 
 A content pass over the whole site.
@@ -306,6 +327,7 @@ served via Firebase Hosting, with dark/light theming, a terminal easter egg
 on the 404 page, and security headers and cache policy declared in
 `firebase.json`.
 
+[2.0.2]: https://github.com/martinzachariassen/mlz-no/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/martinzachariassen/mlz-no/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.2...v2.0.0
 [1.3.2]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.1...v1.3.2
