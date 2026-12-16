@@ -14,10 +14,10 @@ demo: banner
 cardText: My own homepage was where I tried everything first. It took seven setups to learn how little it needed.
 cardProblem: Every server I put in front of the site mostly existed to add headers, and got them wrong.
 cardApproach: Static Astro on Firebase Hosting, no inline code, headers proven by a script.
-cardOutcome: Live at mlz.no on the free plan, with no card on the account.
+cardOutcome: Live at mlz.no as plain files on a CDN, and hosting has cost $0 so far.
 cardDemo: banner
-cardSnippet: "style-src 'self'"
-cardSnippetNote: no inline code, checked on every build
+cardSnippet: $ mise run verify
+cardSnippetNote: headers proven before each deploy
 stats:
 
 - value: "7"
@@ -25,7 +25,7 @@ stats:
 - value: "0"
   label: inline styles or scripts, checked on every build
 - value: "$0"
-  label: hosting, on a plan with no card attached
+  label: hosting bill so far, inside the free quota
 
 ---
 
@@ -53,15 +53,15 @@ I looked at ten developer sites I liked before designing anything, and tried
 three directions (editorial, bento and terminal) before picking one. The
 decisions underneath mattered more than the look, though.
 
-| Decision                         | Why                                                                                                                                                                               |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Astro, output static             | Content repeats across pages and has to work without JavaScript. Next.js inlines a bootstrap script that breaks my CSP. Astro builds plain HTML files and nothing else.           |
-| No inline code at all            | The CSP is `style-src 'self'` and `script-src 'self'`. Astro’s own inlining is switched off, and I skipped view transitions because they inline scripts.                          |
-| A script that proves the headers | `verify.sh` boots the Hosting emulator on the build and checks headers, cache rules, clean URLs, the 404 page and that no inline code slipped in. CI runs it before every deploy. |
-| Firebase Hosting, free plan      | Hosting serves static files from a CDN with my headers. On the free plan, going over the limit turns the site off instead of billing me, so there’s no card on the project.       |
-| Everything as Terraform          | The project, the site, the domain, keyless deploys and the GitHub settings. It was all set up by hand first, then imported: 24 imports, nothing destroyed, then a clean plan.     |
-| The brand as a public contract   | Colours, fonts and logos come from one `tokens.json` under `/brand/`, and the build fails on text contrast under 4.5:1. My other sites use the same files from here.              |
-| My own analytics                 | Visits are counted by analytics.mlz.no instead of Umami. No cookies, so no banner, and the only third-party host the CSP allows is my own.                                        |
+| Decision                                | Why                                                                                                                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Astro, output static                    | Content repeats across pages and has to work without JavaScript. Next.js inlines a bootstrap script that breaks my CSP. Astro builds plain HTML files and nothing else.             |
+| No inline code at all                   | The CSP is `style-src 'self'` and `script-src 'self'`. Astro’s own inlining is switched off, and I skipped view transitions because they inline scripts.                            |
+| A script that proves the headers        | `verify.sh` boots the Hosting emulator on the build and checks headers, cache rules, clean URLs, the 404 page and that no inline code slipped in. CI runs it before every deploy.   |
+| Firebase Hosting, inside the free quota | Hosting serves static files from a CDN with my headers. The project is on the pay-as-you-go plan, but plain files stay inside Hosting’s free quota, so the bill has been $0 so far. |
+| Everything as Terraform                 | The project, the site, the domain, keyless deploys and the GitHub settings. It was all set up by hand first, then imported: 24 imports, nothing destroyed, then a clean plan.       |
+| The brand as a public contract          | Colours, fonts and logos come from one `tokens.json` under `/brand/`, and the build fails on text contrast under 4.5:1. My other sites use the same files from here.                |
+| My own analytics                        | Visits are counted by analytics.mlz.no instead of Umami. No cookies, so no banner, and the only third-party host the CSP allows is my own.                                          |
 
 ## Smaller every time.
 
