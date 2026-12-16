@@ -37,34 +37,6 @@ const readingBody = nowRows(latestNow)
 const reading =
   readingBody?.match(/^<em>[^<]+<\/em> by [^,.<]+/)?.[0] ?? readingBody;
 
-// The principles in About, each with the case study that shows it.
-const principles = [
-  {
-    title: "Nothing in your browser.",
-    text: "No cookies, no ads, no addresses kept.",
-    project: "analytics",
-    linkText: "analytics.mlz.no",
-  },
-  {
-    title: "Small enough to read.",
-    text: "If one person can’t read all of it, I don’t trust it.",
-    project: "ip-mlz-no",
-    linkText: "110 lines of Go",
-  },
-  {
-    title: "Everything as code.",
-    text: "From the GCP project to the Dock settings on my Mac.",
-    project: "dotfiles",
-    linkText: "dotfiles",
-  },
-  {
-    title: "Every choice has a price.",
-    text: "I write it down next to the decision.",
-    project: "analytics",
-    linkText: "the trade-offs",
-  },
-];
-
 const jsonLd = {
   "@graph": [
     {
@@ -222,25 +194,6 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
             from. It’s an app for running, walking and strength, for people who
             train because they like it, not to win.
           </p>
-        </div>
-        <div class="about-principles">
-          <h3 class="label principles-title">How I work</h3>
-          <ul class="principles">
-            {
-              principles.map(({ title, text, project, linkText }) => (
-                <li>
-                  <strong>{title}</strong> {text}{" "}
-                  <a
-                    href={`/work/${project}`}
-                    data-mlz-event="about-principle"
-                    data-mlz-event-project={project}
-                  >
-                    {linkText} →
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
         </div>
         <dl class="facts">
           <div>
