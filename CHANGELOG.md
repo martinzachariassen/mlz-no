@@ -8,6 +8,27 @@ The brand baseline in `public/brand/` is versioned separately, with
 `brand-vX.Y.Z` tags (see [`BRAND.md`](public/brand/BRAND.md)). This
 release moves it to `brand-v2.0.0`.
 
+## [2.0.1] - 2026-12-16
+
+A content pass over the whole site.
+
+### Added
+
+- A case study for mlz.no itself under `/work/` (#117).
+- Lyng on `/projects` (#117).
+
+### Changed
+
+- About, `/now` and the case studies are rewritten in a plainer first-person
+  voice, with facts and figures checked against their sources (#117).
+- Dependencies: Astro 7.5.1, Biome 2.6.10, firebase-tools 15.39.0 and
+  jdx/mise-action (#115, #118).
+
+### Removed
+
+- The "How I work" list in About, and its `about-principle` click event
+  (#117).
+
 ## [2.0.0] - 2026-12-08
 
 The rebrand: mlz.no goes from one page to a small site, built with Astro on
@@ -285,6 +306,7 @@ served via Firebase Hosting, with dark/light theming, a terminal easter egg
 on the 404 page, and security headers and cache policy declared in
 `firebase.json`.
 
+[2.0.1]: https://github.com/martinzachariassen/mlz-no/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.2...v2.0.0
 [1.3.2]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.0...v1.3.1
