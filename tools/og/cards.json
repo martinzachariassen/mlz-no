@@ -1,0 +1,242 @@
+{
+  "specimens": {
+    "domeneshop": "<div class=\"tag\">Claude · domeneshop-mcp</div><div class=\"ask\">Point blog.example.no at 203.0.113.10</div><div class=\"gap\"></div><div class=\"ok\">dns_record_create</div><div>&nbsp;&nbsp;A&nbsp;&nbsp;blog → 203.0.113.10</div><div class=\"rows\"><div class=\"row\"><span>tools</span><b>17</b></div></div><div class=\"gap\"></div><div class=\"cmd\">npx -y domeneshop-mcp</div>",
+    "dotfiles": "<div class=\"tag\">zsh · ~/dotfiles</div><div class=\"cmd\">dot apply</div><div class=\"ok\">apps · zsh · git · ssh</div><div class=\"ok\">macos-defaults · …</div><div class=\"gap\"></div><div class=\"cmd\">dot doctor</div><div class=\"ok\">12 modules match</div>",
+    "analytics": "<div class=\"tag\">Tracking script, gzipped</div><div class=\"big\">1.1<em> KB</em></div><div class=\"rows\"><div class=\"row\"><span>cookies</span><b>0</b></div><div class=\"row\"><span>stored IPs</span><b>0</b></div><div class=\"row\"><span>runs as</span><b>1 Go binary</b></div></div>",
+    "ip": "<div class=\"tag\">Your public IP</div><div class=\"ip\">203.0.113.7</div><div class=\"gap\"></div><div><kbd>C</kbd> copy &nbsp;<kbd>R</kbd> CIDR</div><div class=\"rows\"><div class=\"row\"><span>caller IPs stored</span><b>none</b></div></div>",
+    "tap": "<div class=\"tag\">zsh · homebrew</div><div class=\"cmd\">brew tap martinzachariassen/tap</div><div class=\"gap\"></div><div class=\"cmd\">brew install domeneshop-mcp</div><div class=\"ok\">domeneshop-mcp installed</div>",
+    "mlzno": "<div class=\"tag\">The stack</div><div class=\"rows\"><div class=\"row\"><span>site</span><b>Astro, static</b></div><div class=\"row\"><span>hosting</span><b>Firebase</b></div><div class=\"row\"><span>setup</span><b>Terraform</b></div><div class=\"row\"><span>inline code</span><b>none</b></div></div>"
+  },
+  "cards": [
+    {
+      "id": "home",
+      "kind": "home",
+      "title": "Martin<br>Zachariassen",
+      "eyebrow": "Personal site",
+      "lede": "Backend developer & architect / Oslo, Norway",
+      "url": "mlz.no",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/og.png",
+          "og"
+        ]
+      ]
+    },
+    {
+      "id": "projects",
+      "kind": "page",
+      "title": "Everything I’ve ",
+      "em": "made",
+      "eyebrow": "Work",
+      "lede": "Projects / Martin Zachariassen",
+      "url": "mlz.no/projects",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/projects.png",
+          "og"
+        ]
+      ]
+    },
+    {
+      "id": "now",
+      "kind": "page",
+      "title": "What I’m doing ",
+      "em": "now",
+      "eyebrow": "Now",
+      "lede": "Now / Martin Zachariassen",
+      "url": "mlz.no/now",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/now.png",
+          "og"
+        ]
+      ]
+    },
+    {
+      "id": "now-archive",
+      "kind": "page",
+      "title": "What I was doing ",
+      "em": "then",
+      "eyebrow": "Now / Archive",
+      "lede": "Now / Martin Zachariassen",
+      "url": "mlz.no/now",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/now-archive.png",
+          "og"
+        ]
+      ]
+    },
+    {
+      "id": "mlz-no",
+      "kind": "project",
+      "title": "mlz",
+      "em": ".no",
+      "eyebrow": "Personal site / Astro",
+      "lede": "My homepage. Static Astro on Firebase Hosting, set up as Terraform.",
+      "url": "mlz.no/work/mlz-no",
+      "repo": "mlz-no",
+      "specimen": "mlzno",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/work-mlz-no.png",
+          "og"
+        ],
+        [
+          "mlz-no",
+          ".github/assets/social-preview.png",
+          "github"
+        ]
+      ]
+    },
+    {
+      "id": "domeneshop-mcp",
+      "kind": "project",
+      "title": "domeneshop",
+      "em": "-mcp",
+      "eyebrow": "MCP server / TypeScript",
+      "lede": "Manage Domeneshop domains and DNS by asking your AI assistant.",
+      "url": "mlz.no/work/domeneshop-mcp",
+      "repo": "domeneshop-mcp",
+      "specimen": "domeneshop",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/work-domeneshop-mcp.png",
+          "og"
+        ],
+        [
+          "domeneshop-mcp",
+          ".github/assets/social-preview.png",
+          "github"
+        ]
+      ]
+    },
+    {
+      "id": "dotfiles",
+      "kind": "project",
+      "title": "dot",
+      "em": "files",
+      "eyebrow": "macOS / Bash 5",
+      "lede": "My Mac as code. One command sets it up, another checks it still matches.",
+      "url": "mlz.no/work/dotfiles",
+      "repo": "dotfiles",
+      "specimen": "dotfiles",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/work-dotfiles.png",
+          "og"
+        ],
+        [
+          "dotfiles",
+          ".github/assets/social-preview.png",
+          "github"
+        ]
+      ]
+    },
+    {
+      "id": "analytics",
+      "kind": "project",
+      "title": "analytics",
+      "em": ".mlz.no",
+      "eyebrow": "Web analytics / Go + React",
+      "lede": "Cookie-free web analytics you can host yourself.",
+      "url": "analytics.mlz.no",
+      "repo": "analytics-mlz-no",
+      "specimen": "analytics",
+      "out": [
+        [
+          "analytics-mlz-no",
+          "apps/web/public/og-image.png",
+          "og"
+        ],
+        [
+          "analytics-mlz-no",
+          ".github/assets/social-preview.png",
+          "github"
+        ]
+      ]
+    },
+    {
+      "id": "analytics-case",
+      "kind": "project",
+      "title": "analytics",
+      "em": ".mlz.no",
+      "eyebrow": "Case study / Analytics",
+      "lede": "Web analytics that never sets a cookie.",
+      "url": "mlz.no/work/analytics",
+      "specimen": "analytics",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/work-analytics.png",
+          "og"
+        ]
+      ]
+    },
+    {
+      "id": "ip",
+      "kind": "project",
+      "title": "ip",
+      "em": ".mlz.no",
+      "eyebrow": "What is my IP",
+      "lede": "Your public IPv4 or IPv6 address, one click to copy.",
+      "url": "ip.mlz.no",
+      "repo": "ip-mlz-no",
+      "specimen": "ip",
+      "out": [
+        [
+          "ip-mlz-no",
+          "public/assets/social/og.png",
+          "og"
+        ],
+        [
+          "ip-mlz-no",
+          ".github/assets/social-preview.png",
+          "github"
+        ]
+      ]
+    },
+    {
+      "id": "ip-case",
+      "kind": "project",
+      "title": "ip",
+      "em": ".mlz.no",
+      "eyebrow": "Case study / Go + GCP",
+      "lede": "A “what is my IP” page with nothing else on it.",
+      "url": "mlz.no/work/ip-mlz-no",
+      "specimen": "ip",
+      "out": [
+        [
+          "mlz-no",
+          "public/assets/social/work-ip-mlz-no.png",
+          "og"
+        ]
+      ]
+    },
+    {
+      "id": "homebrew-tap",
+      "kind": "project",
+      "title": "homebrew",
+      "em": "-tap",
+      "eyebrow": "Homebrew tap / Ruby",
+      "lede": "Homebrew formulae for my tools, starting with domeneshop-mcp.",
+      "url": "github.com/martinzachariassen/homebrew-tap",
+      "repo": "homebrew-tap",
+      "specimen": "tap",
+      "out": [
+        [
+          "homebrew-tap",
+          ".github/assets/social-preview.png",
+          "github"
+        ]
+      ]
+    }
+  ]
+}

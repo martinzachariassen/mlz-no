@@ -48,3 +48,6 @@ Thumbs.db
 
 # Astro
 .astro/
+
+# Social cards rendered for the other repos by scripts/og.js
+tools/og/out/
