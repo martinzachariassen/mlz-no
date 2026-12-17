@@ -1,63 +1,39 @@
-// Renders the Open Graph cards in public/assets/social/ from tools/og/og.html
-// with headless Chrome: og.png for the home page and one card per section
-// and case study, named as Base.astro's `image` prop expects them. macOS
-// Chrome path by default (set CHROME elsewhere); the PNGs are committed, so
-// this runs when a case study is added or the design changes.
+// Renders every mlz social card listed in tools/og/cards.json from
+// tools/og/og.html with headless Chrome. Each card lists its PNGs as
+// [repo, path, size]: mlz-no's own are written in place (public/assets/social/
+// for Base.astro's `image` prop, .github/assets/ for the GitHub social
+// preview); the other repos' go to tools/og/out/<repo>/<path>, to be copied
+// into those repos. macOS Chrome path by default (set CHROME elsewhere); the
+// PNGs are committed, so this runs when a card or the design changes.
 //
-//   bun run og
+//   bun run og            every card
+//   bun run og ip home    only these card ids
 
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
-const OUT = join(ROOT, "public/assets/social");
+const OUT = join(ROOT, "tools/og/out");
 const WORK = join(ROOT, "src/content/work");
 const CHROME =
   process.env.CHROME ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const SIZES = { og: [1200, 630], github: [1280, 640] };
 
-// The h1 of each page, so the card reads like the page it links to.
-const cards = [
-  { file: "og.png" },
-  {
-    file: "projects.png",
-    title: "Everything I’ve ",
-    em: "made",
-    eyebrow: "Work / Martin Zachariassen",
-    path: "/projects",
-  },
-  {
-    file: "now.png",
-    title: "What I’m doing ",
-    em: "now",
-    eyebrow: "Now / Martin Zachariassen",
-    path: "/now",
-  },
-  {
-    file: "now-archive.png",
-    title: "What I was doing ",
-    em: "then",
-    eyebrow: "Now / Martin Zachariassen",
-    path: "/now",
-  },
-];
+const { cards } = await Bun.file(join(ROOT, "tools/og/cards.json")).json();
 
-for (const name of readdirSync(WORK)
-  .filter((f) => f.endsWith(".md"))
-  .sort()) {
-  const id = name.slice(0, -3);
-  const source = await Bun.file(join(WORK, name)).text();
-  const match = source.match(/^---\n([\s\S]*?)\n---/);
-  if (!match) throw new Error(`${name}: no frontmatter`);
-  const data = Bun.YAML.parse(match[1]);
-  cards.push({
-    file: `work-${id}.png`,
-    title: data.title,
-    em: data.titleEm ?? "",
-    eyebrow: "Case study / Martin Zachariassen",
-    path: `/work/${id}`,
-  });
+// Every case study needs its card, or its page links an image that isn't there.
+const rendered = new Set(
+  cards.flatMap((card) => card.out.map(([repo, path]) => `${repo}/${path}`)),
+);
+for (const name of readdirSync(WORK).filter((f) => f.endsWith(".md"))) {
+  const card = `mlz-no/public/assets/social/work-${name.slice(0, -3)}.png`;
+  if (!rendered.has(card)) throw new Error(`tools/og/cards.json: no ${card}`);
 }
+
+const only = new Set(process.argv.slice(2));
+const unknown = [...only].filter((id) => !cards.some((c) => c.id === id));
+if (unknown.length) throw new Error(`unknown card: ${unknown.join(", ")}`);
 
 // Serve the repo root, as tools/og/og.html links /public/brand/tokens.css.
 const server = Bun.serve({
@@ -85,22 +61,23 @@ async function run(cmd) {
 }
 
 try {
-  for (const { file, ...query } of cards) {
-    const url = `http://127.0.0.1:${server.port}/tools/og/og.html`;
-    const search = Object.keys(query).length
-      ? `?${new URLSearchParams(query)}`
-      : "";
-    await run([
-      CHROME,
-      "--headless",
-      "--hide-scrollbars",
-      "--window-size=1200,630",
-      "--force-device-scale-factor=1",
-      "--virtual-time-budget=4000",
-      `--screenshot=${join(OUT, file)}`,
-      url + search,
-    ]);
-    console.log(`  public/assets/social/${file}`);
+  for (const card of cards.filter((c) => !only.size || only.has(c.id))) {
+    for (const [repo, path, size] of card.out) {
+      const [width, height] = SIZES[size];
+      const file = repo === "mlz-no" ? join(ROOT, path) : join(OUT, repo, path);
+      mkdirSync(dirname(file), { recursive: true });
+      await run([
+        CHROME,
+        "--headless",
+        "--hide-scrollbars",
+        `--window-size=${width},${height}`,
+        "--force-device-scale-factor=1",
+        "--virtual-time-budget=4000",
+        `--screenshot=${file}`,
+        `http://127.0.0.1:${server.port}/tools/og/og.html?id=${card.id}&size=${size}`,
+      ]);
+      console.log(`  ${repo}/${path}`);
+    }
   }
 } finally {
   server.stop(true);

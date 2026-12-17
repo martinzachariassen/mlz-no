@@ -1,12 +1,13 @@
 <!doctype html>
-<!-- Source for the cards in public/assets/social/ (1200×630), rendered by
-     scripts/og.js. Not deployed — it lives outside public/. Uses the brand
-     tokens and fonts (public/brand/tokens.css, light theme), so regenerate
-     them when those change. See README → "Regenerate the social cards". -->
+<!-- Source for every mlz social card, rendered by scripts/og.js with headless
+     Chrome: 1200×630 for og:image, 1280×640 for a GitHub social preview. The
+     card is picked with ?id=…&size=og|github from cards.json; the layout is
+     fluid so both sizes work. Not deployed — it lives outside public/. Uses
+     the brand tokens and fonts (light theme), so re-render when they change. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>mlz.no social card</title>
+    <title>mlz social card</title>
     <link rel="stylesheet" href="/public/brand/tokens.css" />
     <style>
       * {
@@ -16,8 +17,8 @@
       html,
       body {
         margin: 0;
-        width: 1200px;
-        height: 630px;
+        width: 100vw;
+        height: 100vh;
         overflow: hidden;
         background: var(--bg);
         color: var(--fg);
@@ -25,11 +26,18 @@
       }
 
       .card {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
         width: 100%;
         height: 100%;
-        padding: 64px 80px 0;
+        padding: 60px 84px 0;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
       }
 
       .brand {
@@ -39,11 +47,11 @@
       }
 
       .brand svg {
-        width: 40px;
-        height: 40px;
+        width: 42px;
+        height: 42px;
       }
 
-      .brand-word {
+      .word {
         font-weight: 700;
         font-size: 34px;
         letter-spacing: -0.03em;
@@ -53,124 +61,282 @@
         color: var(--accent);
       }
 
+      .label {
+        font-weight: 500;
+        font-size: 20px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--fg-secondary);
+        white-space: nowrap;
+      }
+
+      .label .accent {
+        margin-inline: 12px;
+      }
+
       main {
-        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 56px;
+      }
+
+      .copy {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: 36px;
+        gap: 28px;
       }
 
       h1 {
         margin: 0;
         font-family: var(--font-display);
-        font-style: italic;
-        font-weight: 500;
-        font-variation-settings: "opsz" 72;
-        font-size: 128px;
-        line-height: 0.96;
-      }
-
-      /* A page card: the page's own h1, set like .display on the site. */
-      h1.page {
-        font-style: normal;
         font-weight: 400;
+        font-size: 150px;
+        line-height: 0.92;
         letter-spacing: -0.022em;
         text-wrap: balance;
       }
 
-      h1.page em {
+      h1 em {
         font-style: italic;
         color: var(--accent);
       }
 
-      .eyebrow {
+      .lede {
         margin: 0;
-        font-size: 22px;
-        letter-spacing: 0.32em;
-        text-transform: uppercase;
+        max-width: 22em;
+        font-family: var(--font-sans);
+        font-size: 30px;
+        line-height: 1.32;
+        color: var(--fg-secondary);
+        text-wrap: pretty;
+      }
+
+      /* The project's own object: a terminal, a number, a stack. */
+      .specimen {
+        width: 430px;
+        padding: 28px 30px;
+        background: var(--card);
+        border: 1.5px solid var(--fg);
+        border-radius: var(--radius);
+        box-shadow: 12px 12px 0 var(--tint);
+        font-size: 21px;
+        line-height: 1.6;
         color: var(--fg-secondary);
       }
 
-      .eyebrow .accent {
+      .specimen .tag {
+        margin-bottom: 14px;
+        font-weight: 500;
+        font-size: 15px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--fg-muted);
+      }
+
+      .specimen .cmd {
+        color: var(--fg);
+        font-weight: 600;
+      }
+
+      .specimen .cmd::before {
+        content: "$ ";
+        color: var(--accent);
+      }
+
+      .specimen .ok::before {
+        content: "✓ ";
+        color: var(--accent);
+      }
+
+      .specimen .ask {
+        color: var(--fg);
+        font-family: var(--font-sans);
+        font-size: 23px;
+        line-height: 1.35;
+      }
+
+      .specimen .ask::before {
+        content: "› ";
+        color: var(--accent);
+      }
+
+      .specimen .gap {
+        height: 14px;
+      }
+
+      .specimen .big {
+        font-family: var(--font-display);
+        font-size: 124px;
+        line-height: 0.95;
+        color: var(--fg);
+        letter-spacing: -0.02em;
+      }
+
+      .specimen .big em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .specimen .ip {
+        font-weight: 600;
+        font-size: 50px;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        color: var(--fg);
+      }
+
+      .specimen .rows {
+        margin-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+
+      .specimen .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .specimen .row b {
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      kbd {
+        padding: 0 8px;
+        border: 1.5px solid var(--fg);
+        border-radius: var(--radius);
+        font: inherit;
+        font-weight: 600;
+        color: var(--fg);
+      }
+
+      /* Home and page cards: no specimen, the title carries the card. */
+      .project h1 {
+        white-space: nowrap;
+      }
+
+      .solo main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .solo h1 {
+        font-size: 136px;
+      }
+
+      .home h1 {
+        font-style: italic;
+        font-size: 150px;
+        line-height: 0.95;
+      }
+
+      .solo .lede {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        max-width: none;
+      }
+
+      .solo .lede .accent {
         margin-inline: 14px;
       }
 
       footer {
         display: flex;
         justify-content: space-between;
-        padding: 26px 0 30px;
+        padding: 24px 0 30px;
         border-top: 1px solid var(--border);
-        font-size: 18px;
-        letter-spacing: 0.2em;
+        font-size: 19px;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--fg-secondary);
+      }
+
+      footer .url {
+        text-transform: none;
+        letter-spacing: 0.04em;
+        color: var(--fg);
       }
     </style>
   </head>
   <body>
-    <div class="card">
-      <header class="brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="6" fill="currentColor" />
-          <polygon
-            points="7,25 7,7 11.5,7 16,18.5 20.5,7 25,7 25,25"
-            fill="var(--bg)"
-          />
-        </svg>
-        <span class="brand-word">mlz<span class="accent">.</span></span>
+    <div class="card" id="card">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="6" fill="#101214" />
+            <polygon
+              points="7,25 7,7 11.5,7 16,18.5 20.5,7 25,7 25,25"
+              fill="#ebeff2"
+            />
+          </svg>
+          <span class="word">mlz<span class="accent">.</span></span>
+        </div>
+        <span class="label" id="eyebrow"></span>
       </header>
-
       <main>
-        <h1>Martin<br />Zachariassen</h1>
-        <p class="eyebrow">
-          Backend developer &amp; architect<span class="accent">/</span>Oslo, Norway
-        </p>
+        <div class="copy">
+          <h1 id="title"></h1>
+          <p class="lede" id="lede"></p>
+        </div>
       </main>
-
       <footer>
-        <span>mlz.no</span>
+        <span class="url" id="url"></span>
         <span>59.9°N · 10.7°E</span>
       </footer>
     </div>
 
-    <!-- Without a query this is the home card. scripts/og.js renders the page
-         cards with ?title=…&em=…&eyebrow=A / B&path=/work/x. -->
-    <script>
-      const query = new URLSearchParams(location.search);
-      if (query.has("title")) {
-        const h1 = document.querySelector("h1");
-        h1.className = "page";
-        h1.replaceChildren(query.get("title"));
-        if (query.get("em")) {
-          const em = document.createElement("em");
-          em.textContent = query.get("em");
-          h1.append(em);
+    <script type="module">
+      {
+        const { specimens, cards } = await (await fetch("cards.json")).json();
+        const query = new URLSearchParams(location.search);
+        const card = cards.find((c) => c.id === query.get("id")) ?? cards[0];
+        const size = query.get("size") === "github" ? "github" : "og";
+        const root = document.getElementById("card");
+        const slashed = (text) =>
+          text
+            .split(" / ")
+            .map((part) => part.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`))
+            .join('<span class="accent">/</span>');
+
+        document.getElementById("eyebrow").innerHTML = slashed(card.eyebrow);
+        document.getElementById("title").innerHTML = card.em
+          ? `${card.title}<em>${card.em}</em>`
+          : card.title;
+        const lede = document.getElementById("lede");
+        if (card.kind === "project") lede.textContent = card.lede;
+        else lede.innerHTML = slashed(card.lede);
+        document.getElementById("url").textContent =
+          size === "github" && card.repo
+            ? `github.com/martinzachariassen/${card.repo}`
+            : card.url;
+
+        if (card.kind === "project") {
+          const spec = document.createElement("div");
+          spec.className = "specimen";
+          spec.innerHTML = specimens[card.specimen];
+          document.querySelector("main").append(spec);
+        } else {
+          root.classList.add("solo");
         }
-
-        const eyebrow = document.querySelector(".eyebrow");
-        eyebrow.replaceChildren();
-        (query.get("eyebrow") ?? "").split(" / ").forEach((part, i) => {
-          if (i > 0) {
-            const slash = document.createElement("span");
-            slash.className = "accent";
-            slash.textContent = "/";
-            eyebrow.append(slash);
-          }
-          eyebrow.append(part);
-        });
-
-        document.querySelector("footer span").textContent =
-          `mlz.no${query.get("path") ?? ""}`;
+        root.classList.add(card.kind);
 
         // Shrink a long title until it fits on two lines.
         document.fonts.ready.then(() => {
-          let size = 128;
-          h1.style.fontSize = `${size}px`;
-          while (h1.offsetHeight > size * 0.96 * 2 + 1 && size > 64) {
-            size -= 4;
-            h1.style.fontSize = `${size}px`;
+          const h1 = document.getElementById("title");
+          let px = parseFloat(getComputedStyle(h1).fontSize);
+          const lh = parseFloat(getComputedStyle(h1).lineHeight) / px;
+          const tooBig = () =>
+            card.kind === "project"
+              ? h1.scrollWidth > h1.clientWidth
+              : h1.offsetHeight > px * lh * 2 + 2;
+          while (tooBig() && px > 72) {
+            px -= 4;
+            h1.style.fontSize = `${px}px`;
           }
+          document.body.dataset.ready = "1";
         });
       }
     </script>

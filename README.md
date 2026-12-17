@@ -180,14 +180,26 @@ in `BRAND.md` are generated and committed. Don't edit them by hand; CI runs
 <details>
 <summary><strong>Regenerate the social cards</strong></summary>
 
-The 1200×630 Open Graph images in `public/assets/social/` are rendered from
-[`tools/og/og.html`](tools/og/og.html) using the site's tokens and fonts (light
-theme): `og.png` for the home page, and one card for Work, Now and each case
-study. Regenerate them when the design changes or a case study is added
-(`verify.sh` fails if a page points at a card that doesn't exist):
+Every mlz social card, for this site and for the other mlz repos, is rendered
+from [`tools/og/og.html`](tools/og/og.html) using the site's tokens and fonts
+(light theme). The text of each card, and the PNGs made from it, are listed in
+[`tools/og/cards.json`](tools/og/cards.json):
+
+- 1200×630 Open Graph images in `public/assets/social/`: `og.png` for the home
+  page, and one card for Work, Now and each case study.
+- `.github/assets/social-preview.png` (1280×640), uploaded by hand under the
+  repo's Settings → Social preview (GitHub has no API for it).
+- The other repos' cards (ip.mlz.no, analytics.mlz.no and the GitHub previews
+  of domeneshop-mcp, dotfiles and homebrew-tap) in `tools/og/out/<repo>/`,
+  ignored by git: copy each into its repo at the same path.
+
+Regenerate them when the design changes or a case study is added (`bun run og`
+fails if a case study has no card, and `verify.sh` if a page points at a card
+that doesn't exist):
 
 ```sh
-bun run og   # headless Chrome; set CHROME if it isn't in /Applications
+bun run og           # headless Chrome; set CHROME if it isn't in /Applications
+bun run og ip home   # only these card ids
 ```
 
 </details>
