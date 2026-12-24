@@ -4,13 +4,14 @@ data "github_user" "owner" {
 
 resource "github_repository" "this" {
   name         = var.github_repo
-  description  = "Personal homepage for mlz.no. A static Astro site on Firebase Hosting, with the setup (GCP, domain, keyless GitHub deploy) as Terraform."
+  description  = "Source for mlz.no, Martin Zachariassen's personal website. A static Astro site on Firebase Hosting with a strict CSP, and all of its infrastructure (GCP, domain, keyless GitHub deploys) in Terraform."
   homepage_url = "https://${var.domain}"
   visibility   = "public"
   topics = [
     "astro", "content-security-policy", "firebase-hosting", "github-actions",
-    "infrastructure-as-code", "personal-website",
-    "security-headers", "static-site", "terraform", "workload-identity-federation",
+    "google-cloud", "infrastructure-as-code", "personal-website", "portfolio",
+    "security-headers", "static-site", "terraform", "typescript",
+    "workload-identity-federation",
   ]
 
   has_issues      = true
