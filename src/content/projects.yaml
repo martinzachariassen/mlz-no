@@ -37,7 +37,7 @@
 
 - id: lyng
   name: Lyng
-  description: My first app, for Apple Watch and iPhone. Running, walking and strength, on screens you can read at a glance. In TestFlight.
+  description: My first app, for Apple Watch and iPhone. Records every kind of workout, from running to strength, and shows how you’re doing against your usual self. No account, no server. In TestFlight.
   stack: [Swift, SwiftUI, watchOS]
   category: tools
   url: https://mlz.no/now
