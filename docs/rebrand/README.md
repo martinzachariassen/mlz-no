@@ -415,6 +415,9 @@ sections themselves are left as they were approved.
 From the UI refresh in
 [#134](https://github.com/martinzachariassen/mlz-no/issues/134):
 
+- **The menu** has About and is there on phones too, where the mark replaces
+  the lockup. **The hero** starts with the portrait, name and role on a phone,
+  and the email button says "Copy hi@mlz.no".
 - **Selected work** is one lead project and a card for each of the others,
   all visible at once, instead of a carousel. Nothing moves by itself; the
   lead's session replays on request.

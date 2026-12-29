@@ -3,8 +3,8 @@
 // projects.yaml lists them. The first is the lead, with its session finished
 // in a window frame and a button to replay it; the rest are cards.
 //
-// A card's picture is its cardImage, else its cardVisual, else the first
-// lines of its session. It is decorative, and hidden on a phone, where the
+// A card's picture is its cardImage, else its cardVisual, else the
+// command or prompt its session starts with. It is decorative, and hidden on a phone, where the
 // text and the number are what fit.
 import { Picture } from "astro:assets";
 import { getEntry } from "astro:content";
@@ -22,7 +22,6 @@ if (!lead?.data.session) {
 }
 const leadProject = (await getEntry(lead.data.project)).data;
 const leadName = `${lead.data.title}${lead.data.titleEm}`;
-const TERMINAL_LINES = 3;
 ---
 
 <article class="lead" data-reveal>
@@ -96,19 +95,15 @@ const TERMINAL_LINES = 3;
             <span class="card-address">203.0.113.42</span>
           ) : data.cardVisual === "lockup" ? (
             <>
-              <img class="card-lockup light-only" src="/brand/logo/crown-lockup-horizontal-light.svg" width="173" height="52" alt="" loading="lazy" />
-              <img class="card-lockup dark-only" src="/brand/logo/crown-lockup-horizontal-dark.svg" width="173" height="52" alt="" loading="lazy" />
+              <img class="light-only" src="/brand/logo/crown-lockup-horizontal-light.svg" width="173" height="52" alt="" loading="lazy" />
+              <img class="dark-only" src="/brand/logo/crown-lockup-horizontal-dark.svg" width="173" height="52" alt="" loading="lazy" />
             </>
           ) : (
-            data.session && (
-              <div class="card-terminal">
-                <span><b>&gt;</b> {data.sessionPrompt}</span>
-                {data.session.slice(0, TERMINAL_LINES).map(({ tool, time }) => (
-                  <span class="card-terminal-line">
-                    <b>■</b> <span>{tool}</span> <i>{time} ✓</i>
-                  </span>
-                ))}
-              </div>
+            data.sessionPrompt && (
+              <span class="card-command">
+                <b>&gt;</b> {data.sessionPrompt}
+                <i />
+              </span>
             )
           )}
         </div>
