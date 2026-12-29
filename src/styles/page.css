@@ -13,6 +13,9 @@
 }
 
 .crumb a {
+  display: inline-block;
+  margin-block: -14px;
+  padding-block: 14px;
   color: var(--fg-secondary);
   text-decoration: none;
   transition: color 0.2s var(--ease);

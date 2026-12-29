@@ -21,7 +21,9 @@ const projects = defineCollection({
 
 // One Markdown file per case study, all rendered by src/pages/work/[slug].astro.
 // The body holds exactly three `##` sections, Problem, Approach and Outcome,
-// in that order: every case study has the same structure.
+// in that order: every case study has the same structure. Inside them, `###`
+// headings split the text, and Approach has the three decisions that mattered
+// most in one table and the rest in a second, folded in <details>.
 const work = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/content/work" }),
   schema: ({ image }) =>
@@ -42,6 +44,8 @@ const work = defineCollection({
         // Without one, the page has no screenshot.
         screenshot: image().optional(),
         screenshotAlt: z.string().optional(),
+        // On a phone, show only the top left corner, large enough to read.
+        screenshotCrop: z.boolean().default(false),
         // Instead of a screenshot or a session: the animated mlz. lockup
         // (src/components/BannerDemo.astro) in the window frame.
         demo: z.enum(["banner"]).optional(),
@@ -73,8 +77,10 @@ const work = defineCollection({
         cardText: z.string(),
         cardStat: z.string(),
         cardStatLabel: z.string(),
-        // Problem, Approach and Outcome in one line each.
+        // The short version at the top of the case study, in one line each.
+        // cardFirstTry is an attempt that was dropped, if there was one.
         cardProblem: z.string(),
+        cardFirstTry: z.string().optional(),
         cardApproach: z.string(),
         cardOutcome: z.string(),
         // The picture on the card, with a dark-theme version if there is one.

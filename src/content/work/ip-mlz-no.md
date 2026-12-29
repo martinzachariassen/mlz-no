@@ -53,14 +53,24 @@ the GCP project to the custom domain and the GitHub repo settings, is
 Terraform. I had set most of it up by clicking around first, so it was
 imported into Terraform as it stood rather than rebuilt.
 
+### The three decisions that shaped it
+
+| Decision                           | Why                                                                                                                                                                              |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| About 110 lines of Go              | Standard library only, so no dependencies to patch. It runs on Cloud Run behind a Hosting rewrite, on the same origin as the page.                                               |
+| A cost ceiling, not a rate limiter | One instance at most and a 10 second timeout cap the worst-case bill. A real rate limiter needs shared state or a paid firewall. The downside: a flood slows `/ip` for everyone. |
+| Never trust the header             | The raw Cloud Run URL is public, and there `X-Forwarded-For` is whatever the caller sends. The service parses it with `net/netip` and refuses anything that isn’t an address.    |
+
+<details>
+<summary>Show the other 3 decisions</summary>
+
 | Decision                              | Why                                                                                                                                                                                |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | One thing, fitted to any screen       | The address fills the screen, and a long IPv6 wraps onto two lines on a phone. Click or press C to copy, R for CIDR. Turn on a VPN and the digits scramble into the new address.   |
-| About 110 lines of Go                 | Standard library only, so no dependencies to patch. It runs on Cloud Run behind a Hosting rewrite, on the same origin as the page.                                                 |
-| A cost ceiling, not a rate limiter    | One instance at most and a 10 second timeout cap the worst-case bill. A real rate limiter needs shared state or a paid firewall. The downside: a flood slows `/ip` for everyone.   |
-| Never trust the header                | The raw Cloud Run URL is public, and there `X-Forwarded-For` is whatever the caller sends. The service parses it with `net/netip` and refuses anything that isn’t an address.      |
 | Headers as config, proven by a script | CSP, HSTS and cache rules live in `firebase.json`. `verify.sh` boots its own Hosting emulator and checks them there, and CI, the deploy and my laptop all run the same file.       |
 | No keys anywhere                      | GitHub signs in to Google Cloud through Workload Identity Federation. The deploy account can ship but can’t grant itself project roles, and the service runs with no roles at all. |
+
+</details>
 
 ## It does one thing, and it taught me the cloud.
 
@@ -70,6 +80,8 @@ sign-in from GitHub quietly broke. I only found out when the next deploy to
 production failed. Now it matches on the repo’s numeric ID, so a rename can’t
 do that again, and a weekly job checks the sign-in before I need it.
 
+### The limiter that wasn’t worth having
+
 The best lesson came from a review on the morning of 23 October. On the raw
 URL any string went through as `X-Forwarded-For`, was echoed back, and became a
 key in the rate limiter. With a few KB per key, the limiter could outgrow the
@@ -78,35 +90,41 @@ the limiter was worth having at all. It wasn’t. Seven pull requests later,
 before lunch, the limiter was gone, the function was rewritten in Go on Cloud
 Run, and v2.0.0 was out.
 
-Cloud Run was a playground here. Hosting rewrites, service accounts with no
-roles, keyless deploys and scaling to zero all went straight into
-analytics.mlz.no, which is a much heavier service.
+Hosting rewrites, service accounts with no roles, keyless deploys and scaling
+to zero all went straight from here into analytics.mlz.no, which is a much
+heavier service.
 
-Then the page got smaller. Version 2.1.0 added hex and binary views, a
-glitching footer and a curl command. On 4 December, 2.2.0 took them all out
-again. It got what the rest of mlz.no has instead: the brand colours, the same
-theme switch, and cookie-free counting with analytics.mlz.no, where a copy is
-counted but the address never is. Cloud Run’s request log for the service is
-excluded too, so the address isn’t stored anywhere.
+### Then the page got smaller
+
+Version 2.1.0 added hex and binary views, a glitching footer and a curl
+command. On 4 December, 2.2.0 took them all out again. It got what the rest of
+mlz.no has instead: the brand colours, the same theme switch, and cookie-free
+counting with analytics.mlz.no, where a copy is counted but the address never
+is. Cloud Run’s request log for the service is excluded too, so the address
+isn’t stored anywhere.
+
+### Auditing my own code
 
 On 16 December I audited it the way I would audit someone else’s code, and
 filed ten issues before breakfast. The worst was an irony: when the lookup
 failed, the page scrambled through random digits forever, so a glance or a
 screenshot read as “my IP is 1.4.9.1”. A page whose only job is your address
-must never show a wrong one. Now a failure, or an answer that doesn’t look like
-an address, settles on a placeholder that can’t be mistaken for one, and stops
-moving.
+must never show a wrong one. Now a failure settles on a placeholder that can’t
+be mistaken for an address, and stops moving.
 
-The checks had gaps too, and that was the real lesson. If an old emulator still
-held the port, `verify.sh` ran every check against it and passed. Lint passed on
-Go that didn’t compile. And `/ip/` with a trailing slash got Go’s bare 404 with
-none of the headers, cached by the CDN for ten minutes, which the emulator never
-showed because it adds the headers itself. A check is only worth what it
-actually tests. So `verify.sh` now refuses a server it didn’t start, and the
-service sets its own headers on every response instead of trusting Hosting to.
-The same pass made the page readable, not just visible: a heading for screen
-readers, the hint at full contrast, a confirmation that wraps at 400 % zoom,
-and without JavaScript a line linking to the plain-text `/ip` instead of an
-invisible button that loads forever.
+### Checks that checked nothing
+
+- If an old emulator still held the port, `verify.sh` ran every check against
+  it and passed. Now it refuses a server it didn’t start.
+- Lint passed on Go that didn’t compile.
+- `/ip/` with a trailing slash got Go’s bare 404 with none of the headers,
+  cached by the CDN for ten minutes. The emulator never showed it, because it
+  adds the headers itself. The service now sets its own on every response.
+
+A check is only worth what it actually tests. The same pass made the page
+readable, not just visible: a heading for screen readers, the hint at full
+contrast, a confirmation that wraps at 400 % zoom, and without JavaScript a
+line linking to the plain-text `/ip` instead of an invisible button that loads
+forever.
 
 I open it, the address is there, and one click copies it. That’s all I wanted.

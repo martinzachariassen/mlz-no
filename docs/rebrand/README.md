@@ -422,3 +422,6 @@ From the UI refresh in
   lines beside the project in the spotlight.
 - **About** starts with the way here in four steps, which replace the list of
   facts, and **contact** is one compact row.
+- **Case studies** open with a short version: problem, approach, outcome and
+  the three stats. Three decisions are shown and the rest are folded, and
+  every case study links to the previous and the next.

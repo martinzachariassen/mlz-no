@@ -36,11 +36,15 @@ I try things first. Between June and December it ran on Node, then Bun with
 Hono, then Vite and React, then Cloudflare Workers, then Firebase Hosting, then
 plain HTML with no build step, and now Astro.
 
+### Mostly the same lesson
+
 Each move taught me something, and most of the lessons were the same one. On
 Workers, the server was about a hundred lines that existed only to put headers
 on files, and it still sent no caching headers, no ETag and no compression. It
 also had a rate limiter keyed on `X-Forwarded-For`, a header anyone can fake.
 I learned that lesson again three months later on ip.mlz.no.
+
+### One page became several
 
 In December the site grew from one page into a small site: case studies,
 a project list, a /now page. That meant the same content in several places, and
@@ -53,15 +57,25 @@ I looked at ten developer sites I liked before designing anything, and tried
 three directions (editorial, bento and terminal) before picking one. The
 decisions underneath mattered more than the look, though.
 
+### The three decisions that shaped it
+
+| Decision                         | Why                                                                                                                                                                               |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No inline code at all            | The CSP is `style-src 'self'` and `script-src 'self'`. Astro’s own inlining is switched off, and I skipped view transitions because they inline scripts.                          |
+| A script that proves the headers | `verify.sh` boots the Hosting emulator on the build and checks headers, cache rules, clean URLs, the 404 page and that no inline code slipped in. CI runs it before every deploy. |
+| Everything as Terraform          | The project, the site, the domain, keyless deploys and the GitHub settings. It was all set up by hand first, then imported: 24 imports, nothing destroyed, then a clean plan.     |
+
+<details>
+<summary>Show the other 4 decisions</summary>
+
 | Decision                                | Why                                                                                                                                                                                 |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Astro, output static                    | Content repeats across pages and has to work without JavaScript. Next.js inlines a bootstrap script that breaks my CSP. Astro builds plain HTML files and nothing else.             |
-| No inline code at all                   | The CSP is `style-src 'self'` and `script-src 'self'`. Astro’s own inlining is switched off, and I skipped view transitions because they inline scripts.                            |
-| A script that proves the headers        | `verify.sh` boots the Hosting emulator on the build and checks headers, cache rules, clean URLs, the 404 page and that no inline code slipped in. CI runs it before every deploy.   |
 | Firebase Hosting, inside the free quota | Hosting serves static files from a CDN with my headers. The project is on the pay-as-you-go plan, but plain files stay inside Hosting’s free quota, so the bill has been $0 so far. |
-| Everything as Terraform                 | The project, the site, the domain, keyless deploys and the GitHub settings. It was all set up by hand first, then imported: 24 imports, nothing destroyed, then a clean plan.       |
 | The brand as a public contract          | Colours, fonts and logos come from one `tokens.json` under `/brand/`, and the build fails on text contrast under 4.5:1. My other sites use the same files from here.                |
 | My own analytics                        | Visits are counted by analytics.mlz.no instead of Umami. No cookies, so no banner, and the only third-party host the CSP allows is my own.                                          |
+
+</details>
 
 ## Smaller every time.
 
@@ -70,11 +84,15 @@ rules are last-match-wins, and Hosting caches for an hour unless you say
 otherwise. Some things only show up in production, so I wrote down where
 production and the emulator disagree.
 
+### My favourite bug
+
 Plenty has come and gone along the way. A terminal easter egg on the 404 page,
 a “Building since 2017” badge, a glitching logo that typed itself out: all
 removed. My favourite bug came with the rebrand. Sections faded in when 8% of
 them was on screen, which sounds harmless until a section is taller than 12.5
 screens. Then 8% never fits, and the section stays invisible forever.
+
+### Version 2.0.0
 
 The rebrand itself was built on its own branch, one pull request at a time, and
 went live as version 2.0.0 on 8 December. It’s also the first version where
