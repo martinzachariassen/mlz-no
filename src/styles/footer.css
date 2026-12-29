@@ -56,7 +56,7 @@
 /* Fingers need 44px, and room on both sides instead of the dots. */
 @media (max-width: 900px), (pointer: coarse) {
   .footer-row {
-    gap: 12px;
+    gap: 12px 32px;
   }
 
   .footer-sitemap {
