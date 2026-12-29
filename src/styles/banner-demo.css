@@ -17,16 +17,6 @@
   height: auto;
 }
 
-/* On a card the frame is much narrower than a case study page. Doubled up to
-   win over .feature-shot's display: block in home.css. */
-.feature-shot.banner-demo {
-  display: flex;
-}
-
-.feature-shot.banner-demo img {
-  width: 190%;
-}
-
 [data-theme="dark"] .banner-light,
 :root:not([data-theme="dark"]) .banner-dark {
   display: none;

@@ -13,14 +13,13 @@ license: MIT
 screenshot: ../../assets/work/analytics.png
 screenshotAlt: The dashboard overview for a demo site with synthetic traffic, showing visitors, visits and page views for the last 30 days, a daily visitors chart and the top pages and referrers.
 cardText: I wanted to know which pages people read, without a consent banner or a cookie in anyone’s browser.
+cardStat: 1.1 KB
+cardStatLabel: tracking script, no cookies
 cardProblem: Analytics tools are heavy, track people and force cookie banners.
 cardApproach: One Go binary, one SQLite file, a 1.1 KB script, a React dashboard.
 cardOutcome: Counts every visit to mlz.no since November 2026. Self-hosts in minutes.
 cardImage: ../../assets/work/analytics-card.png
 cardImageDark: ../../assets/work/analytics-card-dark.png
-cardImageAlt: "The analytics dashboard: visitor totals and a daily visitors chart for a demo site."
-cardSnippet: '<script src="…/script.js">'
-cardSnippetNote: 1.1 KB, no cookies
 stats:
 
 - value: 1.1 KB

@@ -1,6 +1,6 @@
 /* The title bar of a window frame: three hollow lights and a label. Used by
-   the screenshot or session on a case study page and by the session on its
-   card in the carousel on the home page. */
+   the screenshot or session on a case study page and by the session on the
+   lead project on the home page. */
 
 .shot-bar {
   display: flex;

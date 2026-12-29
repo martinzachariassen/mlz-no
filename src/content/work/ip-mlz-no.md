@@ -13,12 +13,12 @@ license: MIT
 screenshot: ../../assets/work/ip-mlz-no.png
 screenshotAlt: The ip.mlz.no page showing the documentation address 203.0.113.42 in large type, with the hint “press C to copy plain · R for CIDR” beneath it and a link to mlz.no at the bottom.
 cardText: I got tired of “what is my IP” sites full of ads and maps. So I made one that shows the address, and nothing else.
+cardStat: "0"
+cardStatLabel: addresses stored, not even in the request log
 cardProblem: Finding my own IP meant ads, a cookie banner and a map of where I supposedly live.
 cardApproach: Static files on Hosting, one tiny Go service on Cloud Run, and all of it in Terraform.
 cardOutcome: Live at ip.mlz.no, A+ on Mozilla Observatory, and it stores no one’s address.
-cardDemo: ip
-cardSnippet: $ curl ip.mlz.no/ip
-cardSnippetNote: the bare address, never cached
+cardVisual: address
 stats:
 
 - value: "110"

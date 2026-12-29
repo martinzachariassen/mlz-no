@@ -14,7 +14,7 @@ const projects = defineCollection({
     url: z.url(),
     // The repository, when `url` is the live site rather than the source.
     source: z.url().optional(),
-    // Has a page under /work/, and a card in the carousel on the home page.
+    // Has a page under /work/, and a place in Selected work on the home page.
     caseStudy: z.boolean().default(false),
   }),
 });
@@ -67,28 +67,24 @@ const work = defineCollection({
         stats: z
           .array(z.object({ value: z.string(), label: z.string() }))
           .length(3),
-        // The case study's card in the carousel on the home page: a line or
-        // two to make you curious, then Problem, Approach and Outcome in one
-        // line each.
+        // Selected work on the home page: a line or two to make you curious,
+        // and one number to remember the project by. Quote the number, so
+        // YAML doesn't read "0" as something other than text.
         cardText: z.string(),
+        cardStat: z.string(),
+        cardStatLabel: z.string(),
+        // Problem, Approach and Outcome in one line each.
         cardProblem: z.string(),
         cardApproach: z.string(),
         cardOutcome: z.string(),
         // The picture on the card, with a dark-theme version if there is one.
-        // Without one, the card shows the cardDemo, else the session, else
-        // the three stats.
+        // Decorative, so it has no alt text. Without one, the card shows the
+        // cardVisual, else the first lines of the session.
         cardImage: image().optional(),
         cardImageDark: image().optional(),
-        cardImageAlt: z.string().optional(),
-        // Instead of a picture, a piece of the project itself, built in HTML
-        // and played each time the card comes round. `ip`: ip.mlz.no finding
-        // an address (src/components/IpDemo.astro). `banner`: the animated
-        // mlz. lockup (src/components/BannerDemo.astro).
-        cardDemo: z.enum(["ip", "banner"]).optional(),
-        // A line of code under the picture or stats, with a short note after
-        // it in the accent colour.
-        cardSnippet: z.string().optional(),
-        cardSnippetNote: z.string().optional(),
+        // `address`: an IP address the way ip.mlz.no shows it. `lockup`: the
+        // mlz. logo.
+        cardVisual: z.enum(["address", "lockup"]).optional(),
       })
       .refine((d) => !d.screenshot || d.screenshotAlt, {
         message: "a screenshot needs screenshotAlt",
@@ -99,21 +95,13 @@ const work = defineCollection({
           "a case study has a screenshot, a session or a demo, not more than one",
         path: ["demo"],
       })
-      .refine((d) => !d.cardImage || d.cardImageAlt, {
-        message: "a cardImage needs cardImageAlt",
-        path: ["cardImageAlt"],
-      })
-      .refine((d) => !(d.cardImage && d.cardDemo), {
-        message: "a card has a cardImage or a cardDemo, not both",
-        path: ["cardDemo"],
+      .refine((d) => !(d.cardImage && d.cardVisual), {
+        message: "a card has a cardImage or a cardVisual, not both",
+        path: ["cardVisual"],
       })
       .refine((d) => !d.cardImageDark || d.cardImage, {
         message: "a cardImageDark needs a cardImage",
         path: ["cardImageDark"],
-      })
-      .refine((d) => !d.cardSnippetNote || d.cardSnippet, {
-        message: "a cardSnippetNote needs a cardSnippet",
-        path: ["cardSnippetNote"],
       })
       .refine(
         (d) =>

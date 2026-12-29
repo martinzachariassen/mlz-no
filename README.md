@@ -109,8 +109,8 @@ src/ + public/ ──► astro build ──► dist/ ──► Firebase Hosting 
 - Styles are split by part in `src/styles/`, and Astro bundles them into
   hashed files under `/_astro/`, cached as immutable. Images in `src/assets/`
   are resized and converted to AVIF and WebP at build time.
-- Small scripts in `src/scripts/` add the theme toggle, the case study
-  carousel, the project filters, sections fading in on scroll, the Oslo
+- Small scripts in `src/scripts/` add the theme toggle, the replay
+  of the session on the home page, the project filters, sections fading in on scroll, the Oslo
   clock, and the Email button, which copies the address and confirms it in a
   toast. All motion is off with reduced motion. `public/theme-init.js` stays
   unbundled and runs first, so the saved theme is applied before first paint.
@@ -135,13 +135,14 @@ each one needs, and the build fails if one is missing or misspelt.
 <summary><strong>Add a case study</strong></summary>
 
 1. In `src/content/projects.yaml`, give the project `caseStudy: true`. Its
-   place in the file is its place on `/projects` and in the carousel on the
-   home page. If `url` is the live site, add the repository as `source`.
+   place in the file is its place on `/projects` and in Selected work on the
+   home page, where the first one leads and needs a session. If `url` is the live site, add the repository as `source`.
 2. Add `src/content/work/<id>.md`, named after the project's `id`. Copy the
    frontmatter from an existing case study and fill it in. The body has
    exactly three `##` sections: Problem, Approach and Outcome.
 3. Put a screenshot or card image, if there is one, in `src/assets/work/`
-   and point to it from the frontmatter, with alt text.
+   and point to it from the frontmatter. A screenshot needs alt text; a card
+   image is decorative.
 4. Run `bun run og` for its social card, then `mise run verify`. The page,
    the sitemap and `llms.txt` pick it up by themselves.
 
