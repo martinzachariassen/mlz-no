@@ -3,8 +3,8 @@
 project: analytics
 title: analytics
 titleEm: .mlz.no
-description: "Case study: web analytics that never sets a cookie. One Go binary, one SQLite file and a 1.1 KB script."
-lede: Web analytics that never sets a cookie, so a site can count its visitors without a consent banner. One binary, one file, a 1.1 KB script.
+description: "Case study: web analytics without cookies, small enough to read. How a visit could vanish after the server had said yes, and how one date range could run forever."
+lede: "Shows how many people visit a site and what they read, without cookies and without a profile of anyone. I built it for this site, and you can host it yourself."
 role: "Solo: design, backend, frontend"
 year: "2026"
 status: Live, used here
@@ -13,136 +13,124 @@ license: MIT
 screenshot: ../../assets/work/analytics.png
 screenshotCrop: true
 screenshotAlt: The dashboard overview for a demo site with synthetic traffic, showing visitors, visits and page views for the last 30 days, a daily visitors chart and the top pages and referrers.
-cardText: I wanted to know which pages people read, without a consent banner or a cookie in anyone’s browser.
+cardText: "I wanted to know which pages people read, without putting a cookie in anyone’s browser. My first attempt grew into a whole paid service. I threw it away and started smaller."
 cardStat: 1.1 KB
-cardStatLabel: tracking script, no cookies
-cardProblem: Analytics tools are heavy, track people and force cookie banners.
-cardFirstTry: A SaaS in Kotlin. I dropped it after five days and 65 commits.
-cardApproach: One Go binary, one SQLite file, a 1.1 KB script, a React dashboard.
-cardOutcome: Has counted visits to mlz.no since November 2026. Self-hosts in minutes.
+cardStatLabel: "the script a visitor’s browser downloads"
+cardProblem: "The usual tools follow people around, or need a database server for very little data."
+cardFirstTry: "A paid service in Kotlin. I stopped after five days and 65 commits."
+cardApproach: "One Go program, one SQLite file and a very small script."
+cardOutcome: "Has counted the visits to mlz.no since 4 November 2026."
 cardImage: ../../assets/work/analytics-card.png
 cardImageDark: ../../assets/work/analytics-card-dark.png
 stats:
 
-- value: 1.1 KB
-  label: tracking script, gzipped
-- value: "0"
-  label: cookies and consent banners
-- value: 3 ms
-  label: median time to accept an event, measured in production
+- value: "1.1 KB"
+  label: "the script a visitor’s browser downloads"
+- value: "20/20"
+  label: "events still there after the server was killed. Before the fix: none"
+- value: "598"
+  label: "time zones checked, after a day without a midnight broke the date code"
 
 ---
 
 ## I only wanted to know which pages people read.
 
-I’ve tried most of the usual tools: Google Analytics, Matomo, Plausible,
-Umami. The biggest one is built for advertising, and I don’t like being
-followed from site to site myself. The privacy-friendly ones were better, but
-each had a catch. Umami’s free plan allowed too few sites, and the ones I could
-host myself wanted a database server for not much data at all.
+I’ve tried Google Analytics, Matomo, Plausible and Umami. The biggest one is
+built for advertising, and I don’t like being followed from site to site
+myself. The others were better, but Umami’s free plan allowed too few sites,
+and the ones I could host myself wanted a database server for very little data.
 
 ### The version I threw away
 
-In early October I started building it as a proper SaaS in Kotlin and Ktor,
-with Postgres, an API and plans for customers. Five days and 65 commits later I
-stopped. It was a lot of machinery for a small question, and I wasn’t enjoying
-it.
+In early October I started building it as a proper paid service in Kotlin and
+Ktor, with Postgres and an API. Five days and 65 commits
+later I stopped. It was a lot of machinery for a small question, and I wasn’t
+enjoying it.
 
 ### Four rules for the next one
 
-1. Store nothing that identifies a visitor, not even the IP address.
-2. Put nothing in their browser, so there’s nothing to ask consent for.
-3. Cost close to nothing when nobody is visiting.
-4. Keep it small enough that I can read all of it and trust it.
+1. Never store an IP address in the database, or anything else that says who a
+   visitor is.
+2. Put nothing in the visitor’s browser, so there’s nothing to ask consent for.
+3. Cost close to nothing.
+4. Keep it small enough that I can read all of it.
 
-## One Go binary, one SQLite file.
+## One Go program, one SQLite file.
 
 The first evening, 3 November, gave me a server, the tracking script, GitHub
-sign-in, a dashboard and Terraform for GCP, in about three and a half hours.
-After that, most decisions came from asking the same thing again: what’s the
-smallest thing that keeps the four rules?
+sign-in, a dashboard and Terraform for Google Cloud, in about three and a half
+hours. The next day mlz.no was using it.
 
-### The three decisions that shaped it
+### The main decisions
 
-| Decision              | Why                                                                                                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No cookies            | A visitor is a hash of site, IP, user agent and a salt that is replaced and zeroed every UTC day, so nobody, me included, can follow anyone across days. Someone who comes back tomorrow counts as new. |
-| Cloud Run             | I expected a few visitors a day, so an always-on server made no sense. Cloud Run scales to zero and bills per request. The hard part: zero instances still had to mean zero lost events.                |
-| SQLite and Litestream | Too little data for a database server. Litestream streams the file to a bucket every second and restores it on start, with hourly and daily backups kept apart.                                         |
+| Decision              | Why                                                                                                                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No cookies            | A visitor is a scrambled code made from the site, the IP address, the browser and a secret that is replaced every day. Someone who comes back tomorrow counts as new. That makes the numbers a little less exact. |
+| Cloud Run             | I expected a few visitors a day, so I didn’t want to pay for a server that waits. The hard part was not losing visits when Google takes the processor away.                                                       |
+| SQLite and Litestream | Too little data for a database server. Litestream copies the file to a bucket every second and brings it back when the server starts.                                                                             |
 
 <details>
-<summary>Show the other 6 decisions</summary>
+<summary>Show the other 4 decisions</summary>
 
-| Decision                        | Why                                                                                                                                                                                               |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Only what every request carries | No screen size, fonts or language. Path without query string, referrer host without path, country but not city. Query strings carry tokens and emails, and a city starts to point at a person.    |
-| Go, standard library            | Scaling to zero only works if starting is cheap, and a Go binary starts in milliseconds. Routing and CSRF come from `net/http`, SQLite from a pure Go driver. No framework to keep up with.       |
-| Raw events, no rollups          | Every number is computed when you look, so any filter works on anything and a new goal covers old traffic too. It gets slower as data grows; rollups can come if that day comes.                  |
-| Same answer to every bot        | The event endpoint is public. Cheap checks run first: rate limits, a size cap, a bot filter, then the site’s domain. Stored or not, a bot always gets `202`, so it can’t learn what gets through. |
-| Sign-in only for people I list  | Nobody should be able to sign up and track their own sites on my domain. GitHub sign-in, an allowlist, matched on account id, not a username that can change hands. No passwords to leak.         |
-| Terraform and Firebase Hosting  | The GCP project, budget alert, buckets, backups and keyless deploys are all code. The dashboard is static files on Firebase Hosting, which also rewrites `/api` to Cloud Run on the same origin.  |
+| Decision                        | Why                                                                                                                                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Only what every request carries | No screen size, fonts or language. The path without its query string, except campaign tags, since the rest can hold tokens and emails. The country but not the city, since a city starts to point at a person. |
+| Go, standard library            | A Go program starts in milliseconds, which matters when it only runs on demand. There’s no framework to keep up with.                                                                                          |
+| Count when you look             | Every number is worked out from the raw events. So a goal I add today also covers last month. It gets slower as data grows, and I’ll deal with that if it happens.                                             |
+| Say yes to bots                 | The address that receives visits is public. A bot gets the same answer whether its visit was stored or not, so it can’t learn what gets through.                                                               |
 
 </details>
 
 ### What I took out again
 
-The demo was first a fake SaaS with traffic generated in the browser. Four days
-later I deleted it, and later rebuilt it as a read-only server on a frozen
-database. A tracking pixel for READMEs and email went too, because behind image
-proxies it told me almost nothing. Share links went once I couldn’t say who
-they were for. Funnels, email reports and sign-in without GitHub are written
-down with why they wait.
+The first demo was a pretend service with traffic made up in the browser. I
+deleted it after four days. Today’s [demo](https://demo.analytics.mlz.no) is the
+real thing, on a read-only file with a year of made-up traffic behind it and a year
+ahead. Queries stop at the current time, so it looks up to date.
 
-## Counting visits to this site since November.
+A tracking pixel for READMEs and email lasted three weeks. The images are
+fetched through proxies, so it told me almost nothing about who had looked.
 
-mlz.no got the script on 4 November, and Umami was gone the same day. Hosting
-it yourself is a Docker Compose file and three commands, and there is a public
-[demo](https://demo.analytics.mlz.no) to click around in.
-
-### Never losing an event
-
-On Cloud Run an instance only has CPU while a request is open. An event I had
-already answered could sit there for minutes and be lost if the instance
-stopped. Keeping the CPU on would have fixed it and billed every idle minute.
-Instead the server asks Litestream to sync, and waits up to two seconds before
-it answers. Killing the server right after 20 events used to leave none of them
-in the backup. Now all 20 are there.
-
-### Two writers, one file
-
-SQLite wants one writer, but a deploy can briefly run two instances, and two
-Litestream writers left overlapping files in the backup. The fix was a lease in
-Cloud Storage, so instances take turns. Of course the deploy that brought the
-lease ran next to the last version without it for five minutes, and I got an
-alert email about once an hour for three days before I found the one file to
-delete.
-
-### What it costs
-
-In the first month the API answered about 40,000 requests, 98.8% in under
-10 ms. The 319 that hit a cold start waited two seconds at the median. The
-surprise was the storage bill, around $1.30 a month. It came from Litestream
-listing the bucket about eight times a minute, not from the uploads I
-suspected. Listing less often fixed it.
-
-### Bugs where I’d never have looked
-
-- In time zones where daylight saving starts at midnight, like Santiago, that
-  day has no 00:00. My date loop never got past it, and one request to the
-  public demo could run until memory ran out.
-- I blocked `Origin: null` on purpose, so sandboxed iframes couldn’t post
-  fake events. But Firefox and Safari send exactly that from pages with a
-  strict `Referrer-Policy`, so real visits went missing. The script now uses
-  `fetch`, and got smaller too.
-- For a browser it didn’t know, the user agent parser returned the whole
-  string, breaking my own promise to never store one. A migration cleaned it
-  up.
-- A crash that `net/http` recovered from wrote a client IP to the log.
-
-### Where it is now
+## Small, until something goes wrong.
 
 [Version 1.0.0](https://github.com/martinzachariassen/analytics-mlz-no/releases/tag/v1.0.0)
-came out on 7 December, 34 days and about ninety of my own pull requests after
-the first commit, in evenings between other projects. Since then the script
-also sends nothing when the browser has Global Privacy Control on, as Brave and
-DuckDuckGo do by default.
+came out on 7 December, 34 days after the first commit.
+
+### The server said yes, and the visit was gone
+
+Cloud Run only gives a program processor time while it’s answering a request. A
+visit I had already said yes to could wait minutes before it was copied
+anywhere safe, and be lost if the server stopped. Paying for a processor that’s
+always on would have fixed it. Instead the server now waits up to two seconds
+for the copy before it answers. I killed it right after 20 events to test it.
+Before, none of them survived. Now all 20 do.
+
+### “At most one” wasn’t
+
+I had told Cloud Run to run one server at most. Two started anyway, two seconds
+apart, and both wrote to the same backup. Now they take turns: each has to get
+hold of a small lock file in the bucket first, and only one can. Of course the
+version that brought the lock ran next to the last one without it for five
+minutes. I got an alert email about once an hour for three days before I found
+the one file to delete.
+
+### The day without a midnight
+
+In Santiago, summer time starts at midnight, so one day a year has no 00:00. My
+code looked for it, never got past that day, and kept going until memory ran
+out. Anyone could have done that to the public demo with one ordinary request.
+I ran the fix through all 598 time zones Go knows about, from 2000 to 2040. The
+only oddity left was 30 December 2011, a date Samoa and Tokelau skipped
+altogether.
+
+### The security rule that hid real visits
+
+I blocked requests with `Origin: null`, to stop people from sending fake
+visits. Firefox and Safari send exactly that from pages with a strict
+`Referrer-Policy`, which is the default in tools like Helmet and Django. Visits to such pages from those two browsers were never counted. Sending them with `fetch` instead fixed it, and made the
+script smaller.
+
+### Paying to look
+
+The storage bill was about $1.30 a month, for almost no data. In its first three weeks or so, the backup had written 1,939 times and listed what was in the bucket 262,059 times.
+Now it looks far less often.

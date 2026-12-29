@@ -2,7 +2,7 @@
   <a href="https://mlz.no">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png" />
-      <img src=".github/assets/banner-light.png" alt="The mlz.no home page: the mlz. logo, the links Work, Now, About and Contact, the Oslo time and a theme toggle in the top bar. Under the question &quot;Who is Martin Zachariassen?&quot; and the line &quot;Backend developer and architect · Oslo&quot;, the heading &quot;I build software that looks after itself.&quot; in large serif type, a short intro, and buttons for email, GitHub and LinkedIn, with a portrait on the right. Below, the start of the section Right now." width="100%" />
+      <img src=".github/assets/banner-light.png" alt="The mlz.no home page: the mlz. logo, the links Work, Now, About and Contact, the Oslo time and a theme toggle in the top bar. Under the question &quot;Who is Martin Zachariassen?&quot; and the line &quot;Backend developer and architect · Oslo&quot;, the heading &quot;I build backend systems and keep them running.&quot; in large serif type, a short intro, and buttons for email, GitHub and LinkedIn, with a portrait on the right. Below, the start of the section Right now." width="100%" />
     </picture>
   </a>
 </p>

@@ -418,6 +418,10 @@ From the UI refresh in
 - **The menu** has About and is there on phones too, where the mark replaces
   the lockup. **The hero** starts with the portrait, name and role on a phone,
   and the email button says "Copy hi@mlz.no".
+- **The text** was rewritten in
+  [#135](https://github.com/martinzachariassen/mlz-no/issues/135). The headline is
+  "I build backend systems and keep them *running*.", and `/projects` is "Things
+  I've *made*".
 - **Selected work** is one lead project and a card for each of the others,
   all visible at once, instead of a carousel. Nothing moves by itself; the
   lead's session replays on request.
