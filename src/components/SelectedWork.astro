@@ -1,0 +1,127 @@
+---
+// The case studies on the home page, from src/content/work/ in the order
+// projects.yaml lists them. The first is the lead, with its session finished
+// in a window frame and a button to replay it; the rest are cards.
+//
+// A card's picture is its cardImage, else its cardVisual, else the
+// command or prompt its session starts with. It is decorative, and hidden on a phone, where the
+// text and the number are what fit.
+import { Picture } from "astro:assets";
+import { getEntry } from "astro:content";
+import { caseStudies } from "../lib/work";
+import "../styles/window.css";
+import "../styles/selected-work.css";
+import Button from "./Button.astro";
+import Session from "./Session.astro";
+
+const [lead, ...cards] = await caseStudies();
+if (!lead?.data.session) {
+  throw new Error(
+    "the first case study in projects.yaml leads the home page, so it needs a session",
+  );
+}
+const leadProject = (await getEntry(lead.data.project)).data;
+const leadName = `${lead.data.title}${lead.data.titleEm}`;
+---
+
+<article class="lead" data-reveal>
+  <div class="lead-text">
+    <h3 class="display">{lead.data.title}<em>{lead.data.titleEm}</em></h3>
+    <p>{lead.data.cardText}</p>
+    <p class="stat"><b>{lead.data.cardStat}</b> <span>{lead.data.cardStatLabel}</span></p>
+    <div class="actions">
+      <Button
+        href={`/work/${lead.id}`}
+        label="Read the case study"
+        solid
+        data-mlz-event="case-open"
+        data-mlz-event-case={lead.id}
+        data-mlz-event-from="home"
+      />
+      <Button href={leadProject.source ?? leadProject.url} label="Source" />
+    </div>
+  </div>
+  <div class="lead-visual">
+    <figure
+      class="lead-window"
+      aria-label={`Example session with ${leadName}: ${lead.data.sessionPrompt}`}
+      data-replay-target
+    >
+      <div class="shot-bar" aria-hidden="true">
+        <span class="shot-lights"><i></i><i></i><i></i></span>
+        <span class="label">{leadName}</span>
+      </div>
+      <Session
+        prompt={lead.data.sessionPrompt ?? ""}
+        calls={lead.data.session}
+        done={lead.data.sessionDone ?? ""}
+      />
+    </figure>
+    <button type="button" class="replay" hidden data-replay data-mlz-event="session-replay">
+      Replay<span class="sr-only"> the session</span>
+    </button>
+  </div>
+</article>
+
+<ul class="cards" data-reveal>
+  {
+    cards.map(({ id, data }) => (
+      <li class="card">
+        <div class="card-visual" aria-hidden="true">
+          {data.cardImage ? (
+            <>
+              <Picture
+                src={data.cardImage}
+                formats={["avif", "webp"]}
+                widths={[440, 880]}
+                sizes="(max-width: 700px) 1px, 440px"
+                alt=""
+                pictureAttributes={{
+                  class: data.cardImageDark ? "card-image light-only" : "card-image",
+                }}
+              />
+              {data.cardImageDark && (
+                <Picture
+                  src={data.cardImageDark}
+                  formats={["avif", "webp"]}
+                  widths={[440, 880]}
+                  sizes="(max-width: 700px) 1px, 440px"
+                  alt=""
+                  pictureAttributes={{ class: "card-image dark-only" }}
+                />
+              )}
+            </>
+          ) : data.cardVisual === "address" ? (
+            <span class="card-address">203.0.113.42</span>
+          ) : data.cardVisual === "lockup" ? (
+            <>
+              <img class="light-only" src="/brand/logo/crown-lockup-horizontal-light.svg" width="173" height="52" alt="" loading="lazy" />
+              <img class="dark-only" src="/brand/logo/crown-lockup-horizontal-dark.svg" width="173" height="52" alt="" loading="lazy" />
+            </>
+          ) : (
+            data.sessionPrompt && (
+              <span class="card-command">
+                <b>&gt;</b> {data.sessionPrompt}
+                <i />
+              </span>
+            )
+          )}
+        </div>
+        <div class="card-text">
+          <h3 class="display">
+            <a
+              href={`/work/${id}`}
+              data-mlz-event="case-open"
+              data-mlz-event-case={id}
+              data-mlz-event-from="home"
+            >{data.title}<em>{data.titleEm}</em></a>
+          </h3>
+          <p>{data.cardText}</p>
+          <p class="stat"><b>{data.cardStat}</b> <span>{data.cardStatLabel}</span></p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<script src="../scripts/session-replay.js"></script>

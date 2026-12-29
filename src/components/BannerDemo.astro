@@ -9,15 +9,10 @@ import dark from "../assets/work/mlz-banner-dark.svg";
 import light from "../assets/work/mlz-banner-light.svg";
 import "../styles/banner-demo.css";
 
-interface Props {
-  class?: string;
-}
-
-const { class: className } = Astro.props;
 const alt = "The mlz. logo: the mark draws itself, then a cursor types “mlz” and settles into the full stop.";
 ---
 
-<div class:list={["banner-demo", className]}>
+<div class="banner-demo">
   <img class="banner-light" src={light.src} alt={alt} width={light.width} height={light.height} />
   <img class="banner-dark" src={dark.src} alt={alt} width={dark.width} height={dark.height} />
 </div>

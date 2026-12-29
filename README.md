@@ -2,7 +2,7 @@
   <a href="https://mlz.no">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png" />
-      <img src=".github/assets/banner-light.png" alt="The mlz.no home page: the mlz. logo, the links Work, Now and Contact, the Oslo time and a theme toggle in the top bar. Under the question &quot;Who is Martin Zachariassen?&quot; the heading &quot;I build software that looks after itself.&quot; in large serif type, a short intro, and buttons for email, GitHub and LinkedIn. On the right, a portrait and the Now card, with the app Lyng in TestFlight." width="100%" />
+      <img src=".github/assets/banner-light.png" alt="The mlz.no home page: the mlz. logo, the links Work, Now, About and Contact, the Oslo time and a theme toggle in the top bar. Under the question &quot;Who is Martin Zachariassen?&quot; and the line &quot;Backend developer and architect · Oslo&quot;, the heading &quot;I build backend systems and keep them running.&quot; in large serif type, a short intro, and buttons for email, GitHub and LinkedIn, with a portrait on the right. Below, the start of the section Right now." width="100%" />
     </picture>
   </a>
 </p>
@@ -109,8 +109,8 @@ src/ + public/ ──► astro build ──► dist/ ──► Firebase Hosting 
 - Styles are split by part in `src/styles/`, and Astro bundles them into
   hashed files under `/_astro/`, cached as immutable. Images in `src/assets/`
   are resized and converted to AVIF and WebP at build time.
-- Small scripts in `src/scripts/` add the theme toggle, the case study
-  carousel, the project filters, sections fading in on scroll, the Oslo
+- Small scripts in `src/scripts/` add the theme toggle, the replay
+  of the session on the home page, sections fading in on scroll, the Oslo
   clock, and the Email button, which copies the address and confirms it in a
   toast. All motion is off with reduced motion. `public/theme-init.js` stays
   unbundled and runs first, so the saved theme is applied before first paint.
@@ -134,14 +134,18 @@ each one needs, and the build fails if one is missing or misspelt.
 <details>
 <summary><strong>Add a case study</strong></summary>
 
-1. In `src/content/projects.yaml`, give the project `caseStudy: true`. Its
-   place in the file is its place on `/projects` and in the carousel on the
-   home page. If `url` is the live site, add the repository as `source`.
+1. In `src/content/projects.yaml`, give the project `caseStudy: true` and
+   `status: in-use`. Its
+   place in the file is its place on `/projects` and in Selected work on the
+   home page, where the first one leads and needs a session. If `url` is the live site, add the repository as `source`.
 2. Add `src/content/work/<id>.md`, named after the project's `id`. Copy the
    frontmatter from an existing case study and fill it in. The body has
-   exactly three `##` sections: Problem, Approach and Outcome.
+   exactly three `##` sections: Problem, Approach and Outcome. Split them
+   with `###`, and put the three decisions that mattered most in one table
+   and the rest in a second, inside `<details>`.
 3. Put a screenshot or card image, if there is one, in `src/assets/work/`
-   and point to it from the frontmatter, with alt text.
+   and point to it from the frontmatter. A screenshot needs alt text; a card
+   image is decorative.
 4. Run `bun run og` for its social card, then `mise run verify`. The page,
    the sitemap and `llms.txt` pick it up by themselves.
 
@@ -153,11 +157,10 @@ each one needs, and the build fails if one is missing or misspelt.
 1. Add `src/content/now/YYYY-MM.md`, starting from last month's file. The
    newest file is `/now`; the one before it becomes `/now/YYYY-MM` in the
    archive without any other change.
-2. Set `updated` to today's date, and update `card`, which is the Now card
-   on the home page: the project in the spotlight with its `stage`, and two
-   short lines under it.
-3. The body is one `##` section per row (Building, Work, Reading, …). The
-   book under Reading also shows up in the facts in About on the home page.
+2. Set `updated` to today's date, and update `card`, which is Right now on
+   the home page: the project in the spotlight with its `stage`, and three
+   lines beside it.
+3. The body is one `##` section per row (Building, Work, Reading, …).
 
 </details>
 

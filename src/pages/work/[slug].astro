@@ -16,14 +16,19 @@ export async function getStaticPaths() {
   const work = await caseStudies();
   return work.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, number: i + 1, next: work[i + 1] },
+    // A ring, so every case study has both.
+    props: {
+      entry,
+      number: i + 1,
+      previous: work.at(i - 1) ?? entry,
+      next: work[(i + 1) % work.length],
+    },
   }));
 }
 
-const { entry, number, next } = Astro.props;
+const { entry, number, previous, next } = Astro.props;
 const { data } = entry;
 const project = await getEntry(data.project);
-const nextProject = next && (await getEntry(next.data.project));
 
 // The template gives every case study the same three sections. The body is
 // split at its `##` headings so each section gets its label column.
@@ -33,6 +38,27 @@ const fail = () => {
     `work/${entry.id}.md: the body must be exactly three ## sections (${labels.join(", ")}), with nothing before the first`,
   );
 };
+// What the Markdown can't say: the event and the second label on the folded
+// decisions, and the table roles that browsers may drop when work.css sets
+// display: block on a phone.
+const roles = {
+  table: "table",
+  thead: "rowgroup",
+  tbody: "rowgroup",
+  tr: "row",
+  th: "columnheader",
+  td: "cell",
+};
+const enhance = (html: string) =>
+  Object.entries(roles)
+    .reduce(
+      (out, [tag, role]) => out.replaceAll(`<${tag}>`, `<${tag} role="${role}">`),
+      html,
+    )
+    .replace(
+      /<summary>([\s\S]*?)<\/summary>/g,
+      `<summary data-mlz-event="case-decisions" data-mlz-event-case="${entry.id}"><span class="when-closed">$1</span><span class="when-open">Show fewer decisions</span></summary>`,
+    );
 const chunks = (entry.rendered?.html ?? "").trim().split(/(?=<h2[\s>])/);
 if (chunks.length !== labels.length) fail();
 const sections = chunks.map((chunk, i) => {
@@ -45,16 +71,24 @@ const sections = chunks.map((chunk, i) => {
     label: `${String(i + 1).padStart(2, "0")} · ${labels[i]}`,
     heading,
     id,
-    body,
+    body: enhance(body),
   };
 });
+
+const [problem, approach, outcome] = sections.map(({ id }) => id);
+const short = [
+  { term: "Problem", text: data.cardProblem, id: problem },
+  { term: "First try", text: data.cardFirstTry },
+  { term: "Approach", text: data.cardApproach, id: approach },
+  { term: "Outcome", text: data.cardOutcome, id: outcome },
+].filter(({ text }) => text);
 
 const meta = [
   { term: "Role", value: data.role },
   { term: "Stack", value: project.data.stack.join(", ") },
   { term: "Year", value: data.year },
   { term: "Status", value: data.status, live: data.live },
-  { term: "License", value: data.license },
+  { term: "Licence", value: data.license },
 ];
 const caseNumber = String(number).padStart(2, "0");
 const windowTitle = `${data.title}${data.titleEm}`;
@@ -103,6 +137,46 @@ const jsonLd = {
         }
       </dl>
 
+      <section class="case-short rise delay-300" aria-labelledby="short-version">
+        <h2 class="label" id="short-version">The short version</h2>
+        <dl class="case-short-text">
+          {
+            short.map(({ term, text, id }) => (
+              <div>
+                <dt>{term}</dt>
+                <dd>
+                  {text}
+                  {id && (
+                    <>
+                      {" "}
+                      <a
+                        href={`#${id}`}
+                        aria-label={`More about the ${term.toLowerCase()}`}
+                        data-mlz-event="case-more"
+                        data-mlz-event-case={entry.id}
+                        data-mlz-event-section={term.toLowerCase()}
+                      >
+                        More ↓
+                      </a>
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <dl class="case-stats">
+          {
+            data.stats.map(({ value, label }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
       {
         (data.screenshot || data.session || data.demo) && (
           <figure
@@ -118,9 +192,9 @@ const jsonLd = {
                 src={data.screenshot}
                 formats={["avif", "webp"]}
                 widths={[800, 1600, 2160]}
-                sizes="(max-width: 1160px) 100vw, 1080px"
+                sizes={`${data.screenshotCrop ? "(max-width: 700px) 190vw, " : ""}(max-width: 1160px) 100vw, 1080px`}
                 alt={data.screenshotAlt ?? ""}
-                class="shot-image"
+                class:list={["shot-image", data.screenshotCrop && "shot-crop"]}
               />
             ) : data.demo === "banner" ? (
               <BannerDemo />
@@ -137,40 +211,34 @@ const jsonLd = {
     </div>
 
     {
-      sections.map(({ label, heading, id, body }, i) => (
+      sections.map(({ label, heading, id, body }) => (
         <section class="case-section" aria-labelledby={id} data-reveal>
           <p class="label">{label}</p>
           <div class="case-text">
             <Fragment set:html={heading} />
-            {i === sections.length - 1 && (
-              <dl class="case-stats">
-                {data.stats.map(({ value, label }) => (
-                  <div>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
             <Fragment set:html={body} />
           </div>
         </section>
       ))
     }
 
-    <div class="case-next">
+    <nav class="case-nav" aria-label="Case studies">
       {
-        next && nextProject && (
-          <div>
-            <p class="label">Next case study</p>
-            <a class="case-next-link" href={`/work/${next.id}`} data-mlz-event="case-next" data-mlz-event-case={next.id}>
-              {nextProject.data.name}
-              <em aria-hidden="true"> →</em>
-            </a>
-          </div>
-        )
+        [
+          { label: "← Previous", event: "case-previous", to: previous },
+          { label: "Next →", event: "case-next", to: next },
+        ].map(({ label, event, to }) => (
+          <a href={`/work/${to.id}`} data-mlz-event={event} data-mlz-event-case={to.id}>
+            <span class="label">{label}</span>
+            <span>
+              {to.data.title}<em>{to.data.titleEm}</em>
+            </span>
+          </a>
+        ))
       }
+    </nav>
+    <p class="case-all">
       <a class="more" href="/projects" data-mlz-event="case-all-projects">All projects</a>
-    </div>
+    </p>
   </div>
 </Base>

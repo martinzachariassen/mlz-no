@@ -1,14 +1,15 @@
-/* A list of linked rows: projects on / and /projects. */
+/* A list of linked rows: /projects and the 404 page. */
 .rows {
   margin: 0;
   padding: 0;
-  list-style: none;
+  /* Not none, which stops VoiceOver in Safari from calling it a list. */
+  list-style: "";
   border-top: 1.5px solid var(--fg);
 }
 
 .row {
   display: grid;
-  grid-template-columns: minmax(150px, 240px) 1fr auto;
+  grid-template-columns: minmax(110px, 240px) 1fr minmax(auto, 130px);
   align-items: baseline;
   gap: 6px 28px;
   padding: 18px 0;
@@ -26,26 +27,34 @@
 .row-text {
   font-size: 15px;
   color: var(--fg-secondary);
+  text-wrap: pretty;
+}
+
+.row-icon {
+  margin-right: 10px;
+  vertical-align: -6px;
+  border-radius: 8px;
 }
 
 .row-meta {
-  font: 500 10.5px / 1.4 var(--font-mono);
+  display: block;
+  margin-top: 4px;
+  color: var(--fg-muted);
+  font: 500 11.5px / 1.4 var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  text-align: right;
-  color: var(--fg-muted);
-}
-
-.row-mark {
-  color: var(--accent);
 }
 
 .row-cta {
-  font-weight: 500;
+  font: 500 11.5px / 1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .row:focus-visible {
-  outline-offset: -2px;
+  outline-offset: 4px;
 }
 
 @media (hover: hover) {
@@ -53,17 +62,19 @@
     padding-left: 12px;
   }
 
-  .row:hover .row-title {
+  .row:hover :is(.row-title, .row-cta) {
     color: var(--accent);
   }
 }
 
+/* The text gets the full width under the name. */
 @media (max-width: 700px) {
   .row {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
   }
 
-  .row-meta {
-    text-align: left;
+  .row-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }

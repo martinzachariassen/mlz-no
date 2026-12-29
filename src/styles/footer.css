@@ -34,6 +34,12 @@
   transition: color 0.2s var(--ease);
 }
 
+.footer-sitemap a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
 .footer a:hover {
   color: var(--accent);
 }
@@ -45,4 +51,27 @@
 
 .footer-colophon {
   max-width: 60ch;
+}
+
+/* Fingers need 44px, and room on both sides instead of the dots. */
+@media (max-width: 900px), (pointer: coarse) {
+  .footer-row {
+    gap: 12px 32px;
+  }
+
+  .footer-sitemap {
+    gap: 0;
+    margin-inline: -10px;
+  }
+
+  .footer-sitemap li + li::before {
+    content: none;
+  }
+
+  .footer-sitemap a {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 10px;
+  }
 }

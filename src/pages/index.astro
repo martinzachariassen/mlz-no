@@ -3,9 +3,9 @@ import { Picture } from "astro:assets";
 import portrait from "../assets/portrait.jpeg";
 import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
-import WorkCarousel from "../components/WorkCarousel.astro";
+import SelectedWork from "../components/SelectedWork.astro";
 import Base from "../layouts/Base.astro";
-import { monthName, nowEntries, nowRows } from "../lib/now";
+import { nowEntries } from "../lib/now";
 import { site } from "../lib/pages";
 import { projects as allProjects } from "../lib/projects";
 import { person, personId, websiteId } from "../lib/schema";
@@ -14,28 +14,40 @@ import "../styles/home.css";
 const projects = await allProjects();
 
 const [latestNow] = await nowEntries();
-const [spotlight, ...lines] = latestNow.data.card;
-const current = spotlight.stages.indexOf(spotlight.stage);
-const now = {
-  month: monthName(latestNow.id, true),
-  spotlight,
-  stages: spotlight.stages.map((name, i) => ({
-    name,
-    state: i < current ? "done" : i === current ? "current" : "todo",
-  })),
-  lines,
-};
+const [spotlight, ...nowLines] = latestNow.data.card;
+const currentStage = spotlight.stages.indexOf(spotlight.stage);
+const stages = spotlight.stages.map((name, i) => ({
+  name,
+  state: i < currentStage ? "done" : i === currentStage ? "current" : "todo",
+}));
+const updatedText = latestNow.data.updated.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
 
-// The book from the newest /now's Reading section, for the facts in About:
-// "<em>Title</em> by Author", without the comment after it. Falls back to
-// the whole paragraph if it isn't shaped like that, and to nothing if the
-// month has no Reading section.
-const readingBody = nowRows(latestNow)
-  .find(({ label }) => label === "Reading")
-  ?.body.trim()
-  .replace(/^<p>([\s\S]*)<\/p>$/, "$1");
-const reading =
-  readingBody?.match(/^<em>[^<]+<\/em> by [^,.<]+/)?.[0] ?? readingBody;
+const path = [
+  {
+    label: "Trondheim",
+    title: "Visual effects and 3D animation",
+    text: "Studied at Kristiania, then started my first company doing exactly that.",
+  },
+  {
+    label: "Gold Coast",
+    title: "IT at Griffith University",
+    text: "Started a second company before I’d finished, building software for clients.",
+  },
+  {
+    label: "Since 2017",
+    title: "Full-time developer",
+    text: "Backend at work. Go, TypeScript and Swift on my own projects.",
+  },
+  {
+    label: "Oslo, today",
+    title: "Backend and architecture at Storebrand",
+    text: "Java and Kotlin. Some systems are old and have to keep running, some I replace, and some are new. I look after their monitoring too.",
+  },
+];
 
 const jsonLd = {
   "@graph": [
@@ -64,89 +76,100 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
 
 <Base
   title="Martin Zachariassen · Backend developer and architect"
-  description="Backend developer and architect at Storebrand in Oslo. On my own time: privacy-first tools, small open-source infrastructure and a first iPhone app."
+  description="Backend developer and architect at Storebrand in Oslo. On the side: open-source tools for domains, web analytics and setting up a Mac, and a first app for Apple Watch and iPhone."
   ogTitle="Martin Zachariassen"
-  ogDescription="Backend developer and architect in Oslo. Privacy-first tools, small open-source infrastructure and a first iPhone and Apple Watch app on the side."
+  ogDescription="I build backend systems and keep them running. On the side: open-source tools, and a first app for Apple Watch and iPhone."
   jsonLd={jsonLd}
 >
 
   <div class="wrap hero">
-    <div>
-      <p class="kicker rise">Who is Martin Zachariassen?</p>
+    <div class="hero-id rise">
+      <p class="kicker">Who is Martin Zachariassen?</p>
+      <p class="label hero-role">Backend developer and architect · Oslo</p>
+    </div>
+    <Picture
+      src={portrait}
+      formats={["avif", "webp"]}
+      width={600}
+      height={750}
+      fit="cover"
+      widths={[160, 300, 600]}
+      sizes="(max-width: 860px) 76px, 300px"
+      loading="eager"
+      alt="Martin Zachariassen, smiling, in a dark jacket."
+      class="portrait"
+      pictureAttributes={{ class: "hero-photo rise delay-100" }}
+    />
+    <div class="hero-main">
       <h1 class="display rise delay-100">
-        I build software that looks after <em>itself</em>.
+        I build backend systems and keep them <em>running</em>.
       </h1>
       <p class="lede rise delay-200">
-        I’m a backend developer and architect at Storebrand Livsforsikring,
-        where I work on the internal systems the business runs on. In my spare
-        time I build small open-source tools that don’t track anyone, and right
-        now I’m making my first app, for iPhone and Apple Watch.
+        I’m a backend developer and architect at Storebrand Livsforsikring in
+        Oslo. On the side I make open-source tools: one lets me manage my domains by asking an AI assistant, another counts website visits without
+        cookies. Right now I’m building my first app, for Apple Watch and
+        iPhone.
       </p>
-      <div class="actions rise delay-300">
+      <div class="actions contact-actions rise delay-300">
         <CopyEmail />
         <Button href={github} label="GitHub" rel="me" data-mlz-event="contact-github" />
         <Button href={linkedin} label="LinkedIn" rel="me" data-mlz-event="contact-linkedin" />
       </div>
     </div>
+  </div>
 
-    <div class="hero-side rise delay-300">
-      <Picture
-        src={portrait}
-        formats={["avif", "webp"]}
-        width={600}
-        height={750}
-        fit="cover"
-        widths={[300, 600]}
-        sizes="(max-width: 860px) 110px, 300px"
-        loading="eager"
-        alt="Martin Zachariassen, smiling, in a dark jacket."
-        class="portrait"
-      />
-      <a class="now-card" href="/now" data-mlz-event="now-card">
-        <div class="now-main">
-          <span class="now-head label">
-            <span>Now {now.spotlight.label}</span>
-            <span>{now.month} →</span>
-          </span>
+  <section class="section now" aria-labelledby="now-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="now-title">Right <em>now</em></h2>
+        <a class="section-link" href="/now" data-mlz-event="now-all">
+          <span>Updated {updatedText} →</span>
+        </a>
+      </div>
+      <div class="now-grid" data-reveal>
+        <a class="now-card" href="/now" data-mlz-event="now-card">
+          <span class="label">{spotlight.label}</span>
           <span class="now-spot">
             <Picture
-              src={now.spotlight.icon}
+              src={spotlight.icon}
               formats={["avif", "webp"]}
-              width={44}
-              height={44}
-              widths={[44, 88, 132]}
-              sizes="44px"
-              loading="eager"
+              width={64}
+              height={64}
+              widths={[64, 128, 192]}
+              sizes="64px"
               alt=""
               class="now-icon"
             />
             <span>
-              <span class="now-name">{now.spotlight.name}</span>
-              <span class="now-text">{now.spotlight.text}</span>
+              <span class="now-name">{spotlight.name}</span>
+              <span class="now-text">{spotlight.text}</span>
             </span>
           </span>
           <ol class="now-stages">
             {
-              now.stages.map(({ name, state }) => (
+              stages.map(({ name, state }) => (
                 <li data-state={state} aria-current={state === "current" ? "step" : undefined}>
                   {name}
                 </li>
               ))
             }
           </ol>
-        </div>
-        <span class="now-lines">
+        </a>
+        <dl class="now-lines">
           {
-            now.lines.map(({ label, text }) => (
-              <span>
-                <span class="now-verb">{label}</span> <span>{text}</span>
-              </span>
+            nowLines.map(({ label, name, italic, text }) => (
+              <div>
+                <dt class="label">{label}</dt>
+                <dd>
+                  <b>{italic ? <em>{name}</em> : name}</b> {text}
+                </dd>
+              </div>
             ))
           }
-        </span>
-      </a>
+        </dl>
+      </div>
     </div>
-  </div>
+  </section>
 
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
@@ -155,7 +178,7 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
         <a class="section-link" href="/projects" data-mlz-event="projects-all">All {projects.length} projects →</a>
       </div>
 
-      <WorkCarousel />
+      <SelectedWork />
     </div>
   </section>
 
@@ -164,94 +187,57 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       <div class="section-head">
         <h2 class="display" id="about-title">About <em>me</em></h2>
       </div>
+      <ol class="path" data-reveal>
+        {
+          path.map(({ label, title, text }) => (
+            <li class="path-step">
+              <span class="label">{label}</span>
+              <b>{title}</b>
+              <span>{text}</span>
+            </li>
+          ))
+        }
+      </ol>
       <div class="about" data-reveal>
         <p class="about-big">
-          I like the parts of software nobody notices, as long as <em>they
-          keep working.</em>
+          I like the parts of software nobody notices <em>until they
+          break.</em>
         </p>
         <div class="about-text">
           <p>
-            I didn’t start out writing code. I studied visual effects and 3D
-            animation at Kristiania in Trondheim, and started my first company
-            doing exactly that. Then I moved to the Gold Coast in Australia to
-            study IT at Griffith University, and before I’d finished I had a
-            second company, building software for clients. I’ve worked as a
-            developer full-time since 2017. At Storebrand I keep old systems
-            running, modernise or replace the ones that need it, build new ones,
-            and look after the DevOps, metrics and monitoring around all of it.
+            Most of my side projects start with something small that bugs me, like
+            “what is my IP” pages buried in ads, or typing DNS records into a
+            control panel. They’re also how I learn: Google Cloud and
+            Terraform with ip.mlz.no, SQLite with analytics.mlz.no, and Swift
+            with Lyng.
           </p>
           <p>
-            Most of my side projects start with something small that bugs me. A
-            “what is my IP” page buried in ads. A whole day gone every time I set
-            up a new Mac. DNS records typed by hand into a control panel. Each
-            one turned into a small tool, and each one was an excuse to learn
-            something new: GCP and Terraform with ip.mlz.no, Go and SQLite with
-            analytics.mlz.no, and now Swift and watchOS with Lyng.
+            When something works, I try to break it. I’ve had an install script cut off at every single byte, to see what a dropped connection would
+            do. And after a bug with summer time in Chile, I ran the fix through
+            all 598 time zones.
           </p>
           <p>
             When I’m not at a screen (not as often as I should be) I run, cycle
             and hike in Marka, the forest around Oslo. That’s where Lyng comes
-            from. It started with running and walking and now covers every kind of
-            workout, for people who train because they like it, not to win. It
-            compares you with your usual self, never with anyone else.
+            from. The name is Norwegian for heather.
           </p>
         </div>
-        <dl class="facts">
-          <div>
-            <dt class="label">Based in</dt>
-            <dd>Oslo, Norway</dd>
-          </div>
-          <div>
-            <dt class="label">Developer</dt>
-            <dd>Since 2017, after two companies of my own</dd>
-          </div>
-          <div>
-            <dt class="label">Studied</dt>
-            <dd>
-              Visual effects and 3D animation, Kristiania, Trondheim · Bachelor
-              of ICT, Griffith University, Gold Coast
-            </dd>
-          </div>
-          <div>
-            <dt class="label">Shipped</dt>
-            <dd>analytics.mlz.no · domeneshop-mcp · ip.mlz.no · dotfiles</dd>
-          </div>
-          <div>
-            <dt class="label">Stack</dt>
-            <dd>Java and Kotlin at work · Go, TypeScript and Swift on my own</dd>
-          </div>
-          <div>
-            <dt class="label">Infra</dt>
-            <dd>GCP, Terraform, Docker, GitHub Actions</dd>
-          </div>
-          {
-            reading && (
-              <div>
-                <dt class="label">Reading</dt>
-                <dd set:html={reading} />
-              </div>
-            )
-          }
-        </dl>
       </div>
     </div>
   </section>
 
   <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 class="display" id="contact-title" data-reveal>Say <em>hi.</em></h2>
-      <p>
-        Hosting analytics.mlz.no yourself, want to try Lyng, or just want to
-        talk backend? Send me an email. I read everything myself and usually
-        answer within a day or two.
+    <div class="wrap contact-row">
+      <h2 class="display" id="contact-title">Say <em>hi.</em></h2>
+      <p class="contact-text">
+        Got a question about one of the projects, or want to talk backend? Send
+        me an email. I read everything myself and usually answer within a day or two.
       </p>
-      <div class="actions">
+      <div class="actions contact-actions">
         <CopyEmail />
         <Button href={github} label="GitHub" rel="me" data-mlz-event="contact-github" />
         <Button href={linkedin} label="LinkedIn" rel="me" data-mlz-event="contact-linkedin" />
       </div>
     </div>
   </section>
-
-  <script src="../scripts/carousel.js"></script>
 </Base>

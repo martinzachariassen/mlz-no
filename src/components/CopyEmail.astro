@@ -5,9 +5,11 @@
 const address = "hi@mlz.no";
 ---
 
-<a class="btn btn-solid" href={`mailto:${address}`} data-copy-email={address}>
-  <span>{address}</span>
-  <span aria-hidden="true">⧉</span>
+<a class="btn btn-solid copy-email" href={`mailto:${address}`} data-copy-email={address}>
+  <span class="copy-label">
+    <span class="copy-idle"><span class="copy-verb">Copy </span>{address}</span>
+    <span class="copy-done" aria-hidden="true">Copied ✓</span>
+  </span>
 </a>
 
 <script src="../scripts/copy-email.js"></script>

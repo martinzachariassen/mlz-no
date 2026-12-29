@@ -409,3 +409,29 @@ sections themselves are left as they were approved.
   `card` field of the newest /now entry.
 - **The lede and job title** read "Backend developer and architect", and
   the facts list has more rows than Based in, Work and Off hours.
+
+### Changed after 2.0.0
+
+From the UI refresh in
+[#134](https://github.com/martinzachariassen/mlz-no/issues/134):
+
+- **The menu** has About and is there on phones too, where the mark replaces
+  the lockup. **The hero** starts with the portrait, name and role on a phone,
+  and the email button says "Copy hi@mlz.no".
+- **The text** was rewritten in
+  [#135](https://github.com/martinzachariassen/mlz-no/issues/135). The headline is
+  "I build backend systems and keep them *running*.", and `/projects` is "Things
+  I've *made*".
+- **Selected work** is one lead project and a card for each of the others,
+  all visible at once, instead of a carousel. Nothing moves by itself; the
+  lead's session replays on request.
+- **Now** is its own section on the home page, after the hero, with three
+  lines beside the project in the spotlight.
+- **About** starts with the way here in four steps, which replace the list of
+  facts, and **contact** is one compact row.
+- **Case studies** open with a short version: problem, approach, outcome and
+  the three stats. Three decisions are shown and the rest are folded, and
+  every case study links to the previous and the next.
+- **`/projects`** is three groups, in progress, in use and small parts,
+  without a filter, and every row says where it leads.
+- **404** links to Work, Now and Home.

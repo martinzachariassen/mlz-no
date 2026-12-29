@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Row from "../components/Row.astro";
 import Base from "../layouts/Base.astro";
+import { site } from "../lib/pages";
 import { projects as allProjects } from "../lib/projects";
 import "../styles/page.css";
 import "../styles/projects.css";
@@ -15,76 +16,68 @@ for (const { id, data } of projects) {
   }
 }
 
-const categories = [
-  { value: "tools", label: "Tools" },
-  { value: "infrastructure", label: "Infrastructure" },
-  { value: "setup", label: "Setup" },
-  { value: "fun", label: "For fun" },
-].filter(({ value }) => projects.some((p) => p.data.category === value));
+const groups = [
+  { status: "in-progress", title: "In progress" },
+  { status: "in-use", title: "In use, with the full story" },
+  { status: "small", title: "Small parts" },
+]
+  .map(({ status, title }) => ({
+    id: status,
+    title,
+    rows: projects
+      .filter((p) => p.data.status === status)
+      .map(({ id, data }) => {
+        // A project whose page is on this site, like Lyng, gets a relative
+        // link, so it also works on a preview.
+        const url = data.source ?? data.url;
+        const href = data.caseStudy
+          ? `/work/${id}`
+          : url.replace(`${site}/`, "/");
+        const local = href.startsWith("/");
+        return {
+          href,
+          title: data.name,
+          text: data.description,
+          meta: data.stack.join(" · "),
+          icon: data.icon,
+          cta: data.caseStudy
+            ? "Case study →"
+            : local
+              ? "See Now →"
+              : "GitHub ↗",
+          "data-mlz-event": local ? "project-open" : undefined,
+          "data-mlz-event-case": local ? id : undefined,
+        };
+      }),
+  }))
+  .filter(({ rows }) => rows.length);
 ---
 
 <Base
   title="Work · Martin Zachariassen"
-  description="Everything Martin Zachariassen has made: open-source tools and infrastructure, mostly small and privacy-first."
+  description="What Martin Zachariassen has made: open-source tools for domains, web analytics and setting up a Mac, and a first app for Apple Watch and iPhone."
   image="projects.png"
 >
   <div class="wrap">
     <div class="page-head">
       <p class="crumb label rise">Work</p>
-      <h1 class="display rise delay-100">Everything I’ve <em>made</em></h1>
+      <h1 class="display rise delay-100">Things I’ve <em>made</em></h1>
       <p class="lede rise delay-200">
-        Open-source tools and infrastructure, mostly small and privacy-first.
-        ✦ marks a full case study.
+        Mostly things I needed myself. All of it is open source except Lyng, which
+        isn’t out yet.
       </p>
     </div>
 
-    <div class="rise delay-300">
-      <fieldset class="chips" data-filter hidden>
-        <legend class="sr-only">Filter by category</legend>
-        <button
-          type="button"
-          class="chip"
-          data-filter-value="all"
-          aria-pressed="true"
-          data-mlz-event="project-filter"
-          data-mlz-event-category="all"
-        >
-          All {projects.length}
-        </button>
-        {
-          categories.map(({ value, label }) => (
-            <button
-              type="button"
-              class="chip"
-              data-filter-value={value}
-              aria-pressed="false"
-              data-mlz-event="project-filter"
-              data-mlz-event-category={value}
-            >
-              {label}
-            </button>
-          ))
-        }
-      </fieldset>
-      <p class="sr-only" role="status" data-filter-status></p>
-
-      <ul class="rows" data-projects>
-        {
-          projects.map(({ id, data }) => (
-            <Row
-              href={data.caseStudy ? `/work/${id}` : (data.source ?? data.url)}
-              title={data.name}
-              text={data.description}
-              meta={data.stack.join(" · ")}
-              category={data.category}
-              caseStudy={data.caseStudy}
-              event={data.caseStudy ? "project-open" : undefined}
-              eventCase={data.caseStudy ? id : undefined}
-            />
-          ))
-        }
-      </ul>
-    </div>
+    {
+      groups.map(({ id, title, rows }) => (
+        <section class="project-group rise delay-300" aria-labelledby={id}>
+          <h2 class="label" id={id}>{title}</h2>
+          <ul class="rows">
+            {rows.map((row) => <Row {...row} />)}
+          </ul>
+        </section>
+      ))
+    }
 
     <div class="projects-more">
       <a class="more" href="https://github.com/martinzachariassen" rel="noopener noreferrer" target="_blank">
@@ -92,6 +85,4 @@ const categories = [
       </a>
     </div>
   </div>
-
-  <script src="../scripts/project-filter.js"></script>
 </Base>

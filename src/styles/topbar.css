@@ -20,30 +20,50 @@
 }
 
 .logo {
-  display: block;
-  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .logo img {
   display: block;
 }
 
-/* Both lockups are in the page; only the one for the current theme shows. */
-[data-theme="dark"] .logo-light,
-:root:not([data-theme="dark"]) .logo-dark {
+.logo .logo-mark {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .logo .logo-mark {
+    display: block;
+  }
+
+  .logo .logo-lockup {
+    display: none;
+  }
+}
+
+/* Both themes' versions are in the page; only the current one's shows. */
+[data-theme="dark"] .logo .logo-light,
+:root:not([data-theme="dark"]) .logo .logo-dark {
   display: none;
 }
 
 .topbar-nav {
+  --pad: 9px;
   display: flex;
-  gap: 22px;
+  gap: 4px;
   font: 500 11.5px / 1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .topbar-nav a {
-  padding-block: 6px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--pad);
   color: var(--fg-secondary);
   text-decoration: none;
   transition: color 0.2s var(--ease);
@@ -57,11 +77,15 @@
   color: var(--fg);
 }
 
-.topbar-nav a[aria-current]::after {
+.topbar-nav span {
+  position: relative;
+}
+
+.topbar-nav a[aria-current] span::after {
   content: "";
-  display: block;
+  position: absolute;
+  inset: auto 0 -8px;
   height: 1.5px;
-  margin-top: 3px;
   background: var(--accent);
 }
 
@@ -76,9 +100,53 @@
 }
 
 @media (max-width: 700px) {
-  .topbar-nav,
+  .topbar-row {
+    gap: 6px;
+  }
+
+  /* The links share the room between the mark and the button, so each is as
+     wide to hit as it can be. */
+  .topbar-nav {
+    --pad: 3px;
+    flex: 1;
+    justify-content: center;
+    gap: 0;
+    letter-spacing: 0.05em;
+  }
+
+  .topbar-nav a {
+    flex: 1 1 auto;
+    justify-content: center;
+    max-width: 88px;
+  }
+
+  .logo {
+    position: relative;
+    min-width: 28px;
+  }
+
+  .logo::after {
+    content: "";
+    position: absolute;
+    inset: 0 -4px 0 -12px;
+  }
+
   .clock {
     display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .topbar-nav {
+    --pad: 2px;
+    letter-spacing: 0;
+  }
+}
+
+/* A phone on its side: the bar would take a sixth of the screen. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .topbar {
+    position: static;
   }
 }
 
@@ -89,7 +157,7 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--fg-muted);
   border-radius: var(--radius);
   background: transparent;
   color: var(--fg-muted);
@@ -102,11 +170,11 @@
 }
 
 /* The hit area is kept at 44px, so the touch target does not shrink with
-   the visual weight. */
+   the visual weight. The inset counts from inside the border. */
 .theme-toggle::after {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: -7px;
 }
 
 .theme-toggle:focus-visible {

@@ -1,21 +1,34 @@
 /* The home page (/), from docs/rebrand/mockups/index.html. */
 
+/* The portrait stands beside the text, and on a phone beside the name above
+   it. The headline and the gaps follow the window's height too, so the
+   buttons are on the first screen of a small laptop. */
 .hero {
   display: grid;
   grid-template-columns: 1fr 300px;
-  align-items: end;
-  gap: clamp(32px, 6vw, 80px);
-  padding-block: clamp(48px, 8vw, 96px) 56px;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  column-gap: clamp(32px, 6vw, 80px);
+  padding-block: clamp(28px, 6svh, 72px) clamp(36px, 6svh, 56px);
+}
+
+.hero-role {
+  margin: 4px 0 0;
+}
+
+.hero-photo {
+  grid-column: 2;
+  grid-row: 1 / 3;
 }
 
 .hero h1 {
-  margin: 18px 0 26px;
-  font-size: clamp(50px, 8.6vw, 124px);
+  margin: clamp(14px, 2.4svh, 22px) 0 clamp(16px, 2.8svh, 26px);
+  font-size: clamp(50px, min(8.2vw, 13svh), 116px);
 }
 
 .hero .lede {
-  max-width: 52ch;
-  margin-bottom: 28px;
+  max-width: 54ch;
+  margin-bottom: clamp(20px, 3svh, 28px);
 }
 
 .portrait {
@@ -29,63 +42,190 @@
   background: var(--card);
 }
 
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 76px 1fr;
+    align-items: center;
+    column-gap: 16px;
+    padding-top: 24px;
+  }
+
+  .hero-photo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-id {
+    grid-column: 2;
+  }
+
+  .hero-main {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero .kicker {
+    font-size: 23px;
+  }
+
+  .hero-role {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-wrap: balance;
+  }
+
+  .hero .lede {
+    line-height: 1.55;
+  }
+}
+
+/* A phone on its side. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero {
+    padding-block: 16px 28px;
+  }
+
+  .hero h1 {
+    margin-block: 10px;
+    font-size: 46px;
+  }
+
+  .hero .lede {
+    max-width: none;
+    margin-bottom: 14px;
+    font-size: 16px;
+  }
+}
+
+/* Email, GitHub and LinkedIn, on one row on a phone. */
+.contact-actions .btn {
+  padding-inline: 15px;
+}
+
+@media (max-width: 480px) {
+  .contact-actions {
+    gap: 8px;
+  }
+
+  .contact-actions .btn {
+    gap: 5px;
+    padding-inline: 10px;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .contact-actions .copy-email {
+    flex: 1 1 auto;
+  }
+}
+
+/* The email button gets its own row, so LinkedIn isn't left alone on one. */
+@media (max-width: 350px) {
+  .contact-actions .copy-email {
+    flex-basis: 100%;
+  }
+}
+
+.section {
+  padding-block: 80px;
+  border-top: 1px solid var(--border);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  font-size: clamp(36px, 4.6vw, 64px);
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg-secondary);
+  font: 500 11.5px / 1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+
+@media (max-width: 350px) {
+  .section-link {
+    letter-spacing: 0.04em;
+  }
+}
+
+.section-link:hover {
+  color: var(--accent);
+}
+
+/* Right now, from the newest month's `card` in src/content/now/. */
+.now {
+  padding-block: 56px;
+}
+
+.now-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+}
+
 .now-card {
-  display: block;
-  margin-top: 14px;
-  overflow: hidden;
-  border: 1px solid var(--border);
+  display: grid;
+  align-content: space-between;
+  gap: 22px;
+  padding: 22px;
+  border: 1.5px solid var(--fg);
   border-radius: var(--radius);
   background: var(--card);
-  font-size: 13px;
   text-decoration: none;
   transition: border-color 0.2s var(--ease);
 }
 
-.now-card:hover {
-  border-color: var(--fg);
-}
-
-.now-main {
-  display: grid;
-  gap: 16px;
-  padding: 16px 16px 18px;
-}
-
-.now-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 10.5px;
+.now-card:active {
+  border-color: var(--accent);
 }
 
 .now-spot {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 .now-icon {
+  display: block;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
 }
 
 .now-name {
   display: block;
-  font: 400 30px / 1 var(--font-display);
+  font: 400 44px / 1 var(--font-display);
   transition: color 0.2s var(--ease);
 }
 
-.now-card:hover .now-name {
-  color: var(--accent);
+@media (hover: hover) {
+  .now-card:hover .now-name {
+    color: var(--accent);
+  }
 }
 
 .now-text {
   display: block;
-  margin-top: 4px;
+  text-wrap: pretty;
+  margin-top: 6px;
   color: var(--fg-secondary);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
@@ -97,9 +237,9 @@
   grid-auto-flow: column;
   margin: 0;
   padding: 0;
-  list-style: none;
+  list-style: "";
   color: var(--fg-muted);
-  font: 500 9.5px / 1.3 var(--font-mono);
+  font: 500 11px / 1.3 var(--font-mono);
   letter-spacing: 0.08em;
   text-align: center;
   text-transform: uppercase;
@@ -159,512 +299,98 @@
 }
 
 .now-lines {
-  display: grid;
-  gap: 6px;
-  padding: 10px 16px;
+  margin: 0;
   border-top: 1px solid var(--border);
-  background: var(--bg);
 }
 
-.now-lines > span {
-  display: flex;
-  justify-content: space-between;
+.now-lines div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
   gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.now-verb {
-  color: var(--fg-muted);
+.now-lines dt {
+  padding-top: 3px;
+}
+
+.now-lines dd {
+  margin: 0;
+  text-wrap: pretty;
+  color: var(--fg-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.now-lines b {
+  display: block;
+  color: var(--fg);
+  font-weight: 500;
 }
 
 @media (max-width: 860px) {
-  .hero {
-    grid-template-columns: 1fr;
+  .now-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .hero-side {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    align-items: start;
-    gap: 14px;
-  }
-
-  .now-card {
-    margin-top: 0;
-  }
-
+@media (max-width: 400px) {
   .now-stages {
     letter-spacing: 0.02em;
   }
 }
 
-/* Beside a portrait the card is too narrow on the smallest phones: the stage
-   names run into each other and the lines get clipped. Stack them instead. */
-@media (max-width: 400px) {
-  .hero-side {
-    grid-template-columns: 1fr;
-  }
-
-  .portrait {
-    width: 120px;
-  }
-}
-
-.section {
-  padding-block: 80px;
-  border-top: 1px solid var(--border);
-}
-
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-
-.section-head h2 {
-  font-size: clamp(36px, 4.6vw, 64px);
-}
-
-.section-link {
-  color: var(--fg-secondary);
-  font: 500 11.5px / 1.4 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s var(--ease);
-}
-
-.section-link:hover {
-  color: var(--accent);
-}
-
-/* Case study card: text on the card surface, a picture or the stats on tint. */
-.feature {
+/* The way here in four steps: along a line on a wide screen, down it on a
+   narrow one. */
+.path {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  overflow: hidden;
-  border: 1.5px solid var(--fg);
-  border-radius: var(--radius);
-  background: var(--card);
-}
-
-.feature-text {
-  padding: clamp(22px, 3vw, 34px);
-}
-
-.feature h3 {
-  margin: 12px 0;
-  font-size: clamp(34px, 4.2vw, 56px);
-}
-
-.feature-text > p {
-  max-width: 46ch;
-  margin: 0 0 14px;
-  color: var(--fg-secondary);
-}
-
-.feature-points {
-  display: grid;
-  gap: 10px;
-  margin: 18px 0 24px;
-  font-size: 14.5px;
-}
-
-.feature-points div {
-  display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 12px;
-}
-
-.feature-points dt {
-  color: var(--fg-muted);
-  font: 500 10.5px / 2 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.feature-points dd {
-  margin: 0;
-}
-
-.feature-visual {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 14px;
-  min-height: 280px;
-  padding: 26px;
-  background: var(--tint);
-}
-
-.feature-shot {
-  display: block;
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-/* A picture keeps its full width and is only ever cut off at the bottom: cut
-   at the side, a screenshot looks broken. Where the panel is taller than the
-   picture, the picture shrinks to its own height instead. */
-picture.feature-shot {
-  flex: 0 1 auto;
-}
-
-.feature-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* A case study's session in a window frame (src/components/Session.astro).
-   It plays only on the current card, so it starts over each time the card
-   comes round, and sooner and quicker than on the case study page: the last
-   line is in after about 4.5 s, leaving time to read it before the next card
-   at 8 s. */
-.feature-window {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  background: var(--card);
-}
-
-.feature-window .session {
-  gap: 10px;
-  padding: 14px 16px 16px;
-  font-size: 11.5px;
-}
-
-.feature-window .session-calls {
-  gap: 5px;
-}
-
-.feature .session-prompt {
-  --at: 0.35s;
-}
-
-.feature .session-call:nth-child(1) {
-  --at: 0.85s;
-}
-
-.feature .session-call:nth-child(2) {
-  --at: 1.4s;
-}
-
-.feature .session-call:nth-child(3) {
-  --at: 1.95s;
-}
-
-.feature .session-call:nth-child(4) {
-  --at: 2.5s;
-}
-
-.feature .session-call:nth-child(5) {
-  --at: 3.05s;
-}
-
-.feature .session-call:nth-child(6) {
-  --at: 3.6s;
-}
-
-.feature .session-done {
-  --at: 4.15s;
-}
-
-/* Nor while the carousel waits below the fold to fade up (reveal.js), or
-   the first card would have played it before anyone scrolled down. */
-.feature:not(.is-current)
-  :is(.session-step, .session-mark, .session-time, .session-out),
-.carousel.is-pending
-  :is(.session-step, .session-mark, .session-time, .session-out) {
-  animation: none;
-}
-
-/* Both pictures are in the page; only the one for the current theme shows. */
-[data-theme="dark"] .feature-shot.light-only,
-:root:not([data-theme="dark"]) .feature-shot.dark-only {
-  display: none;
-}
-
-@media (max-width: 860px) {
-  .feature {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* A session's tool names don't break, so give it the width on a phone. */
-@media (max-width: 700px) {
-  .feature-visual {
-    padding: 14px;
-  }
-}
-
-.snippet {
-  display: block;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--fg-secondary);
-  font: 500 12px / 1.7 var(--font-mono);
-  white-space: pre-wrap;
-}
-
-.snippet b {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-/* Without a picture, a card shows the case study's three stats, like the
-   ones on its page. */
-/* The three rows share the panel's height and, through subgrid, one column
-   for the values, so the labels line up. */
-.feature-stats {
-  display: grid;
-  flex: 1;
-  grid-template-columns: auto 1fr;
-  grid-auto-rows: 1fr;
-  gap: 1px 18px;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--border);
-}
-
-.feature-stats div {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-  padding: 14px 18px;
-  background: var(--bg);
-}
-
-.feature-stats dt {
-  grid-column: 2;
-  color: var(--fg-secondary);
-  font-size: 14px;
-}
-
-.feature-stats dd {
-  grid-area: 1 / 1;
-  margin: 0;
-  color: var(--accent);
-  font: 400 clamp(32px, 3.4vw, 44px) / 1 var(--font-display);
-  white-space: nowrap;
-}
-
-/* The case study carousel, from src/components/WorkCarousel.astro. The cards
-   share one grid cell and stretch to the tallest, so the frame never moves:
-   the next card replaces the last at once and only its content fades up, so
-   two cards' text never shows through each other. Hidden cards are
-   visibility: hidden, so they are out of the tab order and the a11y tree. */
-.carousel-cards {
-  display: grid;
-}
-
-.carousel-cards > .feature {
-  grid-area: 1 / 1;
-  visibility: hidden;
-}
-
-.carousel-cards > .feature.is-current {
-  visibility: visible;
-}
-
-.carousel-cards :is(.feature-text, .feature-visual > *) {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-.carousel-cards .is-current :is(.feature-text, .feature-visual > *) {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
-}
-
-.carousel-controls {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 14px;
-}
-
-.carousel-controls[hidden],
-.carousel-toggle[hidden] {
-  display: none;
-}
-
-.carousel-toggle {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 56px;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
-  color: var(--fg);
-  cursor: pointer;
-  transition: border-color 0.2s var(--ease);
+  list-style: "";
 }
 
-/* Hover only where it exists: after a tap, iOS keeps :hover on the element. */
-@media (hover: hover) {
-  .carousel-toggle:hover {
-    border-color: var(--fg);
-  }
-}
-
-/* A play triangle when stopped, two pause bars while it turns. */
-.carousel-icon {
-  box-sizing: border-box;
-  width: 10px;
-  height: 12px;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
-.is-playing .carousel-icon {
-  border-inline: 3.5px solid currentColor;
-  background: none;
-  clip-path: none;
-}
-
-.carousel-picker {
-  display: grid;
-  flex: 1;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Each choice has a bar along its top. The current one's is full, and while
-   the carousel turns it fills over the interval instead: its animationend is
-   what moves on to the next card (src/scripts/carousel.js), so pausing the
-   animation pauses the carousel. */
-.carousel-pick {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
+.path-step {
   position: relative;
-  width: 100%;
-  min-height: 44px;
-  padding: 14px 0 6px;
-  border: 0;
-  background: none;
-  color: var(--fg-muted);
-  font: 500 10.5px / 1.4 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-align: left;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 0.2s var(--ease);
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 22px 24px 0 0;
+  border-top: 1.5px solid var(--fg);
+  color: var(--fg-secondary);
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 
-.carousel-pick[aria-current] {
-  color: var(--fg);
-}
-
-@media (hover: hover) {
-  .carousel-pick:hover {
-    color: var(--fg);
-  }
-}
-
-.carousel-num {
-  color: var(--accent);
-}
-
-.carousel-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.carousel-bar {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  overflow: hidden;
-  background: var(--border);
-}
-
-.carousel-bar::after {
+.path-step::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: -6px;
+  left: 0;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--fg);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.path-step:last-child::before {
+  border-color: var(--accent);
   background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
 }
 
-.carousel-pick[aria-current] .carousel-bar::after {
-  transform: none;
+.path b {
+  color: var(--fg);
+  font: 400 25px / 1.1 var(--font-display);
+  text-wrap: balance;
 }
 
-.is-playing .carousel-pick[aria-current] .carousel-bar::after {
-  animation: carousel-fill 8s linear;
-}
-
-@keyframes carousel-fill {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-/* As specific as the rule above at least, whose `animation` shorthand would
-   otherwise reset the play state to running. */
-.carousel.is-offscreen .carousel-pick[aria-current] .carousel-bar::after {
-  animation-play-state: paused;
-}
-
-/* Gated to real hover: on touch, :hover sticks after a tap. */
-@media (hover: hover) {
-  .carousel:hover .carousel-pick[aria-current] .carousel-bar::after {
-    animation-play-state: paused;
-  }
-}
-
-@media (max-width: 700px) {
-  .carousel-picker {
-    gap: 10px;
-  }
-
-  /* Only the numbers show; the names are still read out, as in .sr-only. */
-  .carousel-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-  }
-}
-
-/* In source (and on a phone) the story comes before the facts: quote, text,
-   facts. Side by side, the text takes the right-hand column and the quote and
-   facts stack on the left. */
 .about {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  grid-template-rows: auto 1fr;
-  column-gap: clamp(32px, 6vw, 80px);
-}
-
-.about-text {
-  grid-column: 2;
-  grid-row: 1 / -1;
+  gap: 32px clamp(32px, 6vw, 80px);
 }
 
 .about-big {
@@ -678,59 +404,87 @@ picture.feature-shot {
   color: var(--accent);
 }
 
-.about p:not(.about-big) {
+.about-text p {
   max-width: 58ch;
-  margin: 0 0 14px;
+  margin: 0;
   color: var(--fg-secondary);
 }
 
-.facts {
-  align-self: start;
-  margin: 32px 0 0;
-  border-top: 1px solid var(--border);
-}
-
-.facts div {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14.5px;
-}
-
-.facts dd {
-  margin: 0;
+.about-text p + p {
+  margin-top: 14px;
 }
 
 @media (max-width: 860px) {
-  .about {
+  .path {
     grid-template-columns: 1fr;
-    grid-template-rows: none;
+    margin-bottom: 36px;
+    border-left: 1.5px solid var(--fg);
   }
 
-  .about-text {
-    grid-column: auto;
-    grid-row: auto;
-    margin-top: 32px;
+  .path-step {
+    padding: 0 0 22px 20px;
+    border: 0;
+  }
+
+  .path-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .path-step::before {
+    top: 4px;
+    left: -6px;
+  }
+
+  .about {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+/* One row: heading, text and buttons. The buttons go under the text when it
+   gets narrow, and everything stacks on a phone. */
 .contact {
-  padding-block: 120px 110px;
-  text-align: center;
+  padding-block: 56px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px 40px;
 }
 
 .contact h2 {
-  margin-bottom: 14px;
-  font-size: clamp(56px, 11vw, 160px);
+  font-size: clamp(56px, 7vw, 96px);
 }
 
-.contact p {
-  max-width: 44ch;
-  margin: 0 auto 30px;
+.contact-text {
+  max-width: 56ch;
+  margin: 0;
   color: var(--fg-secondary);
 }
 
-.contact .actions {
-  justify-content: center;
+@media (max-width: 1000px) {
+  .contact-row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .contact-row .actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .contact-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-row .actions {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-block: 44px;
+  }
 }

@@ -62,3 +62,42 @@
   box-shadow: 0 0 0 var(--accent);
   transition-duration: 0.08s;
 }
+
+/* The email button (src/components/CopyEmail.astro). Both labels share one
+   cell, so the button keeps its width when they swap. Faded rather than
+   hidden, so the button keeps its name for screen readers; the toast says
+   that it was copied. */
+.copy-label {
+  display: grid;
+  justify-items: center;
+}
+
+.copy-label > * {
+  grid-area: 1 / 1;
+}
+
+.copy-done,
+.is-copied .copy-idle {
+  opacity: 0;
+}
+
+.is-copied .copy-done {
+  opacity: 1;
+}
+
+.btn.is-copied {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* The shadow would otherwise be the same colour as the button. */
+.btn.is-copied:is(:hover, :focus-visible):not(:active) {
+  box-shadow: 5px 5px 0 var(--fg);
+}
+
+/* Without JavaScript the link opens the mail client, so it promises no copy. */
+@media (scripting: none) {
+  .copy-verb {
+    display: none;
+  }
+}

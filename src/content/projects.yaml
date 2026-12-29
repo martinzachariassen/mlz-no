@@ -1,58 +1,59 @@
-# Every project on the site, in the order /projects lists them. Schema and
-# field meanings are in src/content.config.ts.
+# Every project on the site, in the order /projects lists them within each
+# group. Schema and field meanings are in src/content.config.ts.
 
 - id: domeneshop-mcp
   name: domeneshop-mcp
-  description: Manage domains and DNS at Domeneshop from Claude or any other AI assistant.
+  status: in-use
+  description: Look up and change your domains at Domeneshop, the Norwegian registrar, by asking an AI assistant such as Claude.
   stack: [TypeScript, MCP]
-  category: tools
   url: https://github.com/martinzachariassen/domeneshop-mcp
   caseStudy: true
 
 - id: analytics
   name: analytics.mlz.no
-  description: Web analytics that never sets a cookie, so a site can count its visits without a consent banner.
+  status: in-use
+  description: Shows how many people visit a site and what they read. It uses no cookies and stores nothing in the visitor’s browser.
   stack: [Go, SQLite, React]
-  category: tools
   url: https://analytics.mlz.no
   source: https://github.com/martinzachariassen/analytics-mlz-no
   caseStudy: true
 
 - id: dotfiles
   name: dotfiles
-  description: One command turns a fresh Mac into my workstation, and another checks that it still is.
+  status: in-use
+  description: One command sets up a new Mac with my apps and settings. Another checks that nothing has changed since.
   stack: [Shell, Homebrew]
-  category: setup
   url: https://github.com/martinzachariassen/dotfiles
   caseStudy: true
 
 - id: ip-mlz-no
   name: ip.mlz.no
-  description: Your public IP address and nothing else. Click to copy.
+  status: in-use
+  description: Shows your public IP address in large type. One click copies it.
   stack: [Go, Cloud Run]
-  category: infrastructure
   url: https://ip.mlz.no
   source: https://github.com/martinzachariassen/ip-mlz-no
   caseStudy: true
 
 - id: lyng
   name: Lyng
-  description: My first app, for Apple Watch and iPhone. Records every kind of workout, from running to strength, and shows how you’re doing against your usual self. No account, no server. In TestFlight.
+  status: in-progress
+  description: My first app, for Apple Watch and iPhone. It records workouts, from padel to triathlon, and compares you with your usual self. Not released yet.
   stack: [Swift, SwiftUI, watchOS]
-  category: tools
   url: https://mlz.no/now
+  icon: ../assets/now/lyng.png
 
 - id: mlz-no
   name: mlz.no
-  description: This site. Static Astro on Firebase Hosting, with no inline code and the whole setup in Terraform.
+  status: in-use
+  description: This site. Plain files and strict security rules, checked by a script before every deploy.
   stack: [Astro, Terraform]
-  category: infrastructure
   url: https://github.com/martinzachariassen/mlz-no
   caseStudy: true
 
 - id: homebrew-tap
   name: homebrew-tap
-  description: My Homebrew tap, so domeneshop-mcp installs with one brew command.
+  status: small
+  description: Lets you install domeneshop-mcp with Homebrew, the package manager for Mac and Linux.
   stack: [Ruby, Homebrew]
-  category: infrastructure
   url: https://github.com/martinzachariassen/homebrew-tap

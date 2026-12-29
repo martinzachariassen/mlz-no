@@ -1,15 +1,18 @@
 /* An assistant session in a window frame, from src/components/Session.astro.
    The prompt comes first, then each tool call: its line, then a moment later
    its result, time and tick. On a case study page it plays once, after the
-   frame has risen; on a carousel card each time the card comes round, with
-   its own timing (see src/styles/home.css). The
-   timing is per nth-child in --at, since the CSP rules out inline styles.
+   frame has risen; on the home page it stands finished until it is replayed,
+   with its own timing (src/styles/selected-work.css). The timing is per
+   nth-child in --at, since the CSP rules out inline styles.
    Fill is `both`, so without animation support everything is simply there. */
 .session {
+  container-type: inline-size;
   display: grid;
   gap: 14px;
   padding: 22px clamp(16px, 3vw, 28px) 24px;
   font: 500 13px / 1.65 var(--font-mono);
+  /* The font draws -- as one long dash that covers the space before it. */
+  font-variant-ligatures: none;
 }
 
 .session p,
@@ -101,7 +104,7 @@
 }
 
 .session-args {
-  color: var(--glitch-2);
+  color: var(--fg-secondary);
 }
 
 .session-time {
@@ -117,6 +120,29 @@
 .session-out {
   grid-column: 2 / -1;
   color: var(--fg-secondary);
+}
+
+/* Too narrow for one line each: the arguments go under the tool, and both
+   they and the result wrap, so nothing is cut off. */
+@container (max-width: 440px) {
+  .session-call {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .session-args {
+    grid-area: 2 / 2;
+  }
+
+  .session-time {
+    grid-area: 1 / 3;
+  }
+
+  .session-args,
+  .session-out {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
 }
 
 .session-time,

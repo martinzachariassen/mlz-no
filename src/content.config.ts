@@ -6,22 +6,33 @@ import { z } from "astro/zod";
 // misspelt field fails the build rather than leaving a gap on the page.
 const projects = defineCollection({
   loader: file("src/content/projects.yaml"),
-  schema: z.object({
-    name: z.string(),
-    description: z.string(),
-    stack: z.array(z.string()).min(1),
-    category: z.enum(["tools", "infrastructure", "setup", "fun"]),
-    url: z.url(),
-    // The repository, when `url` is the live site rather than the source.
-    source: z.url().optional(),
-    // Has a page under /work/, and a card in the carousel on the home page.
-    caseStudy: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        name: z.string(),
+        description: z.string(),
+        stack: z.array(z.string()).min(1),
+        // The group on /projects. `in-use` is the ones with a case study.
+        status: z.enum(["in-progress", "in-use", "small"]),
+        url: z.url(),
+        // The repository, when `url` is the live site rather than the source.
+        source: z.url().optional(),
+        // Beside the name on /projects.
+        icon: image().optional(),
+        // Has a page under /work/, and a place in Selected work on the home page.
+        caseStudy: z.boolean().default(false),
+      })
+      .refine((p) => p.caseStudy === (p.status === "in-use"), {
+        message: "a project is in-use if, and only if, it has a case study",
+        path: ["status"],
+      }),
 });
 
 // One Markdown file per case study, all rendered by src/pages/work/[slug].astro.
 // The body holds exactly three `##` sections, Problem, Approach and Outcome,
-// in that order: every case study has the same structure.
+// in that order: every case study has the same structure. Inside them, `###`
+// headings split the text, and Approach has the three decisions that mattered
+// most in one table and the rest in a second, folded in <details>.
 const work = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/content/work" }),
   schema: ({ image }) =>
@@ -42,6 +53,8 @@ const work = defineCollection({
         // Without one, the page has no screenshot.
         screenshot: image().optional(),
         screenshotAlt: z.string().optional(),
+        // On a phone, show only the top left corner, large enough to read.
+        screenshotCrop: z.boolean().default(false),
         // Instead of a screenshot or a session: the animated mlz. lockup
         // (src/components/BannerDemo.astro) in the window frame.
         demo: z.enum(["banner"]).optional(),
@@ -67,28 +80,26 @@ const work = defineCollection({
         stats: z
           .array(z.object({ value: z.string(), label: z.string() }))
           .length(3),
-        // The case study's card in the carousel on the home page: a line or
-        // two to make you curious, then Problem, Approach and Outcome in one
-        // line each.
+        // Selected work on the home page: a line or two to make you curious,
+        // and one number to remember the project by. Quote the number, so
+        // YAML doesn't read "0" as something other than text.
         cardText: z.string(),
+        cardStat: z.string(),
+        cardStatLabel: z.string(),
+        // The short version at the top of the case study, in one line each.
+        // cardFirstTry is an attempt that was dropped, if there was one.
         cardProblem: z.string(),
+        cardFirstTry: z.string().optional(),
         cardApproach: z.string(),
         cardOutcome: z.string(),
         // The picture on the card, with a dark-theme version if there is one.
-        // Without one, the card shows the cardDemo, else the session, else
-        // the three stats.
+        // Decorative, so it has no alt text. Without one, the card shows the
+        // cardVisual, else the prompt the session starts with.
         cardImage: image().optional(),
         cardImageDark: image().optional(),
-        cardImageAlt: z.string().optional(),
-        // Instead of a picture, a piece of the project itself, built in HTML
-        // and played each time the card comes round. `ip`: ip.mlz.no finding
-        // an address (src/components/IpDemo.astro). `banner`: the animated
-        // mlz. lockup (src/components/BannerDemo.astro).
-        cardDemo: z.enum(["ip", "banner"]).optional(),
-        // A line of code under the picture or stats, with a short note after
-        // it in the accent colour.
-        cardSnippet: z.string().optional(),
-        cardSnippetNote: z.string().optional(),
+        // `address`: an IP address the way ip.mlz.no shows it. `lockup`: the
+        // mlz. logo.
+        cardVisual: z.enum(["address", "lockup"]).optional(),
       })
       .refine((d) => !d.screenshot || d.screenshotAlt, {
         message: "a screenshot needs screenshotAlt",
@@ -99,21 +110,13 @@ const work = defineCollection({
           "a case study has a screenshot, a session or a demo, not more than one",
         path: ["demo"],
       })
-      .refine((d) => !d.cardImage || d.cardImageAlt, {
-        message: "a cardImage needs cardImageAlt",
-        path: ["cardImageAlt"],
-      })
-      .refine((d) => !(d.cardImage && d.cardDemo), {
-        message: "a card has a cardImage or a cardDemo, not both",
-        path: ["cardDemo"],
+      .refine((d) => !(d.cardImage && d.cardVisual), {
+        message: "a card has a cardImage or a cardVisual, not both",
+        path: ["cardVisual"],
       })
       .refine((d) => !d.cardImageDark || d.cardImage, {
         message: "a cardImageDark needs a cardImage",
         path: ["cardImageDark"],
-      })
-      .refine((d) => !d.cardSnippetNote || d.cardSnippet, {
-        message: "a cardSnippetNote needs a cardSnippet",
-        path: ["cardSnippetNote"],
       })
       .refine(
         (d) =>
@@ -134,6 +137,13 @@ const work = defineCollection({
       }),
 });
 
+const nowLine = z.object({
+  label: z.string(),
+  name: z.string(),
+  italic: z.boolean().default(false),
+  text: z.string(),
+});
+
 // One Markdown file per month, named YYYY-MM.md. The newest is /now, the
 // others are the archive at /now/YYYY-MM. The body is one `##` section per
 // row, the heading being its label (Building, Work, Reading, ...).
@@ -142,10 +152,11 @@ const now = defineCollection({
   schema: ({ image }) =>
     z.object({
       updated: z.coerce.date(),
-      // The Now card on the home page, which shows the newest month's: the
-      // first entry is the project in the spotlight, with where it stands,
-      // and the other two are lines under it. A flat list, because Biome
-      // formats the frontmatter as Markdown and flattens nested YAML.
+      // Right now on the home page, which shows the newest month's: the first
+      // entry is the project in the spotlight, with where it stands, and the
+      // other three are lines beside it, with `italic` for the name of a
+      // book. A flat list, because Biome formats the frontmatter as Markdown
+      // and flattens nested YAML.
       card: z.tuple([
         z
           .object({
@@ -160,8 +171,9 @@ const now = defineCollection({
             message: "stage must be one of stages",
             path: ["stage"],
           }),
-        z.object({ label: z.string(), text: z.string() }),
-        z.object({ label: z.string(), text: z.string() }),
+        nowLine,
+        nowLine,
+        nowLine,
       ]),
     }),
 });

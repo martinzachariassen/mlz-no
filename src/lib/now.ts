@@ -15,11 +15,11 @@ export async function nowEntries(): Promise<NowEntry[]> {
   return entries.sort((a, b) => b.id.localeCompare(a.id));
 }
 
-// "2026-12" as "December 2026", or "Dec 2026" when short.
-export function monthName(id: string, short = false): string {
+// "2026-12" as "December 2026".
+export function monthName(id: string): string {
   const [year, month] = id.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-GB", {
-    month: short ? "short" : "long",
+    month: "long",
     year: "numeric",
     timeZone: "UTC",
   });

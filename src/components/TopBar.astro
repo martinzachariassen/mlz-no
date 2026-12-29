@@ -4,6 +4,7 @@ const path = Astro.url.pathname.replace(/\.html$/, "");
 const nav = [
   { href: "/projects", label: "Work", match: ["/projects", "/work/"] },
   { href: "/now", label: "Now", match: ["/now"] },
+  { href: "/#about", label: "About", match: [] },
   { href: "/#contact", label: "Contact", match: [] },
 ];
 
@@ -16,8 +17,12 @@ const current = (href: string, match: string[]) => {
 <header class="topbar">
   <div class="wrap topbar-row">
     <a href="/" class="logo" data-mlz-event="brand-home">
-      <img class="logo-light" src="/brand/logo/crown-lockup-horizontal-light.svg" width="93" height="28" alt="mlz.no, home" />
-      <img class="logo-dark" src="/brand/logo/crown-lockup-horizontal-dark.svg" width="93" height="28" alt="mlz.no, home" />
+      <!-- Below 700px the mark stands in for the lockup, to make room for the
+           links. -->
+      <img class="logo-mark logo-light" src="/brand/logo/crown-icon-light.svg" width="28" height="28" alt="mlz.no, home" />
+      <img class="logo-mark logo-dark" src="/brand/logo/crown-icon-dark.svg" width="28" height="28" alt="mlz.no, home" />
+      <img class="logo-lockup logo-light" src="/brand/logo/crown-lockup-horizontal-light.svg" width="93" height="28" alt="mlz.no, home" />
+      <img class="logo-lockup logo-dark" src="/brand/logo/crown-lockup-horizontal-dark.svg" width="93" height="28" alt="mlz.no, home" />
     </a>
 
     <nav class="topbar-nav" aria-label="Main">
@@ -29,7 +34,7 @@ const current = (href: string, match: string[]) => {
             data-mlz-event="nav-link"
             data-mlz-event-target={label.toLowerCase()}
           >
-            {label}
+            <span>{label}</span>
           </a>
         ))
       }
