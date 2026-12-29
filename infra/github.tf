@@ -19,16 +19,16 @@ resource "github_repository" "this" {
   has_wiki        = false
   has_discussions = false
 
-  # Matches the ruleset below: linear history, squash or rebase only.
+  # Matches the ruleset below: linear history, squash only.
   allow_merge_commit     = false
   allow_squash_merge     = true
-  allow_rebase_merge     = true
-  allow_auto_merge       = false
+  allow_rebase_merge     = false
+  allow_auto_merge       = true
   allow_update_branch    = true # "Update branch" button; checks must be up to date
   delete_branch_on_merge = true
 
-  squash_merge_commit_title   = "COMMIT_OR_PR_TITLE"
-  squash_merge_commit_message = "COMMIT_MESSAGES"
+  squash_merge_commit_title   = "PR_TITLE"
+  squash_merge_commit_message = "PR_BODY"
 
   security_and_analysis {
     secret_scanning {
@@ -49,6 +49,13 @@ resource "github_repository" "this" {
 resource "github_repository_vulnerability_alerts" "this" {
   repository = github_repository.this.name
   enabled    = true
+}
+
+resource "github_actions_repository_permissions" "this" {
+  repository           = github_repository.this.name
+  enabled              = true
+  allowed_actions      = "all"
+  sha_pinning_required = true
 }
 
 resource "github_actions_variable" "wif_provider" {
@@ -111,7 +118,7 @@ resource "github_repository_ruleset" "main" {
   bypass_actors {
     actor_id    = 5 # built-in "Admin" repository role
     actor_type  = "RepositoryRole"
-    bypass_mode = "always"
+    bypass_mode = "pull_request"
   }
 
   rules {
@@ -126,7 +133,7 @@ resource "github_repository_ruleset" "main" {
       require_code_owner_review         = false
       require_last_push_approval        = false
       required_review_thread_resolution = true
-      allowed_merge_methods             = ["squash", "rebase"]
+      allowed_merge_methods             = ["squash"]
     }
 
     required_status_checks {
@@ -146,5 +153,25 @@ resource "github_repository_ruleset" "main" {
         }
       }
     }
+  }
+}
+
+resource "github_repository_ruleset" "release_tags" {
+  name        = "release-tags"
+  repository  = github_repository.this.name
+  target      = "tag"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["refs/tags/v*"]
+      exclude = []
+    }
+  }
+
+  rules {
+    deletion         = true
+    update           = true
+    non_fast_forward = true
   }
 }
