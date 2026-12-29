@@ -12,12 +12,12 @@ live: true
 license: MIT
 demo: banner
 cardText: My own homepage was where I tried everything first. It took seven setups to learn how little it needed.
+cardStat: "7"
+cardStatLabel: setups since June, from Node to Astro
 cardProblem: Every server I put in front of the site mostly existed to add headers, and got them wrong.
 cardApproach: Static Astro on Firebase Hosting, no inline code, headers proven by a script.
 cardOutcome: Live at mlz.no as plain files on a CDN, and hosting has cost $0 so far.
-cardDemo: banner
-cardSnippet: $ mise run verify
-cardSnippetNote: headers proven before each deploy
+cardVisual: lockup
 stats:
 
 - value: "7"

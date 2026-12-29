@@ -409,3 +409,12 @@ sections themselves are left as they were approved.
   `card` field of the newest /now entry.
 - **The lede and job title** read "Backend developer and architect", and
   the facts list has more rows than Based in, Work and Off hours.
+
+### Changed after 2.0.0
+
+From the UI refresh in
+[#134](https://github.com/martinzachariassen/mlz-no/issues/134):
+
+- **Selected work** is one lead project and a card for each of the others,
+  all visible at once, instead of a carousel. Nothing moves by itself; the
+  lead's session replays on request.

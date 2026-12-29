@@ -39,11 +39,11 @@ session:
 
 sessionDone: "Done · dot doctor: sign in to gh, open Raycast once"
 cardText: One command turns an erased Mac into mine. Another checks, without touching anything, that nothing has drifted.
+cardStat: "774"
+cardStatLabel: tests, each in a throwaway home directory
 cardProblem: Every new Mac took a day to set up, and the machines slowly drifted apart.
 cardApproach: A folder per tool, config files as links, and a doctor that only reads.
 cardOutcome: Every Mac I use matches the repo, and 774 tests keep it that way.
-cardSnippet: $ dot apply
-cardSnippetNote: erased Mac to my workstation
 stats:
 
 - value: "1"
