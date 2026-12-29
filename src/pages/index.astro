@@ -30,22 +30,22 @@ const path = [
   {
     label: "Trondheim",
     title: "Visual effects and 3D animation",
-    text: "Studied at Kristiania, then started a first company doing exactly that.",
+    text: "Studied at Kristiania, then started my first company doing exactly that.",
   },
   {
     label: "Gold Coast",
     title: "IT at Griffith University",
-    text: "And a second company, building software for clients, before I’d finished.",
+    text: "Started a second company before I’d finished, building software for clients.",
   },
   {
     label: "Since 2017",
-    title: "Developer, full-time",
-    text: "Java and Kotlin at work. Go, TypeScript and Swift on my own.",
+    title: "Full-time developer",
+    text: "Backend at work. Go, TypeScript and Swift on my own projects.",
   },
   {
     label: "Oslo, today",
     title: "Backend and architecture at Storebrand",
-    text: "Keeping old systems running, replacing the ones that need it, building new ones.",
+    text: "Java and Kotlin. Some systems are old and have to keep running, some I replace, and some are new. I look after their monitoring too.",
   },
 ];
 
@@ -76,9 +76,9 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
 
 <Base
   title="Martin Zachariassen · Backend developer and architect"
-  description="Backend developer and architect at Storebrand in Oslo. On my own time: privacy-first tools, small open-source infrastructure and a first iPhone app."
+  description="Backend developer and architect at Storebrand in Oslo. On the side: DNS by asking an AI assistant, web analytics without cookies, and a first Apple Watch app."
   ogTitle="Martin Zachariassen"
-  ogDescription="Backend developer and architect in Oslo. Privacy-first tools, small open-source infrastructure and a first iPhone and Apple Watch app on the side."
+  ogDescription="I build backend systems and keep them running. On the side: open-source tools, and a first app for Apple Watch and iPhone."
   jsonLd={jsonLd}
 >
 
@@ -102,13 +102,14 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
     />
     <div class="hero-main">
       <h1 class="display rise delay-100">
-        I build software that looks after <em>itself</em>.
+        I build backend systems and keep them <em>running</em>.
       </h1>
       <p class="lede rise delay-200">
-        I’m a backend developer and architect at Storebrand Livsforsikring,
-        where I work on the internal systems the business runs on. In my spare
-        time I build small open-source tools that don’t track anyone, and right
-        now I’m making my first app, for iPhone and Apple Watch.
+        I’m a backend developer and architect at Storebrand Livsforsikring in
+        Oslo. On the side I make open-source tools: one lets you manage your
+        DNS by asking an AI assistant, another counts website visits without
+        cookies. Right now I’m building my first app, for Apple Watch and
+        iPhone.
       </p>
       <div class="actions contact-actions rise delay-300">
         <CopyEmail />
@@ -200,24 +201,29 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       </ol>
       <div class="about" data-reveal>
         <p class="about-big">
-          I like the parts of software nobody notices, as long as <em>they
-          keep working.</em>
+          I like the parts of software nobody notices <em>until they
+          break.</em>
         </p>
         <div class="about-text">
           <p>
-            Most of my side projects start with something small that bugs me. A
-            “what is my IP” page buried in ads. A whole day gone every time I set
-            up a new Mac. DNS records typed by hand into a control panel. Each
-            one turned into a small tool, and each one was an excuse to learn
-            something new: GCP and Terraform with ip.mlz.no, Go and SQLite with
-            analytics.mlz.no, and now Swift and watchOS with Lyng.
+            Most of my side projects start with something small that bugs me. I
+            was tired of “what is my IP” pages buried in ads, so I made
+            ip.mlz.no. Typing DNS records into a control panel led to
+            domeneshop-mcp, which was downloaded more than 7,000 times in its
+            first four months. They’re also how I learn: Google Cloud and
+            Terraform with ip.mlz.no, SQLite with analytics.mlz.no, and Swift
+            with Lyng.
+          </p>
+          <p>
+            When something works, I try to break it. I’ve had an install script
+            cut off at every single byte, to see what a dropped connection would
+            do. And after a bug with summer time in Chile, I ran the fix through
+            all 598 time zones.
           </p>
           <p>
             When I’m not at a screen (not as often as I should be) I run, cycle
             and hike in Marka, the forest around Oslo. That’s where Lyng comes
-            from. It started with running and walking and now covers every kind of
-            workout, for people who train because they like it, not to win. It
-            compares you with your usual self, never with anyone else.
+            from. The name is Norwegian for heather.
           </p>
         </div>
       </div>
@@ -228,8 +234,8 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
     <div class="wrap contact-row">
       <h2 class="display" id="contact-title">Say <em>hi.</em></h2>
       <p class="contact-text">
-        Got a question about one of the projects, or want to talk backend? I
-        read everything myself and usually answer within a day or two.
+        Got a question about one of the projects, or want to talk backend? Send
+        me an email. I read everything myself and usually answer within a day or two.
       </p>
       <div class="actions contact-actions">
         <CopyEmail />

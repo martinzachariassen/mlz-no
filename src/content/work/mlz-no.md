@@ -3,97 +3,97 @@
 project: mlz-no
 title: mlz
 titleEm: .no
-description: "Case study: this site. Seven setups in six months before it settled as static Astro on Firebase Hosting, with a CSP that allows no inline code and a script that proves the headers work."
-lede: The site you’re on. It went through seven setups in six months before I ended up with plain static files, a strict security policy and a script that checks it all actually works.
+description: "Case study: this site. Seven setups in six months, until the server was gone. How deleting it made the site better, and how a section could stay invisible forever."
+lede: "The site you’re on. It has been the place I try things first, and it got better when I deleted the server."
 role: "Solo: design, development, infrastructure"
 year: "2026"
 status: Live, you’re reading it
 live: true
 license: MIT
 demo: banner
-cardText: My own homepage was where I tried everything first. It took seven setups to learn how little it needed.
+cardText: "In six months it went from Node to Bun, React, Workers and back to plain files. The best change was deleting the server."
 cardStat: "7"
-cardStatLabel: setups since June, from Node to Astro
-cardProblem: Every server I put in front of the site mostly existed to add headers, and got them wrong.
-cardApproach: Static Astro on Firebase Hosting, no inline code, headers proven by a script.
-cardOutcome: Live at mlz.no as plain files on a CDN, and hosting has cost $0 so far.
+cardStatLabel: "setups from June to December 2026"
+cardProblem: "The server was about a hundred lines that added headers to files, and it got them wrong."
+cardApproach: "Plain files on Firebase Hosting, and a script that checks what is really sent."
+cardOutcome: "No server to run, and every deploy is checked before it goes live."
 cardVisual: lockup
 stats:
 
 - value: "7"
-  label: setups since June, from Node to Astro
+  label: "setups from June to December 2026"
 - value: "0"
-  label: inline styles or scripts, checked on every build
-- value: "$0"
-  label: hosting bill so far, inside the free quota
+  label: "inline styles or scripts, checked before every deploy"
+- value: "24"
+  label: "cloud resources moved into Terraform, none of them rebuilt"
 
 ---
 
 ## A homepage that kept needing a server.
 
-mlz.no started as a single page with my name on it, and it has been the place
-I try things first. Between June and December it ran on Node, then Bun with
-Hono, then Vite and React, then Cloudflare Workers, then Firebase Hosting, then
-plain HTML with no build step, and now Astro.
+mlz.no started as one page with my name on it. In June it ran on Node. Then came
+Bun with Hono, React, Cloudflare Workers, Firebase Hosting, plain HTML with no
+build step, and in December Astro.
 
-### Mostly the same lesson
+### A hundred lines that made it worse
 
-Each move taught me something, and most of the lessons were the same one. On
-Workers, the server was about a hundred lines that existed only to put headers
-on files, and it still sent no caching headers, no ETag and no compression. It
-also had a rate limiter keyed on `X-Forwarded-For`, a header anyone can fake.
-I learned that lesson again three months later on ip.mlz.no.
+The Bun server existed to put security headers on files. It still sent no
+caching headers and no compression. It also had a rate limiter that trusted
+`X-Forwarded-For`, a header anyone can fake. Deleting the server fixed all of
+it.
 
-### One page became several
+### Why not plain HTML
 
-In December the site grew from one page into a small site: case studies,
-a project list, a /now page. That meant the same content in several places, and
-it all had to work without JavaScript. Writing it by hand in HTML stopped being
-fun.
+In December the site grew from one page into several, with case studies, a
+project list and a page about what I’m doing now. The same content had to be in
+several places. Writing it by hand in HTML stopped being fun.
 
-## Static files, strict rules, and a script that checks them.
+## Plain files, and a script that doesn’t trust me.
 
-I looked at ten developer sites I liked before designing anything, and tried
-three directions (editorial, bento and terminal) before picking one. The
-decisions underneath mattered more than the look, though.
+Astro turns the content into plain HTML files. There’s no server and no
+framework in the browser, and the pages can be read without JavaScript.
 
 ### The three decisions that shaped it
 
-| Decision                         | Why                                                                                                                                                                               |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No inline code at all            | The CSP is `style-src 'self'` and `script-src 'self'`. Astro’s own inlining is switched off, and I skipped view transitions because they inline scripts.                          |
-| A script that proves the headers | `verify.sh` boots the Hosting emulator on the build and checks headers, cache rules, clean URLs, the 404 page and that no inline code slipped in. CI runs it before every deploy. |
-| Everything as Terraform          | The project, the site, the domain, keyless deploys and the GitHub settings. It was all set up by hand first, then imported: 24 imports, nothing destroyed, then a clean plan.     |
+| Decision                               | Why                                                                                                                                                                                                        |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No code inside the pages               | The browser is told to refuse any style or script written straight into the HTML, which is how many attacks get in. In June the same rule quietly stopped my own background animation, in production only. |
+| Test what is sent, not what is written | Reordering the list of headers can silently drop one. So before every deploy a script starts the site and checks the real answers: headers, caching, addresses and the 404 page.                           |
+| Everything as Terraform                | The project, the domain, the deploys and the GitHub settings. I had set it up by hand first, so 24 resources were taken over as they were, and nothing was deleted.                                        |
 
 <details>
-<summary>Show the other 4 decisions</summary>
+<summary>Show the other 3 decisions</summary>
 
-| Decision                                | Why                                                                                                                                                                                 |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Astro, output static                    | Content repeats across pages and has to work without JavaScript. Next.js inlines a bootstrap script that breaks my CSP. Astro builds plain HTML files and nothing else.             |
-| Firebase Hosting, inside the free quota | Hosting serves static files from a CDN with my headers. The project is on the pay-as-you-go plan, but plain files stay inside Hosting’s free quota, so the bill has been $0 so far. |
-| The brand as a public contract          | Colours, fonts and logos come from one `tokens.json` under `/brand/`, and the build fails on text contrast under 4.5:1. My other sites use the same files from here.                |
-| My own analytics                        | Visits are counted by analytics.mlz.no instead of Umami. No cookies, so no banner, and the only third-party host the CSP allows is my own.                                          |
+| Decision               | Why                                                                                                                                                              |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Astro                  | It gives me components while I write and plain files when I publish. Next.js puts a script in every page, which my own rules would block.                        |
+| One file for the brand | Colours, fonts and logos come from one `tokens.json` that anyone can read under `/brand/`. The check fails if text gets too hard to read against its background. |
+| My own analytics       | Visits are counted by [analytics.mlz.no](/work/analytics). No cookies, so no banner.                                                                             |
 
 </details>
 
-## Smaller every time.
+## What I found on the way.
 
-Firebase’s emulator taught me two things the docs don’t make obvious: header
-rules are last-match-wins, and Hosting caches for an hour unless you say
-otherwise. Some things only show up in production, so I wrote down where
-production and the emulator disagree.
+The rebrand was built on its own branch, and went live as version 2.0.0 on
+8 December 2026.
 
-### My favourite bug
+### The section that never appeared
 
-Plenty has come and gone along the way. A terminal easter egg on the 404 page,
-a “Building since 2017” badge, a glitching logo that typed itself out: all
-removed. My favourite bug came with the rebrand. Sections faded in when 8% of
-them was on screen, which sounds harmless until a section is taller than 12.5
-screens. Then 8% never fits, and the section stays invisible forever.
+Sections faded in when 8% of them was on the screen. That sounds harmless, until
+a section is more than 12.5 screens tall. Then 8% of it never fits, and it stays
+invisible forever. I found it in the
+last check before the launch.
 
-### Version 2.0.0
+### When the emulator is wrong
 
-The rebrand itself was built on its own branch, one pull request at a time, and
-went live as version 2.0.0 on 8 December. It’s also the first version where
-writing a new case study is just adding a Markdown file. This is that file.
+Most things can be tested on my own machine, but not all. For one odd kind of
+address the emulator answers 404, while production redirects to a page at
+Google. I checked whether that could be used to send people somewhere they
+didn’t mean to go. It couldn’t. So the test now asks what I care about: that
+nobody can get hold of a file outside the site.
+
+### The link that lost its meaning
+
+My GitHub and LinkedIn links say `rel="me"`, which tells other services that the
+profiles are mine. One component wrote `rel` twice, and browsers only keep the
+first. Nothing looked wrong. There’s a check for that now too.
