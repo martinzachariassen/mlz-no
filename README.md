@@ -139,7 +139,9 @@ each one needs, and the build fails if one is missing or misspelt.
    home page, where the first one leads and needs a session. If `url` is the live site, add the repository as `source`.
 2. Add `src/content/work/<id>.md`, named after the project's `id`. Copy the
    frontmatter from an existing case study and fill it in. The body has
-   exactly three `##` sections: Problem, Approach and Outcome.
+   exactly three `##` sections: Problem, Approach and Outcome. Split them
+   with `###`, and put the three decisions that mattered most in one table
+   and the rest in a second, inside `<details>`.
 3. Put a screenshot or card image, if there is one, in `src/assets/work/`
    and point to it from the frontmatter. A screenshot needs alt text; a card
    image is decorative.
