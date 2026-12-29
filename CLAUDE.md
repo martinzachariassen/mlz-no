@@ -80,8 +80,9 @@ rest N/A.
 
 ### Integration branches
 
-Bigger efforts that take many PRs (currently the rebrand, on `rebrand`) are
-built on an integration branch instead of a stack of PRs against `main`:
+Bigger efforts that take many PRs (currently the UI refresh in #134, on
+`ui-refresh`) are built on an integration branch instead of a stack of PRs
+against `main`:
 
 - One draft PR, `<branch>` → `main`, stays open for the whole effort. Its
   preview channel shows the current state of the site.

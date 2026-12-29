@@ -1,6 +1,6 @@
 // The email buttons copy the address instead of opening a mail client: many
 // readers have none set up, and then a mailto: click silently does nothing.
-// A toast confirms the copy. The mailto: href stays as the fallback — it is
+// The button and a toast confirm the copy. The mailto: href stays as the fallback — it is
 // what runs without JavaScript, and when the clipboard can't be written.
 (() => {
   const buttons = document.querySelectorAll("[data-copy-email]");
@@ -10,6 +10,7 @@
 
   const VISIBLE_MS = 3000;
   const FADE_MS = 250; // a little over the toast's exit in toast.css
+  const COPIED_MS = 2200;
   let timer;
 
   // Rebuilt on every copy, not just shown again: a live region only
@@ -41,6 +42,15 @@
 
   for (const button of buttons) {
     const address = button.dataset.copyEmail;
+    let copiedTimer;
+    const markCopied = () => {
+      button.classList.add("is-copied");
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(
+        () => button.classList.remove("is-copied"),
+        COPIED_MS,
+      );
+    };
     button.addEventListener("click", (event) => {
       event.preventDefault();
       // Tracked here, not with data-mlz-event: the click is intercepted to
@@ -49,6 +59,7 @@
       navigator.clipboard.writeText(address).then(
         () => {
           window.mlz?.track("contact-email", { result: "copied" });
+          markCopied();
           show(address);
         },
         () => {
