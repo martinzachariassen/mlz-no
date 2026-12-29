@@ -418,3 +418,7 @@ From the UI refresh in
 - **Selected work** is one lead project and a card for each of the others,
   all visible at once, instead of a carousel. Nothing moves by itself; the
   lead's session replays on request.
+- **Now** is its own section on the home page, after the hero, with three
+  lines beside the project in the spotlight.
+- **About** starts with the way here in four steps, which replace the list of
+  facts, and **contact** is one compact row.

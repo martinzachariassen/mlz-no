@@ -5,7 +5,7 @@ import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
 import SelectedWork from "../components/SelectedWork.astro";
 import Base from "../layouts/Base.astro";
-import { nowEntries, nowRows } from "../lib/now";
+import { nowEntries } from "../lib/now";
 import { site } from "../lib/pages";
 import { projects as allProjects } from "../lib/projects";
 import { person, personId, websiteId } from "../lib/schema";
@@ -14,17 +14,40 @@ import "../styles/home.css";
 const projects = await allProjects();
 
 const [latestNow] = await nowEntries();
+const [spotlight, ...nowLines] = latestNow.data.card;
+const currentStage = spotlight.stages.indexOf(spotlight.stage);
+const stages = spotlight.stages.map((name, i) => ({
+  name,
+  state: i < currentStage ? "done" : i === currentStage ? "current" : "todo",
+}));
+const updatedText = latestNow.data.updated.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
 
-// The book from the newest /now's Reading section, for the facts in About:
-// "<em>Title</em> by Author", without the comment after it. Falls back to
-// the whole paragraph if it isn't shaped like that, and to nothing if the
-// month has no Reading section.
-const readingBody = nowRows(latestNow)
-  .find(({ label }) => label === "Reading")
-  ?.body.trim()
-  .replace(/^<p>([\s\S]*)<\/p>$/, "$1");
-const reading =
-  readingBody?.match(/^<em>[^<]+<\/em> by [^,.<]+/)?.[0] ?? readingBody;
+const path = [
+  {
+    label: "Trondheim",
+    title: "Visual effects and 3D animation",
+    text: "Studied at Kristiania, then started a first company doing exactly that.",
+  },
+  {
+    label: "Gold Coast",
+    title: "IT at Griffith University",
+    text: "And a second company, building software for clients, before I’d finished.",
+  },
+  {
+    label: "Since 2017",
+    title: "Developer, full-time",
+    text: "Java and Kotlin at work. Go, TypeScript and Swift on my own.",
+  },
+  {
+    label: "Oslo, today",
+    title: "Backend and architecture at Storebrand",
+    text: "Keeping old systems running, replacing the ones that need it, building new ones.",
+  },
+];
 
 const jsonLd = {
   "@graph": [
@@ -95,6 +118,59 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
     </div>
   </div>
 
+  <section class="section now" aria-labelledby="now-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="now-title">Right <em>now</em></h2>
+        <a class="section-link" href="/now" data-mlz-event="now-all">
+          <span>Updated {updatedText} →</span>
+        </a>
+      </div>
+      <div class="now-grid" data-reveal>
+        <a class="now-card" href="/now" data-mlz-event="now-card">
+          <span class="label">{spotlight.label}</span>
+          <span class="now-spot">
+            <Picture
+              src={spotlight.icon}
+              formats={["avif", "webp"]}
+              width={64}
+              height={64}
+              widths={[64, 128, 192]}
+              sizes="64px"
+              alt=""
+              class="now-icon"
+            />
+            <span>
+              <span class="now-name">{spotlight.name}</span>
+              <span class="now-text">{spotlight.text}</span>
+            </span>
+          </span>
+          <ol class="now-stages">
+            {
+              stages.map(({ name, state }) => (
+                <li data-state={state} aria-current={state === "current" ? "step" : undefined}>
+                  {name}
+                </li>
+              ))
+            }
+          </ol>
+        </a>
+        <dl class="now-lines">
+          {
+            nowLines.map(({ label, name, italic, text }) => (
+              <div>
+                <dt class="label">{label}</dt>
+                <dd>
+                  <b>{italic ? <em>{name}</em> : name}</b> {text}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="section-head">
@@ -111,22 +187,23 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
       <div class="section-head">
         <h2 class="display" id="about-title">About <em>me</em></h2>
       </div>
+      <ol class="path" data-reveal>
+        {
+          path.map(({ label, title, text }) => (
+            <li class="path-step">
+              <span class="label">{label}</span>
+              <b>{title}</b>
+              <span>{text}</span>
+            </li>
+          ))
+        }
+      </ol>
       <div class="about" data-reveal>
         <p class="about-big">
           I like the parts of software nobody notices, as long as <em>they
           keep working.</em>
         </p>
         <div class="about-text">
-          <p>
-            I didn’t start out writing code. I studied visual effects and 3D
-            animation at Kristiania in Trondheim, and started my first company
-            doing exactly that. Then I moved to the Gold Coast in Australia to
-            study IT at Griffith University, and before I’d finished I had a
-            second company, building software for clients. I’ve worked as a
-            developer full-time since 2017. At Storebrand I keep old systems
-            running, modernise or replace the ones that need it, build new ones,
-            and look after the DevOps, metrics and monitoring around all of it.
-          </p>
           <p>
             Most of my side projects start with something small that bugs me. A
             “what is my IP” page buried in ads. A whole day gone every time I set
@@ -143,54 +220,16 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
             compares you with your usual self, never with anyone else.
           </p>
         </div>
-        <dl class="facts">
-          <div>
-            <dt class="label">Based in</dt>
-            <dd>Oslo, Norway</dd>
-          </div>
-          <div>
-            <dt class="label">Developer</dt>
-            <dd>Since 2017, after two companies of my own</dd>
-          </div>
-          <div>
-            <dt class="label">Studied</dt>
-            <dd>
-              Visual effects and 3D animation, Kristiania, Trondheim · Bachelor
-              of ICT, Griffith University, Gold Coast
-            </dd>
-          </div>
-          <div>
-            <dt class="label">Shipped</dt>
-            <dd>analytics.mlz.no · domeneshop-mcp · ip.mlz.no · dotfiles</dd>
-          </div>
-          <div>
-            <dt class="label">Stack</dt>
-            <dd>Java and Kotlin at work · Go, TypeScript and Swift on my own</dd>
-          </div>
-          <div>
-            <dt class="label">Infra</dt>
-            <dd>GCP, Terraform, Docker, GitHub Actions</dd>
-          </div>
-          {
-            reading && (
-              <div>
-                <dt class="label">Reading</dt>
-                <dd set:html={reading} />
-              </div>
-            )
-          }
-        </dl>
       </div>
     </div>
   </section>
 
   <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 class="display" id="contact-title" data-reveal>Say <em>hi.</em></h2>
-      <p>
-        Hosting analytics.mlz.no yourself, want to try Lyng, or just want to
-        talk backend? Send me an email. I read everything myself and usually
-        answer within a day or two.
+    <div class="wrap contact-row">
+      <h2 class="display" id="contact-title">Say <em>hi.</em></h2>
+      <p class="contact-text">
+        Got a question about one of the projects, or want to talk backend? I
+        read everything myself and usually answer within a day or two.
       </p>
       <div class="actions contact-actions">
         <CopyEmail />

@@ -154,11 +154,10 @@ each one needs, and the build fails if one is missing or misspelt.
 1. Add `src/content/now/YYYY-MM.md`, starting from last month's file. The
    newest file is `/now`; the one before it becomes `/now/YYYY-MM` in the
    archive without any other change.
-2. Set `updated` to today's date, and update `card`, which is the Now card
-   on the home page: the project in the spotlight with its `stage`, and two
-   short lines under it.
-3. The body is one `##` section per row (Building, Work, Reading, …). The
-   book under Reading also shows up in the facts in About on the home page.
+2. Set `updated` to today's date, and update `card`, which is Right now on
+   the home page: the project in the spotlight with its `stage`, and three
+   lines beside it.
+3. The body is one `##` section per row (Building, Work, Reading, …).
 
 </details>
 

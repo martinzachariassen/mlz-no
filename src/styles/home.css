@@ -154,19 +154,227 @@
   color: var(--accent);
 }
 
-/* In source (and on a phone) the story comes before the facts: quote, text,
-   facts. Side by side, the text takes the right-hand column and the quote and
-   facts stack on the left. */
+/* Right now, from the newest month's `card` in src/content/now/. */
+.now {
+  padding-block: 56px;
+}
+
+.now-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.now-card {
+  display: grid;
+  align-content: space-between;
+  gap: 22px;
+  padding: 22px;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease);
+}
+
+.now-card:active {
+  border-color: var(--accent);
+}
+
+.now-spot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.now-icon {
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+}
+
+.now-name {
+  display: block;
+  font: 400 44px / 1 var(--font-display);
+  transition: color 0.2s var(--ease);
+}
+
+@media (hover: hover) {
+  .now-card:hover .now-name {
+    color: var(--accent);
+  }
+}
+
+.now-text {
+  display: block;
+  margin-top: 6px;
+  color: var(--fg-secondary);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Each step draws its half of the line on either side of its dot, so the
+   line runs from the first dot to the last and is filled up to the current. */
+.now-stages {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fg-muted);
+  font: 500 11px / 1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.now-stages li {
+  --left: var(--border);
+  --right: var(--border);
+  padding-top: 18px;
+  background:
+    linear-gradient(to right, var(--left) 50%, var(--right) 50%) no-repeat 0 5px
+    / 100% 1px;
+  position: relative;
+}
+
+.now-stages li::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: calc(50% - 3.5px);
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--fg-muted);
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.now-stages [data-state="done"] {
+  --left: var(--accent);
+  --right: var(--accent);
+}
+
+.now-stages [data-state="current"] {
+  --left: var(--accent);
+  color: var(--fg);
+}
+
+.now-stages li:first-child {
+  --left: transparent;
+}
+
+.now-stages li:last-child {
+  --right: transparent;
+}
+
+.now-stages [data-state="done"]::before,
+.now-stages [data-state="current"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.now-stages [data-state="current"]::before {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 4px var(--accent);
+}
+
+.now-lines {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.now-lines div {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.now-lines dt {
+  padding-top: 3px;
+}
+
+.now-lines dd {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.now-lines b {
+  display: block;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .now-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .now-stages {
+    letter-spacing: 0.02em;
+  }
+}
+
+/* The way here in four steps: along a line on a wide screen, down it on a
+   narrow one. */
+.path {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 56px;
+  padding: 0;
+  list-style: none;
+}
+
+.path-step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 22px 24px 0 0;
+  border-top: 1.5px solid var(--fg);
+  color: var(--fg-secondary);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.path-step::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--fg);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.path-step:last-child::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.path b {
+  color: var(--fg);
+  font: 400 25px / 1.1 var(--font-display);
+}
+
 .about {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  grid-template-rows: auto 1fr;
-  column-gap: clamp(32px, 6vw, 80px);
-}
-
-.about-text {
-  grid-column: 2;
-  grid-row: 1 / -1;
+  gap: 32px clamp(32px, 6vw, 80px);
 }
 
 .about-big {
@@ -180,59 +388,87 @@
   color: var(--accent);
 }
 
-.about p:not(.about-big) {
+.about-text p {
   max-width: 58ch;
-  margin: 0 0 14px;
+  margin: 0;
   color: var(--fg-secondary);
 }
 
-.facts {
-  align-self: start;
-  margin: 32px 0 0;
-  border-top: 1px solid var(--border);
-}
-
-.facts div {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 14.5px;
-}
-
-.facts dd {
-  margin: 0;
+.about-text p + p {
+  margin-top: 14px;
 }
 
 @media (max-width: 860px) {
-  .about {
+  .path {
     grid-template-columns: 1fr;
-    grid-template-rows: none;
+    margin-bottom: 36px;
+    border-left: 1.5px solid var(--fg);
   }
 
-  .about-text {
-    grid-column: auto;
-    grid-row: auto;
-    margin-top: 32px;
+  .path-step {
+    padding: 0 0 22px 20px;
+    border: 0;
+  }
+
+  .path-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .path-step::before {
+    top: 4px;
+    left: -6px;
+  }
+
+  .about {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+/* One row: heading, text and buttons. The buttons go under the text when it
+   gets narrow, and everything stacks on a phone. */
 .contact {
-  padding-block: 120px 110px;
-  text-align: center;
+  padding-block: 56px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px 40px;
 }
 
 .contact h2 {
-  margin-bottom: 14px;
-  font-size: clamp(56px, 11vw, 160px);
+  font-size: clamp(56px, 7vw, 96px);
 }
 
-.contact p {
-  max-width: 44ch;
-  margin: 0 auto 30px;
+.contact-text {
+  max-width: 56ch;
+  margin: 0;
   color: var(--fg-secondary);
 }
 
-.contact .actions {
-  justify-content: center;
+@media (max-width: 1000px) {
+  .contact-row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .contact-row .actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .contact-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-row .actions {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-block: 44px;
+  }
 }
