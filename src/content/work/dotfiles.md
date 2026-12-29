@@ -38,18 +38,18 @@ session:
   time: 0.3s
 
 sessionDone: "Done · dot doctor: sign in to gh"
-cardText: "One command sets up a new Mac the way I like it. I wanted it to be hard to break, so I let seven AI agents try."
+cardText: "One command sets up a new Mac the way I like it. I wanted it to be hard to break, so I let AI agents try."
 cardStat: "1,841"
-cardStatLabel: "places a dropped connection could leave the installer half done, before I fixed it"
+cardStatLabel: "places where a lost connection could stop the installer halfway, until I fixed it"
 cardProblem: "A new Mac took a day to set up, and no two ended up the same."
 cardApproach: "A folder per tool, one command that applies them, and one that only looks."
-cardOutcome: "Setting up a Mac is now the same command as updating one."
+cardOutcome: "The same command brings a new Mac, or one I’ve used for a year, in line with the repo."
 stats:
 
 - value: "1"
-  label: "command, from an erased Mac to my setup"
+  label: "command to install it all. Signing in is still up to me"
 - value: "1,841"
-  label: "places a dropped connection could leave the installer half done, before I fixed it"
+  label: "places where a lost connection could stop the installer halfway, until I fixed it"
 - value: "1,107"
   label: "tests by the end of 2026, each in a throwaway home directory"
 
@@ -78,7 +78,7 @@ Each tool is a folder with its packages, config files and settings. `dot apply`
 makes the Mac match the folders I’ve picked for it, and `dot doctor` tells me
 whether it still does.
 
-### The three decisions that shaped it
+### The main decisions
 
 | Decision                    | Why                                                                                                                                                                             |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -89,16 +89,18 @@ whether it still does.
 <details>
 <summary>Show the other 4 decisions</summary>
 
-| Decision                          | Why                                                                                                                                                              |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Installed is not set up           | It checks what new Macs get wrong: `gh` and `gcloud` signed in, a key in the 1Password agent, FileVault and the firewall on.                                     |
-| New packages wait a week          | Several npm and PyPI worms were caught within hours or days. So npm, pip, uv and bun only install versions that are at least seven days old.                     |
-| One Kubernetes cluster per window | The usual tool switches every open terminal at once, while the others still show the old name. Mine switches one window, and the prompt turns red in production. |
-| No secrets in the repo            | Keys stay in 1Password, and the config only refers to them. A test fails on any line that isn’t a reference.                                                     |
+| Decision                          | Why                                                                                                                                                                                          |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Installed is not set up           | It checks what new Macs get wrong: `gh` and `gcloud` signed in, a key in the 1Password agent, FileVault and the firewall on.                                                                 |
+| New packages wait a week          | Several npm and PyPI worms were caught within hours or days. So npm, pip, uv and bun only install versions that are at least seven days old.                                                 |
+| One Kubernetes cluster per window | The usual tool switches cluster in every open terminal at once, but the other windows still show the old name. Mine switches only the window I’m in, and the prompt turns red in production. |
+| No secrets in the repo            | Keys stay in 1Password, and the config only refers to them. A test fails on any line that isn’t a reference.                                                                                 |
 
 </details>
 
 ## Then I tried to break it.
+
+It runs on every Mac I use, so I went looking for the ways it can fail.
 
 ### Cutting the installer at every byte
 
@@ -114,8 +116,7 @@ script that is cut short does nothing.
 ### Seven agents against my promises
 
 In December I set seven AI agents loose on the repo, each in its own sandbox and
-told to break it. The hard part to read was how much of it
-was my own promises. The command that only removes its own links removed others
+told to break it. They found that several of my own promises were broken. The command that only removes its own links removed others
 too. A write that failed printed “1 change” and reported success. And the doctor
 that only reads did write, because `git status` updates a file inside `.git`.
 
@@ -128,11 +129,11 @@ I had made `grep` run ripgrep, which is faster. But the two read `-rn`
 differently. With ripgrep, `grep -rn TODO .` shows every match with the word
 replaced by the letter n, and says all is well. `grep` is grep again.
 
-### Where it runs
+### How it’s tested now
 
-On every Mac I use. Every pull request runs all the tests, and once a week the
+Every pull request runs all the tests, and once a week the
 installer runs for real on a clean Mac in the cloud. That Mac already has the
-Command Line Tools and Homebrew, so I still test those two steps by hand.
+Command Line Tools and Homebrew, so those two steps can only be tested by hand, on a new Mac.
 
 The repo is public. The setup asks for your GitHub username, so a copy commits
 as you and not as me.

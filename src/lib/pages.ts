@@ -39,7 +39,7 @@ export async function pages(): Promise<Page[]> {
     {
       path: "/now",
       title: "Now",
-      description: "What Martin is doing now, updated about monthly",
+      description: "What Martin is doing now, updated about once a month",
       lastmod: latest.data.updated,
     },
     ...earlier.map((entry) => ({

@@ -13,12 +13,12 @@ license: MIT
 screenshot: ../../assets/work/analytics.png
 screenshotCrop: true
 screenshotAlt: The dashboard overview for a demo site with synthetic traffic, showing visitors, visits and page views for the last 30 days, a daily visitors chart and the top pages and referrers.
-cardText: "I wanted to know which pages people read, without putting a cookie in anyone’s browser. My first attempt was a whole paid service, so I threw it away."
+cardText: "I wanted to know which pages people read, without putting a cookie in anyone’s browser. My first attempt grew into a whole paid service. I threw it away and started smaller."
 cardStat: 1.1 KB
 cardStatLabel: "the script a visitor’s browser downloads"
-cardProblem: "I only wanted to know which pages people read. The usual tools wanted much more than that."
-cardFirstTry: "A paid service in Kotlin, with plans for customers. I stopped after five days and 65 commits."
-cardApproach: "One Go program, one SQLite file and a 1.1 KB script."
+cardProblem: "The usual tools follow people around, or need a database server for very little data."
+cardFirstTry: "A paid service in Kotlin. I stopped after five days and 65 commits."
+cardApproach: "One Go program, one SQLite file and a very small script."
 cardOutcome: "Has counted the visits to mlz.no since 4 November 2026."
 cardImage: ../../assets/work/analytics-card.png
 cardImageDark: ../../assets/work/analytics-card-dark.png
@@ -26,10 +26,10 @@ stats:
 
 - value: "1.1 KB"
   label: "the script a visitor’s browser downloads"
-- value: "20 of 20"
+- value: "20/20"
   label: "events still there after the server was killed. Before the fix: none"
 - value: "598"
-  label: "time zones checked, after one of them could run the server out of memory"
+  label: "time zones checked, after one of them broke the date code"
 
 ---
 
@@ -43,15 +43,15 @@ and the ones I could host myself wanted a database server for very little data.
 ### The version I threw away
 
 In early October I started building it as a proper paid service in Kotlin and
-Ktor, with Postgres, an API and plans for customers. Five days and 65 commits
+Ktor, with Postgres and an API. Five days and 65 commits
 later I stopped. It was a lot of machinery for a small question, and I wasn’t
 enjoying it.
 
 ### Four rules for the next one
 
-1. The database never stores an IP address, or anything else that says who a
+1. Never store an IP address in the database, or anything else that says who a
    visitor is.
-2. Put nothing in their browser, so there’s nothing to ask consent for.
+2. Put nothing in the visitor’s browser, so there’s nothing to ask consent for.
 3. Cost close to nothing.
 4. Keep it small enough that I can read all of it.
 
@@ -61,23 +61,23 @@ The first evening, 3 November, gave me a server, the tracking script, GitHub
 sign-in, a dashboard and Terraform for Google Cloud, in about three and a half
 hours. The next day mlz.no was using it.
 
-### The three decisions that shaped it
+### The main decisions
 
-| Decision              | Why                                                                                                                                                                                                                              |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No cookies            | A visitor is a scrambled code made from the site, the IP address, the browser and a secret that is replaced every day. Someone who comes back tomorrow counts as new. That makes the numbers less exact, and I’m fine with that. |
-| Cloud Run             | I expected a few visitors a day, so I didn’t want to pay for a server that waits. The hard part was not losing visits when Google takes the processor away.                                                                      |
-| SQLite and Litestream | Too little data for a database server. Litestream copies the file to a bucket every second and brings it back when the server starts.                                                                                            |
+| Decision              | Why                                                                                                                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No cookies            | A visitor is a scrambled code made from the site, the IP address, the browser and a secret that is replaced every day. Someone who comes back tomorrow counts as new. That makes the numbers a little less exact. |
+| Cloud Run             | I expected a few visitors a day, so I didn’t want to pay for a server that waits. The hard part was not losing visits when Google takes the processor away.                                                       |
+| SQLite and Litestream | Too little data for a database server. Litestream copies the file to a bucket every second and brings it back when the server starts.                                                                             |
 
 <details>
 <summary>Show the other 4 decisions</summary>
 
-| Decision                        | Why                                                                                                                                                                                   |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Only what every request carries | No screen size, fonts or language. The path without its query string, since those can hold tokens and emails. The country but not the city, since a city starts to point at a person. |
-| Go, standard library            | A Go program starts in milliseconds, which matters when it only runs on demand. There’s no framework to keep up with.                                                                 |
-| Count when you look             | Every number is worked out from the raw events. So a goal I add today also covers last month. It gets slower as data grows, and I’ll deal with that if it happens.                    |
-| Say yes to bots                 | The address that receives visits is public. A bot gets the same answer whether its visit was stored or not, so it can’t learn what gets through.                                      |
+| Decision                        | Why                                                                                                                                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Only what every request carries | No screen size, fonts or language. The path without its query string, except campaign tags, since the rest can hold tokens and emails. The country but not the city, since a city starts to point at a person. |
+| Go, standard library            | A Go program starts in milliseconds, which matters when it only runs on demand. There’s no framework to keep up with.                                                                                          |
+| Count when you look             | Every number is worked out from the raw events. So a goal I add today also covers last month. It gets slower as data grows, and I’ll deal with that if it happens.                                             |
+| Say yes to bots                 | The address that receives visits is public. A bot gets the same answer whether its visit was stored or not, so it can’t learn what gets through.                                                               |
 
 </details>
 
@@ -94,8 +94,7 @@ fetched through proxies, so it told me almost nothing about who had looked.
 ## Small, until something goes wrong.
 
 [Version 1.0.0](https://github.com/martinzachariassen/analytics-mlz-no/releases/tag/v1.0.0)
-came out on 7 December, 34 days after the first commit. These are the problems
-that taught me the most.
+came out on 7 December, 34 days after the first commit.
 
 ### The server said yes, and the visit was gone
 
@@ -128,8 +127,7 @@ altogether.
 
 I blocked requests with `Origin: null`, to stop people from sending fake
 visits. Firefox and Safari send exactly that from pages with a strict
-`Referrer-Policy`, which is the default in tools like Helmet and Django. Real
-visits went missing. Sending them with `fetch` instead fixed it, and made the
+`Referrer-Policy`, which is the default in tools like Helmet and Django. Visits from pages like that were never counted. Sending them with `fetch` instead fixed it, and made the
 script smaller.
 
 ### Paying to look

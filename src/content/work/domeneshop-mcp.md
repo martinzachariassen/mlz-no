@@ -40,14 +40,14 @@ session:
 sessionDone: example.no is ready for mail · 5 records added
 cardText: "Setting up email on a domain means a handful of records with syntax nobody remembers. Now I ask for it, and read each change before I say yes."
 cardStat: "7,123"
-cardStatLabel: "npm downloads by 28 December 2026"
-cardProblem: "DNS was the last thing I did by hand, and one wrong character can take email down."
+cardStatLabel: "npm downloads by 28 December 2026"
+cardProblem: "One wrong character in a DNS record can take email down, and I was typing them in by hand."
 cardApproach: "One tool for each thing the API can do, with every value checked before it’s sent."
-cardOutcome: "It runs my own DNS, and was downloaded 7,123 times from npm by 28 December 2026."
+cardOutcome: "It runs my own DNS, and anyone can install it from npm, Homebrew or Claude Desktop."
 stats:
 
 - value: "7,123"
-  label: "npm downloads by 28 December 2026"
+  label: "npm downloads by 28 December 2026"
 - value: "94 → 3"
   label: "packages in an install, after dropping code it never used"
 - value: "17"
@@ -73,7 +73,7 @@ explains each record, and I say yes or no.
 Making the calls was the easy part. Most of the work went into what happens
 when the assistant gets something wrong, or the network does.
 
-### The typo that said “success”
+### A typo reported as a success
 
 `update_dns_record` replaces a whole record. If the assistant wrote `TTL`
 instead of `ttl`, the server ignored the word it didn’t know, set the TTL back
@@ -81,12 +81,12 @@ to the default and reported success. Now every tool that writes refuses
 arguments it doesn’t recognise, and names them, so the assistant can correct
 itself before anything has changed.
 
-### The three decisions that shaped it
+### The main decisions
 
 | Decision                          | Why                                                                                                                                                                                                                 |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | One tool per API operation        | The assistant sees the account the way the API does. But an update replaces the whole record, so I added `patch` and `upsert`, which read first. If several records match, `upsert` changes nothing and lists them. |
-| Limit what the model can see      | A Domeneshop token can do everything, so the limit has to be in the server. In read-only mode 9 of the 17 tools are never registered, and the model doesn’t know they exist.                                        |
+| Limit what the model can see      | A Domeneshop token can do everything, so the limit has to be in the server. In read-only mode 9 of the 17 tools are taken away before the assistant connects, so it can’t call them.                                |
 | Retry only what is safe to repeat | If a create times out, it may still have gone through. So it isn’t sent again: the error says so, and the model checks first. A delete that finds nothing on its second try counts as done.                         |
 
 <details>
@@ -94,9 +94,9 @@ itself before anything has changed.
 
 | Decision                      | Why                                                                                                                                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Check input before sending it | Each of eleven record types needs its own fields. A mistake comes back as a sentence the model can act on, and nothing has reached the API.                                           |
+| Check input before sending it | There are eleven record types, and five of them need extra fields of their own. A mistake comes back as a sentence the model can act on, and nothing has reached the API.             |
 | From 94 packages to 3         | The first MCP library brought a web server and sign-in code that a local program never uses. Moving to the new, split version also took the Claude Desktop bundle from 3.7 to 2.2 MB. |
-| Releases you can verify       | You’re giving a stranger’s package a token to your DNS. Each release carries signed proof of which commit and which build it came from.                                               |
+| Releases you can verify       | You’re giving a stranger’s package a token to your DNS. Each release now carries signed proof of which commit and which build it came from.                                           |
 
 </details>
 
@@ -113,10 +113,11 @@ something else. The fix was out 2 hours and 12 minutes after the release.
 
 ### Asking the real API
 
-I then wrote a test suite that creates and deletes real records on a test
-domain. It found more that the documentation doesn’t mention: a forward with a
-hyphen in its name can be created but not looked up, and updating one answers
-with nothing at all.
+I already had tests that create and delete real records on a test
+domain, but I hadn’t run them before the release. Now I did. They found more
+that the documentation doesn’t mention: a forward with a hyphen in its name can
+be created but not looked up, and updating any other forward answers with
+nothing at all.
 
 CAA records, which say who may issue certificates for a domain, were the
 strangest. The API refused the tag `issue`, and my own check refused a number.
@@ -125,10 +126,10 @@ record, and there it was: Domeneshop stores `issue` as `0`.
 
 ### Who uses it
 
-I built it for my own DNS. By 28 December 2026 it had been downloaded 7,123
+By 28 December 2026 domeneshop-mcp had been downloaded 7,123
 times from npm. That counts every install, by robots too, and it jumps on days
 with a release, so there are far fewer people than downloads. The number today
 is [on npm](https://www.npmjs.com/package/domeneshop-mcp).
 
 You can install it from npm or Homebrew, or with one click in Claude Desktop.
-I built it with Claude Code, and use it from there.
+It was built with Claude Code.
