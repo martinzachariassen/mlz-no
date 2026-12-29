@@ -69,6 +69,8 @@
   }
 
   .footer-sitemap a {
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     padding-inline: 10px;
   }

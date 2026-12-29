@@ -2,32 +2,26 @@
    pictures sit on the page's own colour behind a hairline; the accent is left
    for the names, the numbers and small details. */
 
-/* The first lines of a session, as a card's picture. */
-.card-terminal {
-  display: grid;
-  padding: 12px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
+/* A session's command as a card's picture, with a cursor after it. */
+.card-command {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   color: var(--fg);
-  font: 500 12px / 1.65 var(--font-mono);
+  font: 600 clamp(30px, 3.7vw, 48px) / 1 var(--font-mono);
+  letter-spacing: -0.03em;
 }
 
-.card-terminal-line {
-  display: grid;
-  grid-template-columns: 1ch 9ch auto;
-  justify-content: start;
-  gap: 1ch;
-}
-
-.card-terminal b {
+.card-command b {
   color: var(--accent);
-  font-weight: 500;
+  font-weight: inherit;
 }
 
-.card-terminal i {
-  color: var(--fg-muted);
-  font-style: normal;
+.card-command i {
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: -0.25em;
+  background: var(--accent);
 }
 
 /* One number to remember the project by. */
@@ -183,7 +177,7 @@
   gap: 20px;
   margin: 20px 0 0;
   padding: 0;
-  list-style: none;
+  list-style: "";
 }
 
 /* The link is the name, stretched over the whole card, so a screen reader

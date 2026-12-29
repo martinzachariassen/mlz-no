@@ -38,6 +38,27 @@ const fail = () => {
     `work/${entry.id}.md: the body must be exactly three ## sections (${labels.join(", ")}), with nothing before the first`,
   );
 };
+// What the Markdown can't say: the event and the second label on the folded
+// decisions, and the table roles that browsers may drop when work.css sets
+// display: block on a phone.
+const roles = {
+  table: "table",
+  thead: "rowgroup",
+  tbody: "rowgroup",
+  tr: "row",
+  th: "columnheader",
+  td: "cell",
+};
+const enhance = (html: string) =>
+  Object.entries(roles)
+    .reduce(
+      (out, [tag, role]) => out.replaceAll(`<${tag}>`, `<${tag} role="${role}">`),
+      html,
+    )
+    .replace(
+      /<summary>([\s\S]*?)<\/summary>/g,
+      `<summary data-mlz-event="case-decisions" data-mlz-event-case="${entry.id}"><span class="when-closed">$1</span><span class="when-open">Show fewer decisions</span></summary>`,
+    );
 const chunks = (entry.rendered?.html ?? "").trim().split(/(?=<h2[\s>])/);
 if (chunks.length !== labels.length) fail();
 const sections = chunks.map((chunk, i) => {
@@ -50,11 +71,7 @@ const sections = chunks.map((chunk, i) => {
     label: `${String(i + 1).padStart(2, "0")} · ${labels[i]}`,
     heading,
     id,
-    // Tracked here, so the Markdown stays free of attributes.
-    body: body.replaceAll(
-      "<summary>",
-      `<summary data-mlz-event="case-decisions" data-mlz-event-case="${entry.id}">`,
-    ),
+    body: enhance(body),
   };
 });
 

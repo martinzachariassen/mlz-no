@@ -2,7 +2,8 @@
 .rows {
   margin: 0;
   padding: 0;
-  list-style: none;
+  /* Not none, which stops VoiceOver in Safari from calling it a list. */
+  list-style: "";
   border-top: 1.5px solid var(--fg);
 }
 

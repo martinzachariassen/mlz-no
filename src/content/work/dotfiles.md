@@ -124,7 +124,8 @@ The first commit was on 12 September 2026, and 0.3.1 came out on 6 December.
 Erasing a Mac is no longer something I put off: it’s the same command as
 updating one, and the doctor lists what only I can do, like signing in. CI runs
 every test on each pull request, and once a week the installer for real on a
-fresh macOS runner.
+fresh macOS runner. That runner already has the Command Line Tools and
+Homebrew, so those two steps are still tested by hand.
 
 ### Tools that say yes when they mean no
 

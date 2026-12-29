@@ -60,7 +60,6 @@
 }
 
 .topbar-nav a {
-  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -78,10 +77,14 @@
   color: var(--fg);
 }
 
-.topbar-nav a[aria-current]::after {
+.topbar-nav span {
+  position: relative;
+}
+
+.topbar-nav a[aria-current] span::after {
   content: "";
   position: absolute;
-  inset: auto var(--pad) 9px;
+  inset: auto 0 -8px;
   height: 1.5px;
   background: var(--accent);
 }
@@ -98,17 +101,45 @@
 
 @media (max-width: 700px) {
   .topbar-row {
-    gap: 12px;
+    gap: 6px;
   }
 
+  /* The links share the room between the mark and the button, so each is as
+     wide to hit as it can be. */
   .topbar-nav {
-    --pad: clamp(5px, 1.9vw, 10px);
+    --pad: 3px;
+    flex: 1;
+    justify-content: center;
     gap: 0;
     letter-spacing: 0.05em;
   }
 
+  .topbar-nav a {
+    flex: 1 1 auto;
+    justify-content: center;
+    max-width: 88px;
+  }
+
+  .logo {
+    position: relative;
+    min-width: 28px;
+  }
+
+  .logo::after {
+    content: "";
+    position: absolute;
+    inset: 0 -4px 0 -12px;
+  }
+
   .clock {
     display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .topbar-nav {
+    --pad: 2px;
+    letter-spacing: 0;
   }
 }
 

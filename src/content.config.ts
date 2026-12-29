@@ -94,7 +94,7 @@ const work = defineCollection({
         cardOutcome: z.string(),
         // The picture on the card, with a dark-theme version if there is one.
         // Decorative, so it has no alt text. Without one, the card shows the
-        // cardVisual, else the first lines of the session.
+        // cardVisual, else the prompt the session starts with.
         cardImage: image().optional(),
         cardImageDark: image().optional(),
         // `address`: an IP address the way ip.mlz.no shows it. `lockup`: the
