@@ -5,7 +5,7 @@ import Button from "../components/Button.astro";
 import CopyEmail from "../components/CopyEmail.astro";
 import WorkCarousel from "../components/WorkCarousel.astro";
 import Base from "../layouts/Base.astro";
-import { monthName, nowEntries, nowRows } from "../lib/now";
+import { nowEntries, nowRows } from "../lib/now";
 import { site } from "../lib/pages";
 import { projects as allProjects } from "../lib/projects";
 import { person, personId, websiteId } from "../lib/schema";
@@ -14,17 +14,6 @@ import "../styles/home.css";
 const projects = await allProjects();
 
 const [latestNow] = await nowEntries();
-const [spotlight, ...lines] = latestNow.data.card;
-const current = spotlight.stages.indexOf(spotlight.stage);
-const now = {
-  month: monthName(latestNow.id, true),
-  spotlight,
-  stages: spotlight.stages.map((name, i) => ({
-    name,
-    state: i < current ? "done" : i === current ? "current" : "todo",
-  })),
-  lines,
-};
 
 // The book from the newest /now's Reading section, for the facts in About:
 // "<em>Title</em> by Author", without the comment after it. Falls back to
@@ -71,8 +60,24 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
 >
 
   <div class="wrap hero">
-    <div>
-      <p class="kicker rise">Who is Martin Zachariassen?</p>
+    <div class="hero-id rise">
+      <p class="kicker">Who is Martin Zachariassen?</p>
+      <p class="label hero-role">Backend developer and architect · Oslo</p>
+    </div>
+    <Picture
+      src={portrait}
+      formats={["avif", "webp"]}
+      width={600}
+      height={750}
+      fit="cover"
+      widths={[160, 300, 600]}
+      sizes="(max-width: 860px) 76px, 300px"
+      loading="eager"
+      alt="Martin Zachariassen, smiling, in a dark jacket."
+      class="portrait"
+      pictureAttributes={{ class: "hero-photo rise delay-100" }}
+    />
+    <div class="hero-main">
       <h1 class="display rise delay-100">
         I build software that looks after <em>itself</em>.
       </h1>
@@ -82,69 +87,11 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
         time I build small open-source tools that don’t track anyone, and right
         now I’m making my first app, for iPhone and Apple Watch.
       </p>
-      <div class="actions rise delay-300">
+      <div class="actions contact-actions rise delay-300">
         <CopyEmail />
         <Button href={github} label="GitHub" rel="me" data-mlz-event="contact-github" />
         <Button href={linkedin} label="LinkedIn" rel="me" data-mlz-event="contact-linkedin" />
       </div>
-    </div>
-
-    <div class="hero-side rise delay-300">
-      <Picture
-        src={portrait}
-        formats={["avif", "webp"]}
-        width={600}
-        height={750}
-        fit="cover"
-        widths={[300, 600]}
-        sizes="(max-width: 860px) 110px, 300px"
-        loading="eager"
-        alt="Martin Zachariassen, smiling, in a dark jacket."
-        class="portrait"
-      />
-      <a class="now-card" href="/now" data-mlz-event="now-card">
-        <div class="now-main">
-          <span class="now-head label">
-            <span>Now {now.spotlight.label}</span>
-            <span>{now.month} →</span>
-          </span>
-          <span class="now-spot">
-            <Picture
-              src={now.spotlight.icon}
-              formats={["avif", "webp"]}
-              width={44}
-              height={44}
-              widths={[44, 88, 132]}
-              sizes="44px"
-              loading="eager"
-              alt=""
-              class="now-icon"
-            />
-            <span>
-              <span class="now-name">{now.spotlight.name}</span>
-              <span class="now-text">{now.spotlight.text}</span>
-            </span>
-          </span>
-          <ol class="now-stages">
-            {
-              now.stages.map(({ name, state }) => (
-                <li data-state={state} aria-current={state === "current" ? "step" : undefined}>
-                  {name}
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-        <span class="now-lines">
-          {
-            now.lines.map(({ label, text }) => (
-              <span>
-                <span class="now-verb">{label}</span> <span>{text}</span>
-              </span>
-            ))
-          }
-        </span>
-      </a>
     </div>
   </div>
 
@@ -245,7 +192,7 @@ const linkedin = "https://linkedin.com/in/martinzachariassen";
         talk backend? Send me an email. I read everything myself and usually
         answer within a day or two.
       </p>
-      <div class="actions">
+      <div class="actions contact-actions">
         <CopyEmail />
         <Button href={github} label="GitHub" rel="me" data-mlz-event="contact-github" />
         <Button href={linkedin} label="LinkedIn" rel="me" data-mlz-event="contact-linkedin" />
