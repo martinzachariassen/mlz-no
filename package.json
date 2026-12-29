@@ -26,8 +26,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "^2.6.11",
-    "astro": "^7.5.2",
+    "@biomejs/biome": "^2.6.12",
+    "astro": "^7.5.3",
     "firebase-tools": "^16.0.1",
     "typescript": "^6.0.3"
   }

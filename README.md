@@ -286,7 +286,7 @@ This is a personal site, so I'm not looking for new features, but bug reports
 and small fixes are welcome as an
 [issue](https://github.com/martinzachariassen/mlz-no/issues/new) or a pull
 request. `bun run lint` and `./scripts/verify.sh` must pass, commits must be
-signed, and `main` requires linear history (PRs are squashed or rebased).
+signed, and `main` requires linear history (PRs are squash-merged).
 Changes are listed in the [changelog](CHANGELOG.md).
 
 Licensed under [MIT](LICENSE).

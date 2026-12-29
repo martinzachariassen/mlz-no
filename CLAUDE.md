@@ -86,13 +86,13 @@ built on an integration branch instead of a stack of PRs against `main`:
 - One draft PR, `<branch>` → `main`, stays open for the whole effort. Its
   preview channel shows the current state of the site.
 - New work branches off the integration branch and opens its PR against it,
-  not against `main`. Squash or rebase merge, as on `main`.
+  not against `main`. Squash merge, as on `main`.
 - Unrelated fixes and Dependabot bumps still go straight to `main`.
 - The repo allows no merge commits (`required_linear_history`), so keep the
   integration branch current by rebasing it onto `main` and force-pushing
   it — never by merging `main` into it. Open PRs against it then need a
   rebase too.
-- When the effort is done, the draft PR is marked ready and rebase-merged
+- When the effort is done, the draft PR is marked ready and squash-merged
   into `main`, which deploys it.
 
 ## Releases
