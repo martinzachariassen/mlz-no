@@ -8,6 +8,53 @@ The brand baseline in `public/brand/` is versioned separately, with
 `brand-vX.Y.Z` tags (see [`BRAND.md`](public/brand/BRAND.md)). This
 release moves it to `brand-v2.0.0`.
 
+## [2.1.0] - 2026-12-29
+
+A refresh of the whole site: a new home page, shorter case studies, a layout
+made for phones, and new text everywhere. The brand and every address are
+unchanged.
+
+### Added
+
+- A menu on phones, where there was none (#137).
+- "Right now" as its own section on the home page, with what I'm building,
+  improving, learning and reading (#139).
+- Case studies open with a short version, and link to the previous and next
+  one (#140).
+- Click events: `case-open`, `case-more`, `case-decisions`, `case-previous`,
+  `session-replay`, `now-all` and `notfound-link` (#143).
+- One social card design for every mlz project (#125).
+
+### Changed
+
+- The text on the whole site is rewritten, and its facts are checked against
+  the repos (#129, #145).
+- The home page shows every case study at once, with domeneshop-mcp first
+  (#138).
+- About and the contact section are shorter (#139).
+- Case studies show the main decisions and fold the rest (#140).
+- `/projects` is in three groups, and the 404 page links to ways on (#141).
+- The dotfiles card and the README banners are new (#142).
+- The GitHub settings in Terraform match the repo, with a sharper description
+  and topics (#126, #132, #133).
+- Dependencies: Astro 7.5.3, Biome 2.6.12, firebase-tools 16.0.1,
+  jdx/mise-action and google-github-actions/auth (#127, #128, #130, #131).
+
+### Removed
+
+- The carousel on the home page and the filters on `/projects`, with their
+  `carousel-read`, `carousel-select`, `carousel-toggle` and `project-filter`
+  events (#138, #141).
+
+### Fixed
+
+- Low contrast in the example sessions, a menu that moved 2px, and author
+  names that were cut off (#143).
+- Case study numbers and footer columns no longer run into each other on
+  small screens (#144, #146).
+- `--` in code is drawn as two dashes, and no longer covers the space before
+  it (#146).
+
 ## [2.0.2] - 2026-12-16
 
 Card fixes and case study updates.
@@ -327,6 +374,7 @@ served via Firebase Hosting, with dark/light theming, a terminal easter egg
 on the 404 page, and security headers and cache policy declared in
 `firebase.json`.
 
+[2.1.0]: https://github.com/martinzachariassen/mlz-no/compare/v2.0.2...v2.1.0
 [2.0.2]: https://github.com/martinzachariassen/mlz-no/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/martinzachariassen/mlz-no/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/martinzachariassen/mlz-no/compare/v1.3.2...v2.0.0
