@@ -83,18 +83,18 @@ whether it still does.
 | Decision                    | Why                                                                                                                                                                             |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | No state file               | It finds out what’s installed by looking, so the answer can’t be out of date.                                                                                                   |
-| The dry run is the real run | `--dry-run` runs the same code, with every change turned into a line of text. So the preview can’t disagree with what happens.                                                  |
+| The dry run is the real run | `--dry-run` runs the same code, with every change turned into a line of text. So the preview follows the same steps as the real run.                                            |
 | A doctor that only reads    | It reads files and avoids asking the tools, because asking can write: `gcloud auth list` creates folders on a new Mac. If it can’t find out, it says so, and never shows green. |
 
 <details>
 <summary>Show the other 4 decisions</summary>
 
-| Decision                          | Why                                                                                                                                                                                          |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Installed is not set up           | It checks what new Macs get wrong: `gh` and `gcloud` signed in, a key in the 1Password agent, FileVault and the firewall on.                                                                 |
-| New packages wait a week          | Several npm and PyPI worms were caught within hours or days. So npm, pip, uv and bun only install versions that are at least seven days old.                                                 |
-| One Kubernetes cluster per window | The usual tool switches cluster in every open terminal at once, but the other windows still show the old name. Mine switches only the window I’m in, and the prompt turns red in production. |
-| No secrets in the repo            | Keys stay in 1Password, and the config only refers to them. A test fails on any line that isn’t a reference.                                                                                 |
+| Decision                          | Why                                                                                                                                                                                                             |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Installed is not set up           | It checks what new Macs get wrong: `gh` and `gcloud` signed in, a key in the 1Password agent, FileVault and the firewall on.                                                                                    |
+| New packages wait a week          | Several npm and PyPI worms were caught within hours or days. So npm, pip, uv and bun only install versions that are at least seven days old.                                                                    |
+| One Kubernetes cluster per window | The usual tool switches cluster in every open terminal at once, but the other windows show the old name until their next command. Mine switches only the window I’m in, and the prompt turns red in production. |
+| No secrets in the repo            | Keys stay in 1Password, and the config only refers to them. A test fails if the file for keys holds anything but references.                                                                                    |
 
 </details>
 
@@ -133,7 +133,7 @@ replaced by the letter n, and says all is well. `grep` is grep again.
 
 Every pull request runs all the tests, and once a week the
 installer runs for real on a clean Mac in the cloud. That Mac already has the
-Command Line Tools and Homebrew, so those two steps can only be tested by hand, on a new Mac.
+Command Line Tools and Homebrew, so those two steps can only be tested for real by hand, on a new Mac.
 
 The repo is public. The setup asks for your GitHub username, so a copy commits
 as you and not as me.

@@ -26,7 +26,7 @@ stats:
 - value: "A+"
   label: "from Mozilla Observatory, 135 points"
 - value: "39"
-  label: "cloud resources moved into Terraform, none of them rebuilt"
+  label: "cloud and GitHub resources moved into Terraform, none of them rebuilt"
 
 ---
 
@@ -71,8 +71,8 @@ Version 1.0.0 went live on 6 September 2026.
 
 ### It showed the wrong address
 
-The digits scramble while the page looks up your address. When the lookup
-failed, they never stopped. In a screenshot, or at a glance, it said “my IP is
+The digits scramble into place when your address arrives. When the lookup
+failed, they scrambled too, and never stopped. In a screenshot, or at a glance, it said “my IP is
 1.4.9.1”. A page with one job was giving a wrong answer. Now it settles on
 `–.–.–.–` and stops moving.
 
@@ -84,20 +84,21 @@ Anyone could send a long text instead, and the limiter would store it. Enough
 of that would have filled the memory of the server it was there to protect.
 
 Checking the address fixed it. Then I asked whether I needed the limiter at all,
-and I didn’t. On the morning of 23 October seven pull requests went in. The
+and I didn’t. On the morning of 23 October I merged seven pull requests. The
 limiter was gone, Node had become Go, and version 2.0.0 was out before lunch.
 
 ### The rename
 
-In October I renamed the repo. Google Cloud knew it by name, and four
-deploys failed. Now it goes by the repo’s number, which never changes, and a job
+In October I renamed the repo. Google Cloud knew it by name, and five
+deploys in a row failed. Now it goes by the repo’s number, which never changes, and a job
 tests the sign-in every week.
 
 ### Only in production
 
 `/ip/`, with a slash at the end, gave a bare error page without any of the
 security headers, and the CDN kept it for ten minutes. I couldn’t see it on my
-own machine, because the emulator added the headers by itself.
+own machine, because the emulator added the headers by itself. The page is no longer kept, but
+Firebase Hosting still leaves most of the headers off.
 
 The tests had a hole too. If an old server was still running, they tested that
 one and passed. Now they refuse a server they didn’t start.

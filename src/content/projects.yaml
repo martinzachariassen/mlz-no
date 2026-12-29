@@ -12,7 +12,7 @@
 - id: analytics
   name: analytics.mlz.no
   status: in-use
-  description: Shows how many people visit a site and what they read. It uses no cookies, so it needs no cookie banner.
+  description: Shows how many people visit a site and what they read. It uses no cookies and stores nothing in the visitor’s browser.
   stack: [Go, SQLite, React]
   url: https://analytics.mlz.no
   source: https://github.com/martinzachariassen/analytics-mlz-no

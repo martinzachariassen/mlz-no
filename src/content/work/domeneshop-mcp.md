@@ -63,9 +63,9 @@ copy a value from one place into a form in another, and hope I hadn’t dropped
 a dot. A wrong record can take a site or a mailbox offline, and because DNS is
 cached you might not notice for an hour.
 
-Email is the worst of it. Doing it properly on your own domain takes SPF,
-DMARC, TLS reporting, autoconfig and SRV records, and each is a string with its
-own syntax. Now I ask my assistant to set it all up. It looks at what’s there,
+Email is the worst of it. Doing it properly on your own domain takes SPF, DMARC, TLS
+reporting, autoconfig and SRV records, among others, and each is a string with
+its own syntax. Now I ask my assistant to set it all up. It looks at what’s there,
 explains each record, and I say yes or no.
 
 ## An assistant with the keys to your DNS.
@@ -87,14 +87,14 @@ itself before anything has changed.
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | One tool per API operation        | The assistant sees the account the way the API does. But an update replaces the whole record, so I added `patch` and `upsert`, which read first. If several records match, `upsert` changes nothing and lists them. |
 | Limit what the model can see      | A Domeneshop token can do everything, so the limit has to be in the server. In read-only mode 9 of the 17 tools are taken away before the assistant connects, so it can’t call them.                                |
-| Retry only what is safe to repeat | If a create times out, it may still have gone through. So it isn’t sent again: the error says so, and the model checks first. A delete that finds nothing on its second try counts as done.                         |
+| Retry only what is safe to repeat | If a create times out, it may still have gone through. So it isn’t sent again: the error says so, and the model checks first. If the answer to a delete is lost and the next try finds nothing, it counts as done.  |
 
 <details>
 <summary>Show the other 3 decisions</summary>
 
 | Decision                      | Why                                                                                                                                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Check input before sending it | There are eleven record types, and five of them need extra fields of their own. A mistake comes back as a sentence the model can act on, and nothing has reached the API.             |
+| Check input before sending it | There are eleven record types, and five of them need extra fields of their own. A mistake comes back as a sentence the model can act on, and nothing has been changed.                |
 | From 94 packages to 3         | The first MCP library brought a web server and sign-in code that a local program never uses. Moving to the new, split version also took the Claude Desktop bundle from 3.7 to 2.2 MB. |
 | Releases you can verify       | You’re giving a stranger’s package a token to your DNS. Each release now carries signed proof of which commit and which build it came from.                                           |
 
@@ -131,5 +131,5 @@ times from npm. That counts every install, by robots too, and it jumps on days
 with a release, so there are far fewer people than downloads. The number today
 is [on npm](https://www.npmjs.com/package/domeneshop-mcp).
 
-You can install it from npm or Homebrew, or with one click in Claude Desktop.
+You can install it from npm or Homebrew, or as an extension in Claude Desktop.
 It was built with Claude Code.

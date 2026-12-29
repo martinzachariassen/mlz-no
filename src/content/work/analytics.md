@@ -29,7 +29,7 @@ stats:
 - value: "20/20"
   label: "events still there after the server was killed. Before the fix: none"
 - value: "598"
-  label: "time zones checked, after one of them broke the date code"
+  label: "time zones checked, after a day without a midnight broke the date code"
 
 ---
 
@@ -85,8 +85,8 @@ hours. The next day mlz.no was using it.
 
 The first demo was a pretend service with traffic made up in the browser. I
 deleted it after four days. Today’s [demo](https://demo.analytics.mlz.no) is the
-real thing, on a read-only file filled with a year of traffic that hasn’t
-happened yet. Queries stop at the current time, so it always looks up to date.
+real thing, on a read-only file with a year of made-up traffic behind it and a year
+ahead. Queries stop at the current time, so it looks up to date.
 
 A tracking pixel for READMEs and email lasted three weeks. The images are
 fetched through proxies, so it told me almost nothing about who had looked.
@@ -127,11 +127,10 @@ altogether.
 
 I blocked requests with `Origin: null`, to stop people from sending fake
 visits. Firefox and Safari send exactly that from pages with a strict
-`Referrer-Policy`, which is the default in tools like Helmet and Django. Visits from pages like that were never counted. Sending them with `fetch` instead fixed it, and made the
+`Referrer-Policy`, which is the default in tools like Helmet and Django. Visits to such pages from those two browsers were never counted. Sending them with `fetch` instead fixed it, and made the
 script smaller.
 
 ### Paying to look
 
-The storage bill was about $1.30 a month, for almost no data. In 30 days the
-backup had written 1,939 times and listed what was in the bucket 262,059 times.
+The storage bill was about $1.30 a month, for almost no data. In its first three weeks or so, the backup had written 1,939 times and listed what was in the bucket 262,059 times.
 Now it looks far less often.
