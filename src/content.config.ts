@@ -122,6 +122,13 @@ const work = defineCollection({
       }),
 });
 
+const nowLine = z.object({
+  label: z.string(),
+  name: z.string(),
+  italic: z.boolean().default(false),
+  text: z.string(),
+});
+
 // One Markdown file per month, named YYYY-MM.md. The newest is /now, the
 // others are the archive at /now/YYYY-MM. The body is one `##` section per
 // row, the heading being its label (Building, Work, Reading, ...).
@@ -130,10 +137,11 @@ const now = defineCollection({
   schema: ({ image }) =>
     z.object({
       updated: z.coerce.date(),
-      // The Now card on the home page, which shows the newest month's: the
-      // first entry is the project in the spotlight, with where it stands,
-      // and the other two are lines under it. A flat list, because Biome
-      // formats the frontmatter as Markdown and flattens nested YAML.
+      // Right now on the home page, which shows the newest month's: the first
+      // entry is the project in the spotlight, with where it stands, and the
+      // other three are lines beside it, with `italic` for the name of a
+      // book. A flat list, because Biome formats the frontmatter as Markdown
+      // and flattens nested YAML.
       card: z.tuple([
         z
           .object({
@@ -148,8 +156,9 @@ const now = defineCollection({
             message: "stage must be one of stages",
             path: ["stage"],
           }),
-        z.object({ label: z.string(), text: z.string() }),
-        z.object({ label: z.string(), text: z.string() }),
+        nowLine,
+        nowLine,
+        nowLine,
       ]),
     }),
 });
