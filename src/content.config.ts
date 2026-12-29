@@ -6,17 +6,26 @@ import { z } from "astro/zod";
 // misspelt field fails the build rather than leaving a gap on the page.
 const projects = defineCollection({
   loader: file("src/content/projects.yaml"),
-  schema: z.object({
-    name: z.string(),
-    description: z.string(),
-    stack: z.array(z.string()).min(1),
-    category: z.enum(["tools", "infrastructure", "setup", "fun"]),
-    url: z.url(),
-    // The repository, when `url` is the live site rather than the source.
-    source: z.url().optional(),
-    // Has a page under /work/, and a place in Selected work on the home page.
-    caseStudy: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        name: z.string(),
+        description: z.string(),
+        stack: z.array(z.string()).min(1),
+        // The group on /projects. `in-use` is the ones with a case study.
+        status: z.enum(["in-progress", "in-use", "small"]),
+        url: z.url(),
+        // The repository, when `url` is the live site rather than the source.
+        source: z.url().optional(),
+        // Beside the name on /projects.
+        icon: image().optional(),
+        // Has a page under /work/, and a place in Selected work on the home page.
+        caseStudy: z.boolean().default(false),
+      })
+      .refine((p) => p.caseStudy === (p.status === "in-use"), {
+        message: "a project is in-use if, and only if, it has a case study",
+        path: ["status"],
+      }),
 });
 
 // One Markdown file per case study, all rendered by src/pages/work/[slug].astro.

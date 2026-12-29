@@ -2,9 +2,9 @@
 // Builds dist/404.html, which Firebase Hosting serves with a real 404 status
 // for any unknown path. The filename is the entire contract: there is no
 // config key for it.
-import Button from "../components/Button.astro";
+import Row from "../components/Row.astro";
 import Base from "../layouts/Base.astro";
-import "../styles/hero.css";
+import "../styles/not-found.css";
 ---
 
 <Base
@@ -12,14 +12,45 @@ import "../styles/hero.css";
   description="The page you were looking for does not exist."
   noindex
 >
-  <div class="wrap hero">
-    <h1 class="display rise delay-100">4<em>0</em>4</h1>
-
-    <p class="eyebrow label rise delay-200">Page not found</p>
-
-    <nav class="actions rise delay-300" aria-label="Back home">
-      <Button href="/" label="Back home" data-mlz-event="notfound-home" />
-    </nav>
+  <div class="wrap not-found">
+    <p class="label rise">404 · Page not found</p>
+    <h1 class="display rise delay-100">Nothing <em>here</em>.</h1>
+    <p class="lede rise delay-200">
+      The page may have moved, or the address has a typo in it. These are all
+      still here:
+    </p>
+    <ul class="rows rise delay-300">
+      <Row
+        href="/projects"
+        title="Work"
+        text="Every project, with the full story behind most of them."
+        cta="→"
+        data-mlz-event="notfound-link"
+        data-mlz-event-target="work"
+      />
+      <Row
+        href="/now"
+        title="Now"
+        text="What I’m building, learning and reading this month."
+        cta="→"
+        data-mlz-event="notfound-link"
+        data-mlz-event-target="now"
+      />
+      <Row
+        href="/"
+        title="Home"
+        text="Who I am, and how to get in touch."
+        cta="→"
+        data-mlz-event="notfound-home"
+      />
+    </ul>
+    <p class="not-found-report rise delay-300">
+      Followed a link that should work? <a
+        href="mailto:hi@mlz.no?subject=Broken%20link"
+        data-mlz-event="notfound-link"
+        data-mlz-event-target="email">Tell me</a
+      >.
+    </p>
   </div>
 
   <script src="../scripts/not-found.js"></script>

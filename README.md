@@ -110,7 +110,7 @@ src/ + public/ ──► astro build ──► dist/ ──► Firebase Hosting 
   hashed files under `/_astro/`, cached as immutable. Images in `src/assets/`
   are resized and converted to AVIF and WebP at build time.
 - Small scripts in `src/scripts/` add the theme toggle, the replay
-  of the session on the home page, the project filters, sections fading in on scroll, the Oslo
+  of the session on the home page, sections fading in on scroll, the Oslo
   clock, and the Email button, which copies the address and confirms it in a
   toast. All motion is off with reduced motion. `public/theme-init.js` stays
   unbundled and runs first, so the saved theme is applied before first paint.
@@ -134,7 +134,8 @@ each one needs, and the build fails if one is missing or misspelt.
 <details>
 <summary><strong>Add a case study</strong></summary>
 
-1. In `src/content/projects.yaml`, give the project `caseStudy: true`. Its
+1. In `src/content/projects.yaml`, give the project `caseStudy: true` and
+   `status: in-use`. Its
    place in the file is its place on `/projects` and in Selected work on the
    home page, where the first one leads and needs a session. If `url` is the live site, add the repository as `source`.
 2. Add `src/content/work/<id>.md`, named after the project's `id`. Copy the

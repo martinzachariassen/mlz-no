@@ -1,33 +1,40 @@
 ---
-// One row of a <ul class="rows"> list.
-interface Props {
+// One row of a <ul class="rows"> list: a name, a line about it, and where the
+// link leads.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
   href: string;
   title: string;
   text: string;
-  meta: string;
-  // Read by scripts/project-filter.js on /projects.
-  category?: string;
-  // Adds ✦ and "Read the case study"; the ✦ is decorative, the text says it.
-  caseStudy?: boolean;
-  // data-mlz-event and its `case` prop. Leave out for outbound links, which
-  // are counted as outbound-link anyway.
-  event?: string;
-  eventCase?: string;
+  // A small line under the text.
+  meta?: string;
+  cta: string;
+  icon?: ImageMetadata;
 }
 
-const { href, title, text, meta, category, caseStudy = false, event, eventCase } = Astro.props;
+const { href, title, text, meta, cta, icon, ...rest } = Astro.props;
+const external = /^https?:\/\//.test(href);
 ---
 
-<li data-category={category}>
-  <a class="row" href={href} data-mlz-event={event} data-mlz-event-case={eventCase}>
+<li>
+  <a
+    class="row"
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    {...rest}
+  >
     <span class="row-title">
+      {icon && <Image src={icon} width={32} height={32} densities={[1, 2, 3]} alt="" class="row-icon" />}
       {title}
-      {caseStudy && <>{" "}<span class="row-mark" aria-hidden="true">✦</span></>}
     </span>
     <span class="row-text">
       {text}
-      {caseStudy && <>{" "}<b class="row-cta">Read the case study →</b></>}
+      {meta && <span class="row-meta">{meta}</span>}
     </span>
-    <span class="row-meta">{meta}</span>
+    <span class="row-cta">{cta}</span>
   </a>
 </li>
