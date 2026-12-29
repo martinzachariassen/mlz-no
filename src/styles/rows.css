@@ -27,6 +27,7 @@
 .row-text {
   font-size: 15px;
   color: var(--fg-secondary);
+  text-wrap: pretty;
 }
 
 .row-icon {
@@ -53,7 +54,7 @@
 }
 
 .row:focus-visible {
-  outline-offset: -2px;
+  outline-offset: 4px;
 }
 
 @media (hover: hover) {

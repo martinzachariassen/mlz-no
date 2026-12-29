@@ -90,6 +90,11 @@
   background: var(--accent);
 }
 
+/* The shadow would otherwise be the same colour as the button. */
+.btn.is-copied:is(:hover, :focus-visible):not(:active) {
+  box-shadow: 5px 5px 0 var(--fg);
+}
+
 /* Without JavaScript the link opens the mail client, so it promises no copy. */
 @media (scripting: none) {
   .copy-verb {

@@ -11,6 +11,8 @@
   gap: 14px;
   padding: 22px clamp(16px, 3vw, 28px) 24px;
   font: 500 13px / 1.65 var(--font-mono);
+  /* The font draws -- as one long dash that covers the space before it. */
+  font-variant-ligatures: none;
 }
 
 .session p,
