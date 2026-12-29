@@ -1,4 +1,4 @@
-/* A list of linked rows: projects on / and /projects. */
+/* A list of linked rows: /projects and the 404 page. */
 .rows {
   margin: 0;
   padding: 0;
@@ -8,7 +8,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: minmax(150px, 240px) 1fr auto;
+  grid-template-columns: minmax(110px, 240px) 1fr minmax(auto, 130px);
   align-items: baseline;
   gap: 6px 28px;
   padding: 18px 0;
@@ -28,20 +28,27 @@
   color: var(--fg-secondary);
 }
 
-.row-meta {
-  font: 500 10.5px / 1.4 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-align: right;
-  color: var(--fg-muted);
+.row-icon {
+  margin-right: 10px;
+  vertical-align: -6px;
+  border-radius: 8px;
 }
 
-.row-mark {
-  color: var(--accent);
+.row-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--fg-muted);
+  font: 500 11.5px / 1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .row-cta {
-  font-weight: 500;
+  font: 500 11.5px / 1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .row:focus-visible {
@@ -53,17 +60,19 @@
     padding-left: 12px;
   }
 
-  .row:hover .row-title {
+  .row:hover :is(.row-title, .row-cta) {
     color: var(--accent);
   }
 }
 
+/* The text gets the full width under the name. */
 @media (max-width: 700px) {
   .row {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
   }
 
-  .row-meta {
-    text-align: left;
+  .row-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }

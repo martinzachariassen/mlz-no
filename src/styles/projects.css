@@ -1,44 +1,20 @@
 /* /projects, from docs/rebrand/mockups/projects.html. */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  min-width: 0;
-  margin: 0 0 8px;
-  padding: 0;
-  border: 0;
+.project-group {
+  padding-top: 36px;
 }
 
-.chips[hidden] {
-  display: none;
+.page-head + .project-group {
+  padding-top: 0;
 }
 
-.chip {
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: none;
-  color: var(--fg-secondary);
-  font: 500 11px / 1 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    border-color 0.2s var(--ease),
-    color 0.2s var(--ease);
+.project-group h2 {
+  margin: 0 0 10px;
 }
 
-@media (hover: hover) {
-  .chip:hover {
-    border-color: var(--fg);
-    color: var(--fg);
+@media (max-width: 480px) {
+  .project-group {
+    padding-top: 26px;
   }
-}
-
-.chip[aria-pressed="true"] {
-  border-color: var(--fg);
-  background: var(--fg);
-  color: var(--bg);
 }
 
 .projects-more {

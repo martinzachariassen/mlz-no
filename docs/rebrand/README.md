@@ -425,3 +425,6 @@ From the UI refresh in
 - **Case studies** open with a short version: problem, approach, outcome and
   the three stats. Three decisions are shown and the rest are folded, and
   every case study links to the previous and the next.
+- **`/projects`** is three groups, in progress, in use and small parts,
+  without a filter, and every row says where it leads.
+- **404** links to Work, Now and Home.

@@ -33,8 +33,7 @@ export async function pages(): Promise<Page[]> {
     {
       path: "/projects",
       title: "Work",
-      description:
-        "Every project, filterable by category, with case studies marked",
+      description: "Every project, grouped by status, with the case studies",
     },
     ...work,
     {

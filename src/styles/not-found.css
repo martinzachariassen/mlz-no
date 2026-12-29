@@ -1,0 +1,22 @@
+/* The 404 page. */
+.not-found {
+  padding-block: clamp(48px, 8vw, 96px);
+}
+
+.not-found > .label {
+  margin: 0;
+}
+
+.not-found h1 {
+  margin: 14px 0 18px;
+  font-size: clamp(52px, 8.4vw, 120px);
+}
+
+.not-found .lede {
+  margin-bottom: 28px;
+}
+
+.not-found-report {
+  margin: 20px 0 0;
+  color: var(--fg-secondary);
+}
