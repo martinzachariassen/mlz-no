@@ -1,5 +1,6 @@
 // Renders every mlz social card listed in tools/og/cards.json from
-// tools/og/og.html with headless Chrome. Each card lists its PNGs as
+// tools/og/og.html with headless Chrome, or from the card's own `template` in
+// the same folder. Each card lists its PNGs as
 // [repo, path, size]: mlz-no's own are written in place (public/assets/social/
 // for Base.astro's `image` prop, .github/assets/ for the GitHub social
 // preview); the other repos' go to tools/og/out/<repo>/<path>, to be copied
@@ -74,7 +75,7 @@ try {
         "--force-device-scale-factor=1",
         "--virtual-time-budget=4000",
         `--screenshot=${file}`,
-        `http://127.0.0.1:${server.port}/tools/og/og.html?id=${card.id}&size=${size}`,
+        `http://127.0.0.1:${server.port}/tools/og/${card.template ?? "og.html"}?id=${card.id}&size=${size}`,
       ]);
       console.log(`  ${repo}/${path}`);
     }

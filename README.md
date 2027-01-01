@@ -186,7 +186,9 @@ in `BRAND.md` are generated and committed. Don't edit them by hand; CI runs
 Every mlz social card, for this site and for the other mlz repos, is rendered
 from [`tools/og/og.html`](tools/og/og.html) using the site's tokens and fonts
 (light theme). The text of each card, and the PNGs made from it, are listed in
-[`tools/og/cards.json`](tools/og/cards.json):
+[`tools/og/cards.json`](tools/og/cards.json). domeneshop-mcp has its own template,
+[`tools/og/domeneshop-mcp.html`](tools/og/domeneshop-mcp.html), so its card
+matches the banner in its README:
 
 - 1200×630 Open Graph images in `public/assets/social/`: `og.png` for the home
   page, and one card for Work, Now and each case study.

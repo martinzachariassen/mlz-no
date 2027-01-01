@@ -1,6 +1,5 @@
 {
   "specimens": {
-    "domeneshop": "<div class=\"tag\">Claude · domeneshop-mcp</div><div class=\"ask\">Point blog.example.no at 203.0.113.10</div><div class=\"gap\"></div><div class=\"ok\">create_dns_record</div><div>&nbsp;&nbsp;A&nbsp;&nbsp;blog → 203.0.113.10</div><div class=\"rows\"><div class=\"row\"><span>tools</span><b>17</b></div></div><div class=\"gap\"></div><div class=\"cmd\">npx -y domeneshop-mcp</div>",
     "dotfiles": "<div class=\"tag\">zsh · ~/dotfiles</div><div class=\"cmd\">dot apply</div><div class=\"ok\">apps · zsh · git · ssh</div><div class=\"ok\">macos-defaults · …</div><div class=\"gap\"></div><div class=\"cmd\">dot doctor</div><div class=\"ok\">13 modules match</div>",
     "analytics": "<div class=\"tag\">Tracking script, gzipped</div><div class=\"big\">1.1<em> KB</em></div><div class=\"rows\"><div class=\"row\"><span>cookies</span><b>0</b></div><div class=\"row\"><span>stored IPs</span><b>0</b></div><div class=\"row\"><span>runs as</span><b>1 Go binary</b></div></div>",
     "ip": "<div class=\"tag\">Your public IP</div><div class=\"ip\">203.0.113.7</div><div class=\"gap\"></div><div><kbd>C</kbd> copy &nbsp;<kbd>R</kbd> CIDR</div><div class=\"rows\"><div class=\"row\"><span>caller IPs stored</span><b>none</b></div></div>",
@@ -97,13 +96,12 @@
     {
       "id": "domeneshop-mcp",
       "kind": "project",
-      "title": "domeneshop",
-      "em": "-mcp",
-      "eyebrow": "MCP server / TypeScript",
-      "lede": "Change your DNS at Domeneshop by asking an AI assistant.",
+      "title": "Domeneshop MCP",
+      "eyebrow": "OPEN SOURCE · MIT",
+      "lede": "Manage your domains by asking your AI assistant",
       "url": "mlz.no/work/domeneshop-mcp",
       "repo": "domeneshop-mcp",
-      "specimen": "domeneshop",
+      "template": "domeneshop-mcp.html",
       "out": [
         [
           "mlz-no",
